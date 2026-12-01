@@ -27,7 +27,7 @@ export async function registrar(request: APIRequestContext) {
     password,
     phone: { country_code: "+52", number: uniquePhone() },
   };
-  const response = await request.post("/auth/register", {
+  const response = await request.post("auth/register", {
     headers: { "X-Client-Type": "mobile" },
     data: body,
   });
@@ -37,25 +37,25 @@ export async function registrar(request: APIRequestContext) {
 }
 
 export async function iniciarSesion(request: APIRequestContext, email: string, password: string) {
-  return request.post("/auth/login", {
+  return request.post("auth/login", {
     headers: { "X-Client-Type": "mobile" },
     data: { email, password },
   });
 }
 
 export async function crearAmistad(request: APIRequestContext, token: string, receiverId: string) {
-  return request.post(`/friends/${receiverId}`, { headers: { Authorization: `Bearer ${token}` } });
+  return request.post(`friends/${receiverId}`, { headers: { Authorization: `Bearer ${token}` } });
 }
 
 export async function crearGrupo(request: APIRequestContext, token: string, memberIds: string[] = []) {
-  return request.post("/groups", {
+  return request.post("groups", {
     headers: { Authorization: `Bearer ${token}` },
     data: { name: `Grupo ${Date.now()}`, description: "Grupo de pruebas", members: memberIds },
   });
 }
 
 export async function crearDeuda(request: APIRequestContext, token: string, data: Record<string, unknown>) {
-  return request.post("/debt-between-users", {
+  return request.post("debt-between-users", {
     headers: { Authorization: `Bearer ${token}` },
     data,
   });

@@ -8,6 +8,7 @@ import DebtInfo from "@/components/debts/DebtInfo";
 import { getGroupMembers, createGroupDebt } from "@/services/groupService";
 import { GroupMember } from "@/types/Group";
 import { useAuth } from "@/providers/AuthContext";
+import { repartirEquitativo, sumarMontos, aDeudoresEnCentavos } from "@/libs/splitAmount";
 
 export default function AddMembersGroupDebt() {
     const params = useLocalSearchParams();
@@ -50,10 +51,7 @@ export default function AddMembersGroupDebt() {
     const [amountsPer, setAmountsPer] = useState<Record<string, string>>({});
     useEffect(() => {
         if (initialEqual && members.length) {
-            const per = (total / members.length).toFixed(2);
-            const next: Record<string, string> = {};
-            for (const m of members) next[m.id] = per;
-            setAmountsPer(next);
+            setAmountsPer(repartirEquitativo(total, members.map((m) => m.id)));
         } else if (members.length) {
             const next: Record<string, string> = {};
             for (const m of members) next[m.id] = "";
@@ -63,10 +61,7 @@ export default function AddMembersGroupDebt() {
 
     useEffect(() => {
         if (initialEqual) {
-            const per = selected.length ? (total / selected.length).toFixed(2) : "0.00";
-            const next: Record<string, string> = {};
-            for (const id of selected) next[id] = per;
-            setAmountsPer(next);
+            setAmountsPer(repartirEquitativo(total, selected));
         }
     }, [selected.length, initialEqual, total]);
 
@@ -87,11 +82,7 @@ export default function AddMembersGroupDebt() {
         setMemberName("");
         setShowSuggestions(false);
         if (initialEqual) {
-            const newCount = selected.length + 1;
-            const per = (total / newCount).toFixed(2);
-            const next: Record<string, string> = {};
-            for (const mId of [...selected, id]) next[mId] = per;
-            setAmountsPer(next);
+            setAmountsPer(repartirEquitativo(total, [...selected, id]));
         }
     };
 
@@ -101,19 +92,14 @@ export default function AddMembersGroupDebt() {
 
     const [dynamicAmounts, setDynamicAmounts] = useState(0);
     useEffect(() => {
-        const totalAmount = Object.values(amountsPer).map((v) => Number.parseFloat(v) || 0).reduce((a, b) => a + b, 0);
+        const totalAmount = sumarMontos(amountsPer);
         setDynamicAmounts(totalAmount);
         console.log("Monto dinámico:", totalAmount);
     }, [amountsPer]);
 
     const handleFinishDebt = async () => {
         try {
-            const debtors = selected
-                .filter((id) => id !== currentUserId)
-                .map((id) => ({
-                    debtorId: id,
-                    amount: Math.round(Number.parseFloat(amountsPer[id]) * 100) || 0,
-                }));
+            const debtors = aDeudoresEnCentavos(selected, amountsPer, currentUserId);
             await createGroupDebt({
                 group_id: groupId,
                 purpose: concept,

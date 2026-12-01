@@ -83,3 +83,14 @@ Trivy revisa vulnerabilidades, secretos y configuraciones.
 ZAP ejecuta baseline web y API OpenAPI sin escaneo activo.
 
 Dependency-Check usa CVSS y bases NVD. Trivy combina escaneo de dependencias, secretos y configuraciones.
+
+## Ejecucion rapida del registro de resultados (Mockito, API y Jest)
+
+Requisitos: JDK 21 y Node 20 o superior.
+
+- Windows: `powershell -ExecutionPolicy Bypass -File .\ejecutar-pruebas.ps1`
+- macOS o Linux: `bash ejecutar-pruebas.sh`
+
+El script corre las pruebas de JUnit 5 y Mockito (CP-0005 a CP-0009), inicia el backend con `gradlew :bootRun`, corre las pruebas de API con Playwright (CP-0001 a CP-0009), corre Jest en el cliente (CP-0006) y genera `resultados/RESUMEN.md`.
+
+Si no se define `DB_SOURCE_LEDGERLY`, el backend usa H2 en memoria en modo MySQL. Para usar `ledgerly_test` en MySQL 8.0.41 defina `DB_SOURCE_LEDGERLY`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` antes de ejecutar. El script genera una `JWT_SECRET` y una `TEST_PASSWORD` aleatorias si no existen.

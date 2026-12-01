@@ -1,0 +1,53 @@
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+expo-router/babel is deprecated in favor of babel-preset-expo in SDK 50. To fix the issue, remove "expo-router/babel" from "plugins" in your babel.config.js file.
+FAIL __tests__/splitAmount.test.ts (7.485 s)
+  CP-0006 Balance exacto de partes en deuda grupal (cliente)
+    ✕ CP-0006 10.00 entre 3 integrantes: las partes suman 1000 centavos (3.34, 3.33 y 3.33) (11 ms)
+    ✓ CP-0006 9.00 entre 3 integrantes: 300 centavos cada uno (1 ms)
+    ✓ CP-0006 ninguna parte es negativa
+    ✕ CP-0006 el monto mostrado en pantalla suma 10.00 y el creador no va en la lista de deudores (1 ms)
+
+  ● CP-0006 Balance exacto de partes en deuda grupal (cliente) › CP-0006 10.00 entre 3 integrantes: las partes suman 1000 centavos (3.34, 3.33 y 3.33)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1000
+    Received: 999
+
+      22 |         // Verificar: la suma de las partes es igual al total y no se pierden centavos
+      23 |         const suma = partes.reduce((a, b) => a + b, 0);
+    > 24 |         expect(suma).toBe(1000);
+         |                      ^
+      25 |         expect([...partes].sort((a, b) => b - a)).toEqual([334, 333, 333]);
+      26 |     });
+      27 |
+
+      at Object.toBe (__tests__/splitAmount.test.ts:24:22)
+
+  ● CP-0006 Balance exacto de partes en deuda grupal (cliente) › CP-0006 el monto mostrado en pantalla suma 10.00 y el creador no va en la lista de deudores
+
+    expect(received).toBeCloseTo(expected, precision)
+
+    Expected: 10
+    Received: 9.99
+
+    Expected precision:    2
+    Expected difference: < 0.005
+    Received difference:   0.009999999999999787
+
+      55 |
+      56 |         // Verificar: el total en pantalla es 10.00 y solo se generan las deudas de los demas integrantes
+    > 57 |         expect(mostrado).toBeCloseTo(10.0, 2);
+         |                          ^
+      58 |         expect(deudores.map((d) => d.debtorId)).toEqual(["u2", "u3"]);
+      59 |     });
+      60 | });
+
+      at Object.toBeCloseTo (__tests__/splitAmount.test.ts:57:26)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 passed, 4 total
+Snapshots:   0 total
+Time:        10.24 s
+Ran all test suites.
+Test results written to: ../../tests-automatizadas/resultados/jest-resultados.json
