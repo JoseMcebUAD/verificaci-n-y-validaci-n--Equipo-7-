@@ -125,7 +125,7 @@ export default function ReceivableView() {
                 }
             />
             <View style={styles.addBtnContainer}>
-                <ButtonAdd onPress={handleAddPress} disabled={isNavigating} />
+                <ButtonAdd testID="debts-add-button" onPress={handleAddPress} disabled={isNavigating} />
             </View>
         </View>
     );

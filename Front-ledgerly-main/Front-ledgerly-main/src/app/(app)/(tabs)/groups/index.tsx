@@ -40,7 +40,7 @@ export default function GroupsView() {
                 }
             />
             <View style={styles.addBtnContainer}>
-                <ButtonAdd onPress={() => router.push('/(modals)/newGroup')} />
+                <ButtonAdd testID="groups-add-button" onPress={() => router.push('/(modals)/newGroup')} />
             </View>
         </View>
     );

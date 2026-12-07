@@ -4,7 +4,7 @@ import { registrar, crearAmistad } from "../../helpers/api";
 const apiUrl = process.env.API_URL || "http://localhost:8080/api";
 const webUrl = process.env.WEB_URL || "http://localhost:8081";
 
-test("CPA-W04 Deuda entre dos usuarios", async ({ browser, playwright }) => {
+test("CP-0005 Deuda entre dos usuarios", async ({ browser, playwright }) => {
   test.info().annotations.push(
     { type: "parentSuite", description: "Playwright Web" },
     { type: "epic", description: "Ledgerly" },
@@ -13,6 +13,7 @@ test("CPA-W04 Deuda entre dos usuarios", async ({ browser, playwright }) => {
     { type: "tag", description: "SP-03" },
     { type: "tag", description: "RP-04" },
     { type: "tag", description: "RP-05" },
+    { type: "tag", description: "CP-0005" },
     { type: "severity", description: "critical" },
   );
 
@@ -33,37 +34,36 @@ test("CPA-W04 Deuda entre dos usuarios", async ({ browser, playwright }) => {
 
     await test.step("A inicia sesión y abre la creación de deuda", async () => {
       await pageA.goto(`${webUrl}/login`);
-      // TODO testID: login-email y login-password
-      await pageA.getByPlaceholder("Correo electrónico").fill(a.email);
-      await pageA.getByPlaceholder("Contraseña").fill(a.password);
-      await pageA.getByRole("button", { name: "Iniciar sesión" }).click();
-      await expect(pageA.getByText("Por cobrar")).toBeVisible({ timeout: 15_000 });
+      await pageA.getByTestId("login-email").fill(a.email);
+      await pageA.getByTestId("login-password").fill(a.password);
+      await pageA.getByTestId("login-submit").click();
+      await expect(pageA).toHaveURL(/\/debts/, { timeout: 15_000 });
 
-      await pageA.getByText("Por cobrar").click();
-      // TODO testID: debts-add-button
-      await pageA.getByText("+").click();
+      await pageA.getByRole("tab", { name: "Por cobrar" }).first().click();
+      await pageA.getByTestId("debts-add-button").click();
       await expect(pageA.getByText("Concepto")).toBeVisible();
     });
 
     await test.step("A crea la deuda para B desde la web", async () => {
       // TODO testID: debt-concept, debt-amount, debt-description, debt-continue
-      await pageA.getByText("Concepto").locator("..").getByRole("textbox").fill(purpose);
-      await pageA.getByText("Monto").locator("..").getByRole("textbox").fill("150.00");
-      await pageA.getByText("Descripción").locator("..").getByRole("textbox").fill("Aceptación en navegador");
-      await pageA.getByRole("button", { name: "Continuar" }).click();
+      await pageA.getByTestId("debt-concept").fill(purpose);
+      await pageA.getByTestId("debt-amount").fill("150.00");
+      await pageA.getByTestId("debt-description").fill("Aceptación en navegador");
+      await pageA.getByTestId("debt-continue").click();
 
       // TODO testID: debt-role-creditor
-      await pageA.getByText("Soy Acreedor").click();
-      await pageA.getByPlaceholder("Nombre del deudor").fill("Auto");
+      await pageA.getByTestId("debt-role-creditor").click();
+      await pageA.getByTestId("debt-target-name").fill("Auto");
       await pageA.getByText("Auto Prueba", { exact: true }).click();
-      await pageA.getByRole("button", { name: "Crear", exact: true }).click();
+      await pageA.getByTestId("debt-create").click();
 
       await expect(pageA.getByText(purpose)).toBeVisible({ timeout: 15_000 });
-      const response = await api.get("/debt-between-users?role=CREDITOR&status=PENDING", {
+      const response = await api.get("/debt-between-users", {
         headers: { Authorization: `Bearer ${a.token}` },
       });
-      expect(response.ok()).toBeTruthy();
-      const body = await response.json();
+      const responseText = await response.text();
+      expect(response.ok(), `GET deuda: HTTP ${response.status()} ${responseText}`).toBeTruthy();
+      const body = JSON.parse(responseText);
       const debt = body.items?.find((item: { purpose: string; debtorSummary?: { userId: string } }) =>
         item.purpose === purpose && item.debtorSummary?.userId === b.userId
       );
@@ -73,11 +73,10 @@ test("CPA-W04 Deuda entre dos usuarios", async ({ browser, playwright }) => {
 
     await test.step("B ve la deuda pendiente y la acepta en Notificaciones", async () => {
       await pageB.goto(`${webUrl}/login`);
-      // TODO testID: login-email y login-password
-      await pageB.getByPlaceholder("Correo electrónico").fill(b.email);
-      await pageB.getByPlaceholder("Contraseña").fill(b.password);
-      await pageB.getByRole("button", { name: "Iniciar sesión" }).click();
-      await expect(pageB.getByText("Por pagar")).toBeVisible({ timeout: 15_000 });
+      await pageB.getByTestId("login-email").fill(b.email);
+      await pageB.getByTestId("login-password").fill(b.password);
+      await pageB.getByTestId("login-submit").click();
+      await expect(pageB).toHaveURL(/\/debts/, { timeout: 15_000 });
 
       await pageB.getByText("Notificaciones").click();
       // TODO testID: debt-accept

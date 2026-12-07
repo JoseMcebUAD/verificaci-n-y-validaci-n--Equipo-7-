@@ -91,6 +91,7 @@ export default function ConfirmDebtScreen() {
                 style={{ flexDirection: "row", marginTop: 8, marginBottom: 8 }}
             >
                 <TouchableOpacity
+                    testID="debt-role-debtor"
                     style={[
                         styles.roleBtn,
                         myRole === "DEBTOR" && styles.roleBtnActive,
@@ -108,6 +109,7 @@ export default function ConfirmDebtScreen() {
                     </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
+                    testID="debt-role-creditor"
                     style={[
                         styles.roleBtn,
                         myRole === "CREDITOR" && styles.roleBtnActive,
@@ -127,6 +129,7 @@ export default function ConfirmDebtScreen() {
             </View>
             <Input
                 label={myRole === "CREDITOR" ? "Deudor" : "Acreedor"}
+                testID="debt-target-name"
                 value={targetName}
                 onChangeText={handleChangeTargetName}
                 placeholder={`Nombre del ${myRole === "CREDITOR" ? "deudor" : "acreedor"}`}
@@ -142,6 +145,7 @@ export default function ConfirmDebtScreen() {
                 )}
             <Button
                 title={loading ? "Creando..." : "Crear"}
+                testID="debt-create"
                 onPress={handleCreate}
                 disabled={!canCreate}
                 style={[styles.button, !canCreate && styles.buttonDisabled]}

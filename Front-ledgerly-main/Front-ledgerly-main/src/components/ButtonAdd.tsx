@@ -5,11 +5,13 @@ interface Props {
     onPress: () => void;
     style?: StyleProp<ViewStyle>;
     disabled?: boolean;
+    testID?: string;
 }
 
-const ButtonAdd = ({ onPress, style, disabled }: Props) => (
+const ButtonAdd = ({ onPress, style, disabled, testID }: Props) => (
     <TouchableOpacity
         onPress={onPress}
+        testID={testID}
         style={[styles.button, style]}
         disabled={disabled}
         activeOpacity={0.7}

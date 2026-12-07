@@ -217,6 +217,7 @@ export default function AddMembersGroupDebt() {
 
                 <Button
                     title="Finalizar deuda"
+                    testID="group-debt-finalize"
                     onPress={handleFinishDebt}
                     style={styles.continueBtn}
                 />

@@ -1,5 +1,11 @@
 import type { APIRequestContext, APIResponse } from "@playwright/test";
 
+const apiUrl = process.env.API_URL || "http://localhost:8080/api";
+
+function apiPath(path: string): string {
+  return `${apiUrl}${path}`;
+}
+
 export function uniqueEmail(): string {
   const stamp = Date.now();
   const random = Math.floor(Math.random() * 1_000_000);
@@ -27,7 +33,7 @@ export async function registrar(request: APIRequestContext) {
     password,
     phone: { country_code: "+52", number: uniquePhone() },
   };
-  const response = await request.post("/auth/register", {
+  const response = await request.post(apiPath("/auth/register"), {
     headers: { "X-Client-Type": "mobile" },
     data: body,
   });
@@ -37,25 +43,25 @@ export async function registrar(request: APIRequestContext) {
 }
 
 export async function iniciarSesion(request: APIRequestContext, email: string, password: string) {
-  return request.post("/auth/login", {
+  return request.post(apiPath("/auth/login"), {
     headers: { "X-Client-Type": "mobile" },
     data: { email, password },
   });
 }
 
 export async function crearAmistad(request: APIRequestContext, token: string, receiverId: string) {
-  return request.post(`/friends/${receiverId}`, { headers: { Authorization: `Bearer ${token}` } });
+  return request.post(apiPath(`/friends/${receiverId}`), { headers: { Authorization: `Bearer ${token}` } });
 }
 
 export async function crearGrupo(request: APIRequestContext, token: string, memberIds: string[] = []) {
-  return request.post("/groups", {
+  return request.post(apiPath("/groups"), {
     headers: { Authorization: `Bearer ${token}` },
     data: { name: `Grupo ${Date.now()}`, description: "Grupo de pruebas", members: memberIds },
   });
 }
 
 export async function crearDeuda(request: APIRequestContext, token: string, data: Record<string, unknown>) {
-  return request.post("/debt-between-users", {
+  return request.post(apiPath("/debt-between-users"), {
     headers: { Authorization: `Bearer ${token}` },
     data,
   });
