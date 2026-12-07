@@ -1,0 +1,108 @@
+{
+  "generado": "2026-12-07T03:47:51.145Z",
+  "carpeta": "tests-automatizadas/resultados/persona4-seguridad/2026-12-06",
+  "commit": "4bc22d6 (con cambios locales sin commit)",
+  "escaneos": [
+    {
+      "id": "ESC-01",
+      "nombre": "Análisis estático con Semgrep",
+      "herramienta": "Semgrep 1.187.0",
+      "estado": "EJECUTADA",
+      "criterio": "Cero hallazgos ERROR sin justificar; los WARNING se revisan uno por uno.",
+      "cumple": true,
+      "conteos": {
+        "ERROR": 0,
+        "WARNING": 4,
+        "INFO": 0
+      },
+      "sin_justificar": 0,
+      "inicio": "2026-12-07T00:58:21.726Z",
+      "fin": "2026-12-07T01:00:04.591Z",
+      "evidencias": [
+        "semgrep/semgrep.json",
+        "semgrep/semgrep.sarif",
+        "semgrep/semgrep.txt",
+        "semgrep/semgrep.log"
+      ]
+    },
+    {
+      "id": "ESC-02",
+      "nombre": "Análisis de dependencias con OWASP Dependency-Check",
+      "herramienta": "OWASP Dependency-Check 12.1.6",
+      "estado": "EJECUTADA",
+      "criterio": "Ninguna vulnerabilidad con CVSS >= 7.0 sin justificar.",
+      "cumple": false,
+      "conteos": {
+        "HIGH": 160,
+        "MEDIUM": 87,
+        "CRITICAL": 28,
+        "LOW": 27,
+        "MODERATE": 37
+      },
+      "sin_justificar": 46,
+      "inicio": "2026-12-07T02:48:30.437Z",
+      "fin": "2026-12-07T02:50:01.277Z",
+      "evidencias": [
+        "dependency-check/backend/dependency-check-report.html",
+        "dependency-check/backend/dependency-check-report.json",
+        "dependency-check/backend/dependency-check-report.sarif",
+        "dependency-check/frontend/dependency-check-report.html",
+        "dependency-check/frontend/dependency-check-report.json",
+        "dependency-check/frontend/dependency-check-report.sarif",
+        "dependency-check/dependency-check.log"
+      ]
+    },
+    {
+      "id": "ESC-03",
+      "nombre": "Análisis del repositorio con Trivy",
+      "herramienta": "Trivy 0.69.3",
+      "estado": "EJECUTADA",
+      "criterio": "Cero secretos expuestos y cero vulnerabilidades CRITICAL sin justificar; los HIGH se revisan.",
+      "cumple": true,
+      "conteos": {
+        "CRITICAL": 3,
+        "HIGH": 102,
+        "MEDIUM": 48,
+        "LOW": 11,
+        "UNKNOWN": 0,
+        "secretos": 0,
+        "configuraciones": 0
+      },
+      "sin_justificar": 0,
+      "inicio": "2026-12-07T01:00:04.809Z",
+      "fin": "2026-12-07T01:00:21.059Z",
+      "evidencias": [
+        "trivy/trivy.json",
+        "trivy/trivy-tabla.txt",
+        "trivy/trivy-high-critical.txt",
+        "trivy/trivy.log"
+      ]
+    },
+    {
+      "id": "ESC-04",
+      "nombre": "Análisis dinámico con OWASP ZAP",
+      "herramienta": "ZAP 2.17.1",
+      "estado": "EJECUTADA",
+      "criterio": "Cero alertas de riesgo alto; las alertas medias se revisan una por una.",
+      "cumple": true,
+      "conteos": {
+        "Alto": 0,
+        "Medio": 3,
+        "Bajo": 13,
+        "Informativo": 8
+      },
+      "sin_justificar": 0,
+      "inicio": "2026-12-07T01:04:38.656Z",
+      "fin": "2026-12-07T01:28:30.098Z",
+      "evidencias": [
+        "zap/zap-web.html",
+        "zap/zap-web.json",
+        "zap/zap-web.md",
+        "zap/zap-api.html",
+        "zap/zap-api.json",
+        "zap/zap-api.md",
+        "zap/zap.log"
+      ]
+    }
+  ]
+}

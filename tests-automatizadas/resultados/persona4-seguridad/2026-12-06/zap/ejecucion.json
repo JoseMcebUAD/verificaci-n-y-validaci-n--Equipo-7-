@@ -1,0 +1,34 @@
+{
+  "escaneo": "ESC-04",
+  "herramienta": "OWASP ZAP",
+  "imagen": "ghcr.io/zaproxy/zaproxy:stable",
+  "commit": "5b86387 (con cambios locales sin commit)",
+  "inicio": "2026-12-07T01:04:38.656Z",
+  "corridas": [
+    {
+      "nombre": "web-baseline",
+      "objetivo": "http://localhost:8081",
+      "http_inicial": 200,
+      "codigo": 0,
+      "segundos": 425.237,
+      "reporte": "zap-web.html"
+    },
+    {
+      "nombre": "api-scan",
+      "objetivo": "http://localhost:8080/api/v3/api-docs",
+      "autenticado": true,
+      "respuestas_error_por_codigo": {
+        "400": 3,
+        "401": 2,
+        "404": 14,
+        "500": 97
+      },
+      "codigo": 0,
+      "segundos": 168.395,
+      "reporte": "zap-api.html"
+    }
+  ],
+  "version": "ZAP 2.17.1",
+  "fin": "2026-12-07T01:28:30.098Z",
+  "estado": "EJECUTADA"
+}

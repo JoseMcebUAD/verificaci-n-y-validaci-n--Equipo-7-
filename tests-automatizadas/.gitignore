@@ -8,3 +8,6 @@ playwright-report/
 
 # Log local del backend generado por ejecutar-pruebas (no se versiona)
 resultados/backend.log
+
+# Historial local de Allure (tendencias entre ejecuciones)
+allure-history/

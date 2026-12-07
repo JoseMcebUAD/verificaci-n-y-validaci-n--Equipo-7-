@@ -1,0 +1,37 @@
+Starting project at /workspaces/verificaci-n-y-validaci-n--Equipo-7-/Front-ledgerly-main/Front-ledgerly-main
+Using src/app as the root directory for Expo Router.
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+The following packages should be updated for best compatibility with the installed expo version:
+  expo@54.0.25 - expected version: ~54.0.37
+  expo-blur@15.0.7 - expected version: ~15.0.8
+  expo-camera@17.0.9 - expected version: ~17.0.10
+  expo-constants@18.0.10 - expected version: ~18.0.14
+  expo-linear-gradient@15.0.7 - expected version: ~15.0.8
+  expo-linking@8.0.9 - expected version: ~8.0.12
+  expo-router@6.0.15 - expected version: ~6.0.24
+  expo-status-bar@3.0.8 - expected version: ~3.0.9
+  react-native-gesture-handler@2.29.1 - expected version: ~2.28.0
+  @react-native-community/slider@5.1.1 - expected version: 5.0.1
+  babel-preset-expo@54.0.7 - expected version: ~54.0.10
+Your project may not work correctly until you install the expected versions of the packages.
+Waiting on http://localhost:8081
+Logs for your project will appear below.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+expo-router/babel is deprecated in favor of babel-preset-expo in SDK 50. To fix the issue, remove "expo-router/babel" from "plugins" in your babel.config.js file.
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  1.0% (1/1)
+Web node_modules/expo-router/entry.js ▓▓▓▓░░░░░░░░░░░░ 29.0% ( 98/287)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓░░░░░░░░░░░ 35.8% (290/494)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓░░░░░░░░ 53.4% (436/607)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 69.8% (624/747)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓░░░░ 80.0% (788/881)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 98.1% (957/966)
+Web Bundled 27916ms node_modules/expo-router/entry.js (990 modules)
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 196ms node_modules/expo-router/entry.js (1 module)
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 394ms node_modules/expo-router/entry.js (1 module)
+ LOG  [web] Logs will appear in the browser console
+Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Web Bundled 531ms node_modules/expo-router/entry.js (1 module)
+ LOG  [web] Logs will appear in the browser console

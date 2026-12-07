@@ -1,0 +1,3 @@
+JUnit 5: 849 resultados (desde Ledgerly-back-main/Ledgerly-back-main/build/test-results/test)
+Jest: 4 | Playwright: 9 | Appium: 0 | Seguridad: ESC-01:passed, ESC-02:failed, ESC-03:passed, ESC-04:passed, INC-003:passed
+Reporte de un solo archivo: tests-automatizadas/resultados/persona4-seguridad/2026-12-06/allure/reporte-allure-consolidado.html

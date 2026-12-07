@@ -1,0 +1,1 @@
+MySQL 8.0.41 en Docker (contenedor ledgerly-mysql, base ledgerly_test, datos no productivos)

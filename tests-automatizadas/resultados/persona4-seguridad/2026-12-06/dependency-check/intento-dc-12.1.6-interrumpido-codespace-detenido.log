@@ -1,0 +1,313 @@
+
+[2026-12-07T01:15:40.907Z] $ /workspaces/verificaci-n-y-validaci-n--Equipo-7-/Ledgerly-back-main/Ledgerly-back-main/gradlew --no-daemon -q :bootJar -x test
+[2026-12-07T01:16:03.815Z] código de salida: 0
+
+[2026-12-07T01:16:04.208Z] $ docker run --rm --user 1000:1000 -e HOME=/tmp -e JAVA_OPTS=-Xmx1536m -v /tmp/ledgerly-dc/backend-libs:/src/backend:ro -v /home/codespace/.cache/dependency-check-data:/usr/share/dependency-check/data -v /workspaces/verificaci-n-y-validaci-n--Equipo-7-/tests-automatizadas/resultados/persona4-seguridad/2026-12-06/dependency-check/backend:/report owasp/dependency-check:12.1.6 --project "Ledgerly backend (bootJar, runtime)" --scan /src/backend --format HTML --format JSON --format SARIF --prettyPrint --out /report --disableOssIndex --nvdApiDelay 6500
+[INFO] Checking for updates
+[WARN] An NVD API Key was not provided - it is highly recommended to use an NVD API key as the update can take a VERY long time without an API Key
+[INFO] NVD API has 439,443 records in this update
+[INFO] Downloaded 10,000/439,443 (2%)
+[INFO] Downloaded 20,000/439,443 (5%)
+[INFO] Downloaded 30,000/439,447 (7%)
+[INFO] Downloaded 40,000/439,447 (9%)
+[INFO] Downloaded 50,000/439,447 (11%)
+[INFO] Downloaded 60,000/439,447 (14%)
+[INFO] Downloaded 70,000/439,447 (16%)
+[INFO] Downloaded 80,000/439,447 (18%)
+[INFO] Downloaded 90,000/439,447 (20%)
+[INFO] Downloaded 100,000/439,447 (23%)
+[INFO] Downloaded 110,000/439,447 (25%)
+[INFO] Downloaded 120,000/439,447 (27%)
+[INFO] Downloaded 130,000/439,447 (30%)
+[INFO] Downloaded 140,000/439,447 (32%)
+[INFO] Downloaded 150,000/439,447 (34%)
+[INFO] Downloaded 160,000/439,447 (36%)
+[INFO] Downloaded 170,000/439,447 (39%)
+[INFO] Downloaded 180,000/439,447 (41%)
+[INFO] Downloaded 190,000/439,447 (43%)
+[INFO] Downloaded 200,000/439,447 (46%)
+[INFO] Downloaded 210,000/439,447 (48%)
+[INFO] Downloaded 220,000/439,447 (50%)
+[INFO] Downloaded 230,000/439,447 (52%)
+[INFO] Downloaded 240,000/439,447 (55%)
+[INFO] Downloaded 250,000/439,447 (57%)
+[INFO] Downloaded 260,000/439,447 (59%)
+[INFO] Downloaded 270,000/439,447 (61%)
+[INFO] Downloaded 280,000/439,447 (64%)
+[INFO] Downloaded 290,000/439,447 (66%)
+[INFO] Downloaded 300,000/439,447 (68%)
+[INFO] Downloaded 310,000/439,447 (71%)
+[INFO] Downloaded 320,000/439,447 (73%)
+[INFO] Downloaded 330,000/439,447 (75%)
+[INFO] Downloaded 340,000/439,447 (77%)
+[ERROR] Failed to process CVE-2026-6785
+org.owasp.dependencycheck.data.nvdcve.DatabaseException: Error updating 'CVE-2026-6785'; Value too long for column "URL CHARACTER VARYING(1000)": "'https://bugzilla.mozilla.org/buglist.cgi?bug_id=1935995%2C1999158%2C2015952%2C2... (1585)"; SQL statement:
+INSERT INTO reference (cveid, name, url, source) VALUES (?, ?, ?, ?) [22001-232]
+	at org.owasp.dependencycheck.data.nvdcve.CveDB.updateVulnerability(CveDB.java:1104)
+	at org.owasp.dependencycheck.data.update.nvd.api.NvdApiProcessor.updateCveDb(NvdApiProcessor.java:119)
+	at org.owasp.dependencycheck.data.update.nvd.api.NvdApiProcessor.call(NvdApiProcessor.java:96)
+	at org.owasp.dependencycheck.data.update.nvd.api.NvdApiProcessor.call(NvdApiProcessor.java:40)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[ERROR] Failed to process CVE-2026-6786
+org.owasp.dependencycheck.data.nvdcve.DatabaseException: Error updating 'CVE-2026-6786'; Value too long for column "URL CHARACTER VARYING(1000)": "'https://bugzilla.mozilla.org/buglist.cgi?bug_id=2010727%2C2019004%2C2019224%2C2... (1115)"; SQL statement:
+INSERT INTO reference (cveid, name, url, source) VALUES (?, ?, ?, ?) [22001-232]
+	at org.owasp.dependencycheck.data.nvdcve.CveDB.updateVulnerability(CveDB.java:1104)
+	at org.owasp.dependencycheck.data.update.nvd.api.NvdApiProcessor.updateCveDb(NvdApiProcessor.java:119)
+	at org.owasp.dependencycheck.data.update.nvd.api.NvdApiProcessor.call(NvdApiProcessor.java:96)
+	at org.owasp.dependencycheck.data.update.nvd.api.NvdApiProcessor.call(NvdApiProcessor.java:40)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[INFO] Downloaded 350,000/439,447 (80%)
+[INFO] Downloaded 360,000/439,447 (82%)
+[INFO] Downloaded 370,000/439,447 (84%)
+[INFO] Downloaded 380,000/439,447 (86%)
+[INFO] Downloaded 390,000/439,447 (89%)
+[INFO] Downloaded 400,000/439,447 (91%)
+[INFO] Downloaded 410,000/439,447 (93%)
+[INFO] Downloaded 420,000/439,447 (96%)
+[INFO] Downloaded 430,000/439,447 (98%)
+[INFO] Downloaded 439,447/439,447 (100%)
+[INFO] Completed processing batch 1/220 (0%) in 3,335ms
+[INFO] Completed processing batch 2/220 (1%) in 2,330ms
+[INFO] Completed processing batch 3/220 (1%) in 2,270ms
+[INFO] Completed processing batch 4/220 (2%) in 2,195ms
+[INFO] Completed processing batch 5/220 (2%) in 2,389ms
+[INFO] Completed processing batch 6/220 (3%) in 2,162ms
+[INFO] Completed processing batch 7/220 (3%) in 1,807ms
+[INFO] Completed processing batch 8/220 (4%) in 1,981ms
+[INFO] Completed processing batch 9/220 (4%) in 1,676ms
+[INFO] Completed processing batch 10/220 (5%) in 1,908ms
+[INFO] Completed processing batch 11/220 (5%) in 1,193ms
+[INFO] Completed processing batch 12/220 (5%) in 1,085ms
+[INFO] Completed processing batch 13/220 (6%) in 969ms
+[INFO] Completed processing batch 14/220 (6%) in 932ms
+[INFO] Completed processing batch 15/220 (7%) in 1,178ms
+[INFO] Completed processing batch 16/220 (7%) in 1,379ms
+[INFO] Completed processing batch 17/220 (8%) in 2,364ms
+[INFO] Completed processing batch 18/220 (8%) in 1,254ms
+[INFO] Completed processing batch 19/220 (9%) in 1,638ms
+[INFO] Completed processing batch 20/220 (9%) in 3,405ms
+[INFO] Completed processing batch 21/220 (10%) in 1,436ms
+[INFO] Completed processing batch 22/220 (10%) in 5,662ms
+[INFO] Completed processing batch 23/220 (10%) in 7,865ms
+[INFO] Completed processing batch 24/220 (11%) in 17,320ms
+[INFO] Completed processing batch 25/220 (11%) in 17,627ms
+[INFO] Completed processing batch 26/220 (12%) in 20,815ms
+[INFO] Completed processing batch 27/220 (12%) in 16,407ms
+[INFO] Completed processing batch 28/220 (13%) in 18,600ms
+[INFO] Completed processing batch 29/220 (13%) in 13,895ms
+[INFO] Completed processing batch 30/220 (14%) in 13,252ms
+[INFO] Completed processing batch 31/220 (14%) in 7,074ms
+[INFO] Completed processing batch 32/220 (15%) in 4,538ms
+[INFO] Completed processing batch 33/220 (15%) in 3,541ms
+[INFO] Completed processing batch 34/220 (15%) in 4,568ms
+[INFO] Completed processing batch 35/220 (16%) in 1,934ms
+[INFO] Completed processing batch 36/220 (16%) in 1,941ms
+[INFO] Completed processing batch 37/220 (17%) in 6,481ms
+[INFO] Completed processing batch 38/220 (17%) in 2,991ms
+[INFO] Completed processing batch 39/220 (18%) in 3,505ms
+[INFO] Completed processing batch 40/220 (18%) in 4,484ms
+[INFO] Completed processing batch 41/220 (19%) in 1,564ms
+[INFO] Completed processing batch 42/220 (19%) in 3,919ms
+[INFO] Completed processing batch 43/220 (20%) in 3,137ms
+[INFO] Completed processing batch 44/220 (20%) in 590ms
+[INFO] Completed processing batch 45/220 (20%) in 556ms
+[INFO] Completed processing batch 46/220 (21%) in 1,848ms
+[INFO] Completed processing batch 47/220 (21%) in 3,026ms
+[INFO] Completed processing batch 48/220 (22%) in 3,052ms
+[INFO] Completed processing batch 49/220 (22%) in 2,268ms
+[INFO] Completed processing batch 50/220 (23%) in 563ms
+[INFO] Completed processing batch 51/220 (23%) in 2,423ms
+[INFO] Completed processing batch 52/220 (24%) in 424ms
+[INFO] Completed processing batch 53/220 (24%) in 2,792ms
+[INFO] Completed processing batch 54/220 (25%) in 616ms
+[INFO] Completed processing batch 55/220 (25%) in 2,879ms
+[INFO] Completed processing batch 56/220 (25%) in 691ms
+[INFO] Completed processing batch 57/220 (26%) in 2,616ms
+[INFO] Completed processing batch 58/220 (26%) in 805ms
+[INFO] Completed processing batch 59/220 (27%) in 564ms
+[INFO] Completed processing batch 60/220 (27%) in 565ms
+[INFO] Completed processing batch 61/220 (28%) in 1,821ms
+[INFO] Completed processing batch 62/220 (28%) in 684ms
+[INFO] Completed processing batch 63/220 (29%) in 669ms
+[INFO] Completed processing batch 64/220 (29%) in 2,904ms
+[INFO] Completed processing batch 65/220 (30%) in 603ms
+[INFO] Completed processing batch 66/220 (30%) in 709ms
+[INFO] Completed processing batch 67/220 (30%) in 1,903ms
+[INFO] Completed processing batch 68/220 (31%) in 576ms
+[INFO] Completed processing batch 69/220 (31%) in 590ms
+[INFO] Completed processing batch 70/220 (32%) in 621ms
+[INFO] Completed processing batch 71/220 (32%) in 1,551ms
+[INFO] Completed processing batch 72/220 (33%) in 792ms
+[INFO] Completed processing batch 73/220 (33%) in 533ms
+[INFO] Completed processing batch 74/220 (34%) in 2,184ms
+[INFO] Completed processing batch 75/220 (34%) in 584ms
+[INFO] Completed processing batch 76/220 (35%) in 585ms
+[INFO] Completed processing batch 77/220 (35%) in 554ms
+[INFO] Completed processing batch 78/220 (35%) in 2,166ms
+[INFO] Completed processing batch 79/220 (36%) in 569ms
+[INFO] Completed processing batch 80/220 (36%) in 1,419ms
+[INFO] Completed processing batch 81/220 (37%) in 10,020ms
+[INFO] Completed processing batch 82/220 (37%) in 3,977ms
+[INFO] Completed processing batch 83/220 (38%) in 1,035ms
+[INFO] Completed processing batch 84/220 (38%) in 1,555ms
+[INFO] Completed processing batch 85/220 (39%) in 976ms
+[INFO] Completed processing batch 86/220 (39%) in 2,907ms
+[INFO] Completed processing batch 87/220 (40%) in 1,583ms
+[INFO] Completed processing batch 88/220 (40%) in 2,125ms
+[INFO] Completed processing batch 89/220 (40%) in 1,596ms
+[INFO] Completed processing batch 90/220 (41%) in 2,061ms
+[INFO] Completed processing batch 91/220 (41%) in 1,886ms
+[INFO] Completed processing batch 92/220 (42%) in 1,473ms
+[INFO] Completed processing batch 93/220 (42%) in 3,085ms
+[INFO] Completed processing batch 94/220 (43%) in 2,651ms
+[INFO] Completed processing batch 95/220 (43%) in 7,769ms
+[INFO] Completed processing batch 96/220 (44%) in 6,238ms
+[INFO] Completed processing batch 97/220 (44%) in 6,915ms
+[INFO] Completed processing batch 98/220 (45%) in 3,803ms
+[INFO] Completed processing batch 99/220 (45%) in 8,786ms
+[INFO] Completed processing batch 100/220 (45%) in 10,051ms
+[INFO] Completed processing batch 101/220 (46%) in 5,312ms
+[INFO] Completed processing batch 102/220 (46%) in 3,405ms
+[INFO] Completed processing batch 103/220 (47%) in 7,205ms
+[INFO] Completed processing batch 104/220 (47%) in 8,313ms
+[INFO] Completed processing batch 105/220 (48%) in 7,242ms
+[INFO] Completed processing batch 106/220 (48%) in 7,350ms
+[INFO] Completed processing batch 107/220 (49%) in 9,934ms
+[INFO] Completed processing batch 108/220 (49%) in 4,513ms
+[INFO] Completed processing batch 109/220 (50%) in 5,540ms
+[INFO] Completed processing batch 110/220 (50%) in 2,440ms
+[INFO] Completed processing batch 111/220 (50%) in 5,696ms
+[INFO] Completed processing batch 112/220 (51%) in 2,165ms
+[INFO] Completed processing batch 113/220 (51%) in 541ms
+[INFO] Completed processing batch 114/220 (52%) in 794ms
+[INFO] Completed processing batch 115/220 (52%) in 557ms
+[INFO] Completed processing batch 116/220 (53%) in 633ms
+[INFO] Completed processing batch 117/220 (53%) in 645ms
+[INFO] Completed processing batch 118/220 (54%) in 520ms
+[INFO] Completed processing batch 119/220 (54%) in 6,398ms
+[INFO] Completed processing batch 120/220 (55%) in 979ms
+[INFO] Completed processing batch 121/220 (55%) in 558ms
+[INFO] Completed processing batch 122/220 (55%) in 403ms
+[INFO] Completed processing batch 123/220 (56%) in 729ms
+[INFO] Completed processing batch 124/220 (56%) in 335ms
+[INFO] Completed processing batch 125/220 (57%) in 372ms
+[INFO] Completed processing batch 126/220 (57%) in 567ms
+[INFO] Completed processing batch 127/220 (58%) in 587ms
+[INFO] Completed processing batch 128/220 (58%) in 626ms
+[INFO] Completed processing batch 129/220 (59%) in 596ms
+[INFO] Completed processing batch 130/220 (59%) in 547ms
+[INFO] Completed processing batch 131/220 (60%) in 762ms
+[INFO] Completed processing batch 132/220 (60%) in 705ms
+[INFO] Completed processing batch 133/220 (60%) in 622ms
+[INFO] Completed processing batch 134/220 (61%) in 515ms
+[INFO] Completed processing batch 135/220 (61%) in 2,004ms
+[INFO] Completed processing batch 136/220 (62%) in 475ms
+[INFO] Completed processing batch 137/220 (62%) in 348ms
+[INFO] Completed processing batch 138/220 (63%) in 385ms
+[INFO] Completed processing batch 139/220 (63%) in 1,465ms
+[INFO] Completed processing batch 140/220 (64%) in 409ms
+[INFO] Completed processing batch 141/220 (64%) in 561ms
+[INFO] Completed processing batch 142/220 (65%) in 389ms
+[INFO] Completed processing batch 143/220 (65%) in 404ms
+[INFO] Completed processing batch 144/220 (65%) in 614ms
+[INFO] Completed processing batch 145/220 (66%) in 499ms
+[INFO] Completed processing batch 146/220 (66%) in 1,660ms
+[INFO] Completed processing batch 147/220 (67%) in 460ms
+[INFO] Completed processing batch 148/220 (67%) in 537ms
+[INFO] Completed processing batch 149/220 (68%) in 453ms
+[INFO] Completed processing batch 150/220 (68%) in 1,113ms
+[INFO] Completed processing batch 151/220 (69%) in 317ms
+[INFO] Completed processing batch 152/220 (69%) in 336ms
+[INFO] Completed processing batch 153/220 (70%) in 441ms
+[INFO] Completed processing batch 154/220 (70%) in 481ms
+[INFO] Completed processing batch 155/220 (70%) in 273ms
+[INFO] Completed processing batch 156/220 (71%) in 328ms
+[INFO] Completed processing batch 157/220 (71%) in 3,699ms
+[INFO] Completed processing batch 158/220 (72%) in 388ms
+[INFO] Completed processing batch 159/220 (72%) in 361ms
+[INFO] Completed processing batch 160/220 (73%) in 393ms
+[INFO] Completed processing batch 161/220 (73%) in 375ms
+[INFO] Completed processing batch 162/220 (74%) in 593ms
+[INFO] Completed processing batch 163/220 (74%) in 838ms
+[INFO] Completed processing batch 164/220 (75%) in 613ms
+[INFO] Completed processing batch 165/220 (75%) in 373ms
+[INFO] Completed processing batch 166/220 (75%) in 466ms
+[INFO] Completed processing batch 167/220 (76%) in 277ms
+[INFO] Completed processing batch 168/220 (76%) in 503ms
+[INFO] Completed processing batch 169/220 (77%) in 3,879ms
+[INFO] Completed processing batch 170/220 (77%) in 478ms
+[INFO] Completed processing batch 171/220 (78%) in 501ms
+[INFO] Completed processing batch 172/220 (78%) in 429ms
+[INFO] Completed processing batch 173/220 (79%) in 453ms
+[INFO] Completed processing batch 174/220 (79%) in 451ms
+[INFO] Completed processing batch 175/220 (80%) in 419ms
+[INFO] Completed processing batch 176/220 (80%) in 578ms
+[INFO] Completed processing batch 177/220 (80%) in 294ms
+[INFO] Completed processing batch 178/220 (81%) in 1,154ms
+[INFO] Completed processing batch 179/220 (81%) in 2,785ms
+[INFO] Completed processing batch 180/220 (82%) in 329ms
+[INFO] Completed processing batch 181/220 (82%) in 252ms
+[INFO] Completed processing batch 182/220 (83%) in 279ms
+[INFO] Completed processing batch 183/220 (83%) in 391ms
+[INFO] Completed processing batch 184/220 (84%) in 345ms
+[INFO] Completed processing batch 185/220 (84%) in 314ms
+[INFO] Completed processing batch 186/220 (85%) in 212ms
+[INFO] Completed processing batch 187/220 (85%) in 209ms
+[INFO] Completed processing batch 188/220 (85%) in 224ms
+[INFO] Completed processing batch 189/220 (86%) in 153ms
+[INFO] Completed processing batch 190/220 (86%) in 240ms
+[INFO] Completed processing batch 191/220 (87%) in 227ms
+[INFO] Completed processing batch 192/220 (87%) in 204ms
+[INFO] Completed processing batch 193/220 (88%) in 142ms
+[INFO] Completed processing batch 194/220 (88%) in 184ms
+[INFO] Completed processing batch 195/220 (89%) in 973ms
+[INFO] Completed processing batch 196/220 (89%) in 126ms
+[INFO] Completed processing batch 197/220 (90%) in 187ms
+[INFO] Completed processing batch 198/220 (90%) in 121ms
+[INFO] Completed processing batch 199/220 (90%) in 211ms
+[INFO] Completed processing batch 200/220 (91%) in 274ms
+[INFO] Completed processing batch 201/220 (91%) in 149ms
+[INFO] Completed processing batch 202/220 (92%) in 185ms
+[INFO] Completed processing batch 203/220 (92%) in 251ms
+[INFO] Completed processing batch 204/220 (93%) in 231ms
+[INFO] Completed processing batch 205/220 (93%) in 161ms
+[INFO] Completed processing batch 206/220 (94%) in 376ms
+[INFO] Completed processing batch 207/220 (94%) in 160ms
+[INFO] Completed processing batch 208/220 (95%) in 95ms
+[INFO] Completed processing batch 209/220 (95%) in 111ms
+[INFO] Completed processing batch 210/220 (95%) in 253ms
+[INFO] Completed processing batch 211/220 (96%) in 159ms
+[INFO] Completed processing batch 212/220 (96%) in 183ms
+[INFO] Completed processing batch 213/220 (97%) in 410ms
+[INFO] Completed processing batch 214/220 (97%) in 98ms
+[INFO] Completed processing batch 215/220 (98%) in 78ms
+[INFO] Completed processing batch 216/220 (98%) in 144ms
+[INFO] Completed processing batch 217/220 (99%) in 85ms
+[INFO] Completed processing batch 218/220 (99%) in 76ms
+[INFO] Completed processing batch 219/220 (100%) in 83ms
+[INFO] Completed processing batch 220/220 (100%) in 104ms
+[INFO] Updating CISA Known Exploited Vulnerability list: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+[INFO] Begin database defrag
+[INFO] End database defrag (16196 ms)
+[INFO] Check for updates complete (1492796 ms)
+[INFO] 
+
+Dependency-Check is an open source tool performing a best effort analysis of 3rd party dependencies; false positives and false negatives may exist in the analysis performed by the tool. Use of the tool and the reporting provided constitutes acceptance for use in an AS IS condition, and there are NO warranties, implied or otherwise, with regard to the analysis or its use. Any use of the tool and the reporting provided is at the user's risk. In no event shall the copyright holder or OWASP be held liable for any damages whatsoever arising out of or in connection with the use of this tool, the analysis performed, or the resulting report.
+
+
+   About ODC: https://dependency-check.github.io/DependencyCheck/general/internals.html
+   False Positives: https://dependency-check.github.io/DependencyCheck/general/suppression.html
+
+💖 Sponsor: https://github.com/sponsors/jeremylong
+
+
+[INFO] Analysis Started
+[INFO] Finished Archive Analyzer (2 seconds)
+[INFO] Finished File Name Analyzer (0 seconds)
+[INFO] Finished Jar Analyzer (1 seconds)

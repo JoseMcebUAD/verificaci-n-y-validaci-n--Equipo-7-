@@ -1,0 +1,38 @@
+{
+  "escaneo": "ESC-01",
+  "herramienta": "Semgrep",
+  "imagen": "semgrep/semgrep:latest",
+  "reglas": [
+    "p/java",
+    "p/typescript",
+    "p/owasp-top-ten",
+    "p/secrets"
+  ],
+  "excluir": [
+    "node_modules",
+    "build",
+    ".gradle",
+    "dist",
+    "web-build",
+    ".expo",
+    "allure-results",
+    "allure-report",
+    "allure-history",
+    "playwright-report",
+    "test-results",
+    "resultados",
+    "reports"
+  ],
+  "objetivos": [
+    "Ledgerly-back-main",
+    "Front-ledgerly-main",
+    "tests-automatizadas"
+  ],
+  "commit": "b074f49 (con cambios locales sin commit)",
+  "inicio": "2026-12-07T00:58:21.726Z",
+  "version": "1.187.0",
+  "codigo": 0,
+  "segundos": 85.257,
+  "fin": "2026-12-07T01:00:04.591Z",
+  "estado": "EJECUTADA"
+}

@@ -1,0 +1,27 @@
+{
+  "escaneo": "ESC-02",
+  "herramienta": "OWASP Dependency-Check",
+  "imagen": "owasp/dependency-check:12.1.6",
+  "commit": "dadab9c (con cambios locales sin commit)",
+  "nvd_api_key": "no (descarga de NVD más lenta)",
+  "inicio": "2026-12-07T02:48:30.437Z",
+  "corridas": [
+    {
+      "nombre": "backend",
+      "objetivo": "Ledgerly-back-main/Ledgerly-back-main/build/libs/app-back-0.0.1-SNAPSHOT.jar (BOOT-INF/lib, 93 bibliotecas)",
+      "codigo": 0,
+      "segundos": 35.235,
+      "reporte": "tests-automatizadas/resultados/persona4-seguridad/2026-12-06/dependency-check/backend"
+    },
+    {
+      "nombre": "frontend",
+      "objetivo": "Front-ledgerly-main/Front-ledgerly-main/package-lock.json",
+      "codigo": 0,
+      "segundos": 37.466,
+      "reporte": "tests-automatizadas/resultados/persona4-seguridad/2026-12-06/dependency-check/frontend"
+    }
+  ],
+  "version": "12.1.6",
+  "fin": "2026-12-07T02:50:01.277Z",
+  "estado": "EJECUTADA"
+}

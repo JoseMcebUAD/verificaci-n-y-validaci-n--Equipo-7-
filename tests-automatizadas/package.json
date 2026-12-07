@@ -9,8 +9,10 @@
     "sec:depcheck": "node security/run-dependency-check.js",
     "sec:trivy": "node security/run-trivy.js",
     "sec:zap": "node security/run-zap.js",
-    "sec:all": "npm run sec:semgrep && npm run sec:depcheck && npm run sec:trivy && npm run sec:zap",
-    "report": "node security/generate-environment.js && allure generate allure-results --clean -o allure-report",
+    "sec:all": "npm run sec:semgrep && npm run sec:depcheck && npm run sec:trivy && npm run sec:zap && npm run sec:resumen",
+    "sec:resumen": "node security/resumen-seguridad.js",
+    "sec:entorno-aislado": "bash security/ejecutar-seguridad.sh todo",
+    "report": "node allure/consolidar-allure.js",
     "clean": "node security/clean.js"
   },
   "devDependencies": {
