@@ -14,7 +14,7 @@
 - Actividades asignadas: pruebas funcionales Android con Appium (UiAutomator2 + WebdriverIO) de CP-0001 (registro), CP-0003 (inicio de sesión, 3 variantes) y CP-0008 (aceptación de deuda pendiente); generar e instalar un APK propio de pruebas (sin Expo Go); emulador Android 10 (API 29); agregar `testID` estables en el front.
 - Fecha: 06-12-2026 (ejecución final válida: 19:01:09 CST, carpeta `2026-12-06_19-01-09`)
 - Rama y commit probado:
-  - Front-ledgerly (`codigo/Front-ledgerly`): rama `persona2-appium`, commit `2756265` (base `main` `c65921d`). Commit solo local, sin push.
+  - Front-ledgerly (`codigo/Front-ledgerly`): rama `persona2-appium`, commit `2756265` (base `main` `c65921d`). Commit solo local; después se reescribió como `9e574b4` solo para cambiar el mensaje (mismo contenido). En el repo del equipo los mismos cambios están en el commit `a8326d0` de la rama `persona2-appium`.
   - Ledgerly-back (`codigo/Ledgerly-back`): rama `main`, commit `1ea4a4d`, sin cambios.
   - APK probado: `tests-automatizadas/appium/apk/ledgerly-test.apk`, SHA-256 `96e41f6f3d5af46b5baf4b5427436b193df77144a64005cbed6ca6c56b153ab0`.
 
