@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { registrar, crearAmistad } from "../../helpers/api";
 
-const apiUrl = process.env.API_URL || "http://localhost:8080/api";
+const apiUrl = (process.env.API_URL || "http://localhost:8080/api").replace(/\/?$/, "/");
 const webUrl = process.env.WEB_URL || "http://localhost:8081";
 
 test("CP-0005 Deuda entre dos usuarios", async ({ browser, playwright }) => {
@@ -58,7 +58,7 @@ test("CP-0005 Deuda entre dos usuarios", async ({ browser, playwright }) => {
       await pageA.getByTestId("debt-create").click();
 
       await expect(pageA.getByText(purpose)).toBeVisible({ timeout: 15_000 });
-      const response = await api.get("/debt-between-users", {
+      const response = await api.get("debt-between-users?role=CREDITOR&status=PENDING", {
         headers: { Authorization: `Bearer ${a.token}` },
       });
       const responseText = await response.text();
@@ -83,7 +83,7 @@ test("CP-0005 Deuda entre dos usuarios", async ({ browser, playwright }) => {
       const notification = pageB.getByText(purpose, { exact: true })
         .locator("..").locator("..").locator("..");
       await expect(notification).toBeVisible({ timeout: 15_000 });
-      const pendingResponse = await api.get(`/debt-between-users/${debtId}`, {
+      const pendingResponse = await api.get(`debt-between-users/${debtId}`, {
         headers: { Authorization: `Bearer ${b.token}` },
       });
       expect(pendingResponse.ok()).toBeTruthy();
@@ -91,7 +91,7 @@ test("CP-0005 Deuda entre dos usuarios", async ({ browser, playwright }) => {
       await notification.getByRole("button", { name: "Aceptar" }).click();
 
       await expect.poll(async () => {
-        const response = await api.get(`/debt-between-users/${debtId}`, {
+        const response = await api.get(`debt-between-users/${debtId}`, {
           headers: { Authorization: `Bearer ${b.token}` },
         });
         if (!response.ok()) return `HTTP ${response.status()}`;

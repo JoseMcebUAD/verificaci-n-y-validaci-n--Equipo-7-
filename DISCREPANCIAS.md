@@ -29,3 +29,16 @@
 - Los cuatro escaneos usan scripts de Node. Si una herramienta no existe, el script informa el bloqueo y termina con error.
 - CPA-W05 esta etiquetado como `riesgo-conocido`.
 - Las pruebas de interfaz usan una sola espera por condicion. Los reintentos vienen del reporte de Playwright y no son pausas fijas.
+
+## Pruebas agregadas el 30 de noviembre (Mockito, Jest y API)
+
+- `Group.generateDebts()` no existe. La generacion de las deudas del grupo esta en `CreateGroupDebtUseCase`. `GroupGenerateDebtsTest` prueba ese caso de uso.
+- El servidor no recibe el total de la deuda grupal. Solo crea una deuda por cada monto que manda el cliente. La suma de las partes solo se puede controlar en el cliente.
+- El reparto equitativo se extrajo de `addMembersGroupDebt.tsx` a `src/libs/splitAmount.ts` sin cambiar el calculo, para probarlo con Jest. La pantalla ahora usa esas funciones.
+- `DebtBetweenUsers.confirmPayment()` no revisa el estado. Por eso se agrego una verificacion adicional de CP-0009 que falla (hallazgo).
+- `AcceptDebtUseCase` tiene cinco decisiones y no tres. V(G) = 6.
+- El backend tiene dos proyectos con el plugin de Spring Boot (`app-back` y `model`). `gradlew bootRun` tambien ejecuta `:model:bootRun`, que falla porque no tiene base de datos. Se usa `gradlew :bootRun`.
+- El `jwt.secret` de `application.properties` mide 120 bits. JJWT 0.12.6 exige al menos 256 bits y el backend no arranca (WeakKeyException). Para las pruebas se define `JWT_SECRET` con una clave aleatoria que no se guarda.
+- Con la URL de H2 por defecto el backend arranca, pero todas las consultas a la tabla `user` fallan porque USER es palabra reservada en H2 2.x. La ejecucion de las pruebas de API se hizo con MySQL 8.0.41 y la base `ledgerly_test`. Sin MySQL, los scripts usan H2 con `MODE=MySQL;NON_KEYWORDS=USER`.
+- Las pruebas de Java no usan anotaciones de Allure para no agregar dependencias. Se identifican con `@Tag` y `@DisplayName` con el ID del caso.
+- En `deuda-entre-usuarios.web.spec.ts` se busca `debtorSummary.userId`, pero la API responde `debtor_summary.id`.
