@@ -1,6 +1,7 @@
 package toast.appback.src.debts.application;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import toast.appback.src.debts.application.communication.command.EditDebtStatusCommand;
@@ -159,5 +160,51 @@ class ConfirmDebtPaymentTest {
 
         // Publicar eventos
         verify(domainEventBus).publishAll(any());
+    }
+
+    // ---------------------------------------
+    // 6) Dominio rechaza la transicion (INC-002 / CP-0009)
+    //    Cuando la deuda esta en ACCEPTED, el dominio ahora devuelve Result.failure
+    //    y el caso de uso debe lanzar AcceptDebtException sin guardar ni publicar eventos.
+    // ---------------------------------------
+    @Disabled("Depende de resolver INC-002; fuera de alcance acordado para esta iteracion de Persona 3")
+    @Test
+    void execute_ShouldThrow_WhenDomainRejectsInvalidStateTransition() {
+        Context ctx = Context.load("P", "D");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers acceptedDebt =
+                DebtBetweenUsers.load(DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.ACCEPTED);
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(acceptedDebt));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+
+        verify(debtRepository, never()).save(any(DebtBetweenUsers.class));
+        verify(domainEventBus, never()).publishAll(any());
+        assertEquals(Status.ACCEPTED, acceptedDebt.getStatus());
+    }
+
+    @Disabled("Depende de resolver INC-002; fuera de alcance acordado para esta iteracion de Persona 3")
+    @Test
+    void execute_ShouldThrow_WhenDomainRejectsBecauseAlreadyConfirmed() {
+        Context ctx = Context.load("P", "D");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers confirmedDebt =
+                DebtBetweenUsers.load(DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.PAYMENT_CONFIRMED);
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(confirmedDebt));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+        verify(debtRepository, never()).save(any(DebtBetweenUsers.class));
     }
 }

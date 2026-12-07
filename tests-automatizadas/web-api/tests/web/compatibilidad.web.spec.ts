@@ -12,7 +12,7 @@ test("CPA-W06 Varios navegadores", async ({ page }) => {
   );
   await test.step("Abrir registro", async () => {
     await page.goto("/");
-    await expect(page.getByText("Iniciar sesión")).toBeVisible();
+    await expect(page.getByTestId("login-submit").getByText("Iniciar sesión")).toBeVisible();
   });
   await test.step("Verificar elementos comunes", async () => {
     await expect(page.getByPlaceholder("Correo electrónico")).toBeVisible();

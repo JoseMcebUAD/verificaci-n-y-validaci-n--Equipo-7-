@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { registrar, crearAmistad, crearGrupo } from "../../helpers/api";
 
-test("CPA-W05 Deuda grupal en partes iguales", async ({ page, request }) => {
+test("CP-0006 Deuda grupal en partes iguales", async ({ page, request }) => {
   test.info().annotations.push(
     { type: "parentSuite", description: "Playwright Web" },
     { type: "epic", description: "Ledgerly" },
@@ -10,6 +10,7 @@ test("CPA-W05 Deuda grupal en partes iguales", async ({ page, request }) => {
     { type: "tag", description: "SP-03" },
     { type: "tag", description: "riesgo-conocido" },
     { type: "tag", description: "RP-02" },
+    { type: "tag", description: "CP-0006" },
     { type: "severity", description: "critical" },
   );
   let creador: Awaited<ReturnType<typeof registrar>>;
@@ -27,17 +28,17 @@ test("CPA-W05 Deuda grupal en partes iguales", async ({ page, request }) => {
   });
   await test.step("Entrar y crear deuda grupal", async () => {
     await page.goto("/(auth)/login");
-    await page.getByPlaceholder("Correo electrónico").fill(creador!.email);
-    await page.getByPlaceholder("Contraseña").fill(creador!.password);
-    await page.getByRole("button", { name: "Iniciar sesión" }).click();
-    await expect(page.getByText("Por pagar")).toBeVisible();
+    await page.getByTestId("login-email").fill(creador!.email);
+    await page.getByTestId("login-password").fill(creador!.password);
+    await page.getByTestId("login-submit").click();
+    await expect(page).toHaveURL(/\/debts/, { timeout: 15_000 });
     await page.goto(`/(modals)/newGroupDebt?groupId=${groupId}`);
-    await page.getByText("Concepto").locator("..").getByRole("textbox").fill("Cena");
-    await page.getByText("Descripción").locator("..").getByRole("textbox").fill("Reparto del grupo");
-    await page.getByText("Partes iguales").click();
-    await page.getByText("Monto").locator("..").getByRole("textbox").fill("10.00");
-    await page.getByRole("button", { name: "Continuar" }).click();
-    await page.getByRole("button", { name: "Finalizar deuda" }).click();
+    await page.getByTestId("group-debt-concept").fill("Cena");
+    await page.getByTestId("group-debt-description").fill("Reparto del grupo");
+    await page.getByTestId("group-debt-split-equal").click();
+    await page.getByTestId("group-debt-amount").fill("10.00");
+    await page.getByTestId("group-debt-continue").click();
+    await page.getByTestId("group-debt-finalize").click();
   });
   await expect(page.getByText("Éxito").or(page.getByText("Por pagar"))).toBeVisible({ timeout: 15_000 });
 });

@@ -10,6 +10,7 @@ import {
 import { Button } from "@component/Button";
 import { AuthInput } from "@component/AuthInput";
 import { authService } from "@service/authService";
+import { router } from "expo-router";
 
 const countryCodeDefault = "+52"; 
 
@@ -42,6 +43,7 @@ export default function SignupScreen() {
                     number: phoneNumber,
                 },
             });
+            router.replace("/debts");
         } catch (error: any) {
             Alert.alert(
                 error instanceof Error ? error.message : "Ocurrió un error"
@@ -57,12 +59,14 @@ export default function SignupScreen() {
             <View style={styles.inputContainer}>
                 <AuthInput
                     placeholder="Nombre"
+                    testID="signup-first-name"
                     value={firstName}
                     onChangeText={setFirstName}
                     containerStyle={styles.input}
                 />
                 <AuthInput
                     placeholder="Apellido"
+                    testID="signup-last-name"
                     value={lastName}
                     onChangeText={setLastName}
                     containerStyle={styles.input}
@@ -76,6 +80,7 @@ export default function SignupScreen() {
                 />
                 <AuthInput
                     placeholder="Teléfono"
+                    testID="signup-phone"
                     value={phoneNumber}
                     onChangeText={setPhoneNumber}
                     keyboardType="phone-pad"
@@ -83,6 +88,7 @@ export default function SignupScreen() {
                 />
                 <AuthInput
                     placeholder="Correo"
+                    testID="signup-email"
                     value={email}
                     onChangeText={setEmail}
                     keyboardType="email-address"
@@ -91,6 +97,7 @@ export default function SignupScreen() {
                 />
                 <AuthInput
                     placeholder="Contraseña"
+                    testID="signup-password"
                     value={password}
                     onChangeText={setPassword}
                     secureTextEntry
@@ -101,6 +108,7 @@ export default function SignupScreen() {
             <View style={styles.policyRow}>
                 <TouchableOpacity
                     style={styles.checkbox}
+                    testID="signup-policy"
                     onPress={() => setAcceptPolicy(!acceptPolicy)}
                 >
                     {acceptPolicy ? (
@@ -124,6 +132,7 @@ export default function SignupScreen() {
 
             <Button
                 title="Crear Cuenta"
+                testID="signup-submit"
                 onPress={handleRegister}
                 disabled={loading || !acceptPolicy}
                 style={[

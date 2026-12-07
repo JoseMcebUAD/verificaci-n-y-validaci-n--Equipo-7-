@@ -66,6 +66,7 @@ export default function LoginScreen() {
                 <Text style={styles.loginTitle}>Iniciar sesión</Text>
                 <AuthInput
                     placeholder="Correo electrónico"
+                    testID="login-email"
                     value={email}
                     onChangeText={setEmail}
                     keyboardType="email-address"
@@ -79,6 +80,7 @@ export default function LoginScreen() {
                 />
                 <AuthInput
                     placeholder="Contraseña"
+                    testID="login-password"
                     value={password}
                     onChangeText={setPassword}
                     secureTextEntry
@@ -98,6 +100,7 @@ export default function LoginScreen() {
                 </View>
                 <Button
                     title={loading ? "Cargando..." : "Iniciar sesión"}
+                    testID="login-submit"
                     onPress={handleLogin}
                     disabled={loading}
                     style={styles.loginButton}
@@ -111,6 +114,7 @@ export default function LoginScreen() {
                 </Text>
                 <Button
                     title="Regístrate"
+                    testID="login-register"
                     onPress={() => router.push("signup")}
                     style={styles.registerButton}
                     textStyle={styles.registerButtonText}

@@ -64,6 +64,7 @@ export default function NewGroupScreen() {
                 <Text style={styles.label}>Nombre del grupo</Text>
                 <TextInput
                     style={styles.input}
+                    testID="group-name"
                     placeholder="Ej. Viaje a Cancún"
                     value={groupName}
                     onChangeText={setGroupName}
@@ -74,6 +75,7 @@ export default function NewGroupScreen() {
                 <Text style={styles.label}>Descripción</Text>
                 <TextInput
                     style={styles.input}
+                    testID="group-description"
                     placeholder="Ej. Gastos del viaje"
                     value={description}
                     onChangeText={setDescription}
@@ -85,6 +87,7 @@ export default function NewGroupScreen() {
                 <View style={styles.row}>
                     <TextInput
                         style={[styles.input, { flex: 1 }]}
+                        testID="group-member-search"
                         placeholder="Escribe un nombre"
                         value={memberName}
                         onChangeText={(text) => {
@@ -94,6 +97,7 @@ export default function NewGroupScreen() {
                     />
                     <Pressable
                         style={styles.plusButton}
+                        testID="group-member-search-toggle"
                         onPress={() => setShowSuggestions(!showSuggestions)}
                     >
                         <Text style={styles.plusText}>+</Text>
@@ -107,6 +111,7 @@ export default function NewGroupScreen() {
                         {filteredFriends.map((friend) => (
                             <Pressable
                                 key={friend.id}
+                                testID={`group-member-${friend.id}`}
                                 style={styles.suggestionItem}
                                 onPress={() => addMember(friend)}
                             >
@@ -138,6 +143,7 @@ export default function NewGroupScreen() {
 
             <Button
                 title={"Crear grupo"}
+                testID="group-create-submit"
                 style={styles.loginButton}
                 textStyle={styles.loginButtonText}
                 onPress={handleCreateGroup}

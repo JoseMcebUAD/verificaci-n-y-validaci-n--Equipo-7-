@@ -32,6 +32,7 @@ export default function NewDebtScreen() {
             <DebtModalHeader title="Nueva deuda" action="back"/>
             <Input
                 label="Concepto"
+                testID="debt-concept"
                 value={concept}
                 onChangeText={setConcept}
                 style={styles.input}
@@ -39,6 +40,7 @@ export default function NewDebtScreen() {
             />
             <Input
                 label="Monto"
+                testID="debt-amount"
                 value={amount}
                 onChangeText={handleAmountChange}
                 keyboardType="numeric"
@@ -51,6 +53,7 @@ export default function NewDebtScreen() {
             )}
             <Input
                 label="Descripción"
+                testID="debt-description"
                 value={description}
                 onChangeText={setDescription}
                 multiline
@@ -59,6 +62,7 @@ export default function NewDebtScreen() {
             />
             <Button
                 title="Continuar"
+                testID="debt-continue"
                 onPress={handleContinue}
                 disabled={!canContinue}
                 style={[styles.continueBtn, !canContinue && { backgroundColor: "#bbb" }]}

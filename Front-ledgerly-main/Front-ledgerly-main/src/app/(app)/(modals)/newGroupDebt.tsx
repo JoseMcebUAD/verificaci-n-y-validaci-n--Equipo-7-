@@ -68,6 +68,7 @@ export default function NewGroupDebtScreen() {
                 </View>
                 <Input
                     label="Concepto"
+                    testID="group-debt-concept"
                     value={concept}
                     onChangeText={setConcept}
                     maxLength={60}
@@ -75,6 +76,7 @@ export default function NewGroupDebtScreen() {
                 />
                 <Input
                     label="Descripción"
+                    testID="group-debt-description"
                     value={description}
                     onChangeText={setDescription}
                     multiline
@@ -84,6 +86,7 @@ export default function NewGroupDebtScreen() {
                 />
                 <View style={styles.splitRow}>
                     <Pressable
+                        testID="group-debt-split-equal"
                         style={[styles.splitBtn, splitMode === "equal" && styles.splitBtnActive]}
                         onPress={() => setSplitMode("equal")}
                     >
@@ -100,6 +103,7 @@ export default function NewGroupDebtScreen() {
                 {splitMode === "equal" && (
                     <Input
                         label="Monto"
+                        testID="group-debt-amount"
                         value={amount}
                         onChangeText={handleAmountChange}
                         keyboardType="numeric"
@@ -108,6 +112,7 @@ export default function NewGroupDebtScreen() {
                 )}
                 <Button
                     title="Continuar"
+                    testID="group-debt-continue"
                     onPress={handleContinue}
                     style={styles.continueBtn}
                 />

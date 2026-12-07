@@ -8,28 +8,42 @@ function metadatos() {
     { type: "feature", description: "FS-01 cuenta y autenticación" },
     { type: "story", description: "CU-01 Crear cuenta" },
     { type: "tag", description: "SP-03" },
+    { type: "tag", description: "CP-0001" },
     { type: "severity", description: "critical" },
   );
 }
 
-test("CPA-W01 Registro desde la pantalla web", async ({ page }) => {
+test("CP-0001 Registro desde la pantalla web", async ({ page }) => {
   metadatos();
   const email = uniqueEmail();
+  const consoleErrors: string[] = [];
+  const failedRequests: string[] = [];
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+  page.on("requestfailed", request => {
+    if (request.url().includes("8080") || request.url().includes("8081")) {
+      failedRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`);
+    }
+  });
   await test.step("Preparar datos unicos", async () => {});
   await test.step("Abrir registro", async () => {
     await page.goto("/");
-    await page.getByRole("button", { name: "Regístrate" }).click();
+    await page.getByTestId("login-register").click();
   });
   await test.step("Completar el registro", async () => {
-    await page.getByPlaceholder("Nombre").fill("Daniela");
-    await page.getByPlaceholder("Apellido").fill("Villarino");
-    await page.getByPlaceholder("Teléfono").fill(uniquePhone());
-    await page.getByPlaceholder("Correo").fill(email);
-    await page.getByPlaceholder("Contraseña").fill(testPassword());
-    await page.getByText("Acepto las").locator("..").click();
+    await page.getByTestId("signup-first-name").fill("Daniela");
+    await page.getByTestId("signup-last-name").fill("Villarino");
+    await page.getByTestId("signup-phone").fill(uniquePhone());
+    await page.getByTestId("signup-email").fill(email);
+    await page.getByTestId("signup-password").fill(testPassword());
+    await page.getByTestId("signup-policy").click();
   });
   await test.step("Verificar registro", async () => {
-    await page.getByRole("button", { name: "Crear Cuenta" }).click();
-    await expect(page.getByText("Por pagar").or(page.getByText("Por cobrar"))).toBeVisible({ timeout: 15_000 });
+    await page.getByTestId("signup-submit").click();
+    await expect(page).toHaveURL(/\/debts/, { timeout: 15_000 });
+    await expect(page.getByText(testPassword(), { exact: true })).toHaveCount(0);
+    expect(consoleErrors, `Errores de consola: ${consoleErrors.join(" | ")}`).toEqual([]);
+    expect(failedRequests, `Solicitudes fallidas: ${failedRequests.join(" | ")}`).toEqual([]);
   });
 });

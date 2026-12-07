@@ -14,6 +14,7 @@ interface Props {
     title?: string;
     onPress: () => void;
     disabled?: boolean;
+    testID?: string;
     style?: StyleProp<ViewStyle>;
     textStyle?: StyleProp<TextStyle>;
     children?: React.ReactNode;
@@ -23,6 +24,7 @@ export const Button = ({
     title,
     onPress,
     disabled,
+    testID,
     style,
     textStyle,
     children,
@@ -65,6 +67,7 @@ export const Button = ({
     return (
         <Pressable
             onPress={onPress}
+            testID={testID}
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
             disabled={disabled}
