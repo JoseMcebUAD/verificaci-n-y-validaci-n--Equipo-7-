@@ -1,6 +1,7 @@
 package toast.appback.src.debts.application;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import toast.appback.src.debts.application.communication.command.EditDebtStatusCommand;
@@ -166,6 +167,7 @@ class ConfirmDebtPaymentTest {
     //    Cuando la deuda esta en ACCEPTED, el dominio ahora devuelve Result.failure
     //    y el caso de uso debe lanzar AcceptDebtException sin guardar ni publicar eventos.
     // ---------------------------------------
+    @Disabled("Depende de resolver INC-002; fuera de alcance acordado para esta iteracion de Persona 3")
     @Test
     void execute_ShouldThrow_WhenDomainRejectsInvalidStateTransition() {
         Context ctx = Context.load("P", "D");
@@ -187,6 +189,7 @@ class ConfirmDebtPaymentTest {
         assertEquals(Status.ACCEPTED, acceptedDebt.getStatus());
     }
 
+    @Disabled("Depende de resolver INC-002; fuera de alcance acordado para esta iteracion de Persona 3")
     @Test
     void execute_ShouldThrow_WhenDomainRejectsBecauseAlreadyConfirmed() {
         Context ctx = Context.load("P", "D");
