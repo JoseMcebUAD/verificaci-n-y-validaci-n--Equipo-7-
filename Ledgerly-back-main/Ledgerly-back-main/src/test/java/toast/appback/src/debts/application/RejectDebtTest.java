@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import toast.appback.src.debts.application.communication.command.EditDebtStatusCommand;
 import toast.appback.src.debts.application.communication.result.DebtBetweenUsersView;
+import toast.appback.src.debts.application.exceptions.AcceptDebtException;
 import toast.appback.src.debts.application.exceptions.DebtNotFound;
 import toast.appback.src.debts.application.exceptions.DebtorNotFound;
 import toast.appback.src.debts.application.exceptions.UnauthorizedActionException;
@@ -157,5 +158,30 @@ public class RejectDebtTest {
 
         verify(debtRepository).save(debt);
         verify(domainEventBus).publishAll(any());
+    }
+
+    // ---------------------------------------------------------
+    // 6) Dominio rechaza: no se puede rechazar una deuda ya ACCEPTED
+    // ---------------------------------------------------------
+
+    @Test
+    void execute_ShouldThrow_WhenDebtAlreadyAccepted() {
+        Context ctx = Context.load("Purpose", "Desc");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers aceptada = DebtBetweenUsers.load(
+                DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.ACCEPTED
+        );
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(aceptada));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+
+        verify(debtRepository, never()).save(any(DebtBetweenUsers.class));
+        verify(domainEventBus, never()).publishAll(any());
     }
 }

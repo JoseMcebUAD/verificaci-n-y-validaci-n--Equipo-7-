@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import toast.appback.src.debts.application.communication.command.EditDebtStatusCommand;
 import toast.appback.src.debts.application.communication.result.DebtBetweenUsersView;
+import toast.appback.src.debts.application.exceptions.AcceptDebtException;
 import toast.appback.src.debts.application.exceptions.DebtNotFound;
 import toast.appback.src.debts.application.exceptions.DebtorNotFound;
 import toast.appback.src.debts.application.exceptions.UnauthorizedActionException;
@@ -161,5 +162,55 @@ public class ReportDebtPaymentTest {
 
         verify(debtRepository).save(debt);
         verify(domainEventBus).publishAll(any());
+    }
+
+    // ---------------------------------------------------------
+    // 6) Dominio rechaza: deuda en PENDING (aun no ACCEPTED)
+    // ---------------------------------------------------------
+
+    @Test
+    void execute_ShouldThrow_WhenDebtNotAccepted() {
+        Context ctx = Context.load("Purpose", "Desc");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers pendingDebt = DebtBetweenUsers.load(
+                DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.PENDING
+        );
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(pendingDebt));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+
+        verify(debtRepository, never()).save(any(DebtBetweenUsers.class));
+        verify(domainEventBus, never()).publishAll(any());
+    }
+
+    // ---------------------------------------------------------
+    // 7) Rama secundaria: deuda en PAYMENT_CONFIRMATION_REJECTED -> se permite reportar de nuevo
+    // ---------------------------------------------------------
+
+    @Test
+    void execute_ShouldReportPayment_WhenPaymentConfirmationPreviouslyRejected() {
+        Context ctx = Context.load("Purpose", "Desc");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers rechazada = DebtBetweenUsers.load(
+                DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.PAYMENT_CONFIRMATION_REJECTED
+        );
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(rechazada));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        DebtBetweenUsersView view = useCase.execute(COMMAND);
+
+        assertEquals(Status.PAYMENT_CONFIRMATION_PENDING.toString(), view.status());
+        verify(debtRepository).save(rechazada);
     }
 }

@@ -160,4 +160,30 @@ public class RejectDebtPaymentTest {
         verify(debtRepository).save(debt);
         verify(domainEventBus).publishAll(any());
     }
+
+    // ---------------------------------------------------------
+    // 6) Dominio rechaza la transicion (deuda en ACCEPTED, no en PAYMENT_CONFIRMATION_PENDING)
+    // ---------------------------------------------------------
+
+    @Test
+    void execute_ShouldThrow_WhenDebtNotInPaymentConfirmationPending() {
+        Context ctx = Context.load("Purpose", "Desc");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers acceptedDebt = DebtBetweenUsers.load(
+                DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.ACCEPTED
+        );
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(acceptedDebt));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+
+        verify(debtRepository, never()).save(any(DebtBetweenUsers.class));
+        verify(domainEventBus, never()).publishAll(any());
+        assertEquals(Status.ACCEPTED, acceptedDebt.getStatus());
+    }
 }

@@ -169,4 +169,45 @@ public class AcceptDebtTest{
         assertEquals("Juan", view.debtorSummary().userFirstName());
         assertEquals("Ana", view.creditorSummary().userFirstName());
     }
+
+    // -----------------------------
+    // 6) Dominio rechaza la aceptacion (deuda ya aceptada)
+    // -----------------------------
+
+    @Test
+    void execute_ShouldThrow_WhenDebtAlreadyAccepted() {
+        Context ctx = Context.load("Purpose", "Desc");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers acceptedDebt =
+                DebtBetweenUsers.load(DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.ACCEPTED);
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(acceptedDebt));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+
+        verify(debtRepository, never()).save(any(DebtBetweenUsers.class));
+        verify(domainEventBus, never()).publishAll(any());
+    }
+
+    @Test
+    void execute_ShouldThrow_WhenDebtRejected() {
+        Context ctx = Context.load("Purpose", "Desc");
+        DebtMoney money = DebtMoney.load(new BigDecimal("10.00"), "MXN");
+        DebtBetweenUsers rejectedDebt =
+                DebtBetweenUsers.load(DEBT_ID, ctx, money, DEBTOR_ID, CREDITOR_ID, Status.REJECTED);
+
+        when(debtRepository.findDebtBetweenUsersById(DEBT_ID))
+                .thenReturn(Optional.of(rejectedDebt));
+        when(userRepository.findById(DEBTOR_ID))
+                .thenReturn(Optional.of(debtorUser));
+        when(userRepository.findById(CREDITOR_ID))
+                .thenReturn(Optional.of(creditorUser));
+
+        assertThrows(AcceptDebtException.class, () -> useCase.execute(COMMAND));
+    }
 }

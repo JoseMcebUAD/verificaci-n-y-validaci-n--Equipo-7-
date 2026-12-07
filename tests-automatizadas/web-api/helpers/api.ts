@@ -18,9 +18,8 @@ export function uniquePhone(): string {
 }
 
 export function testPassword(): string {
-  const password = process.env.TEST_PASSWORD;
-  if (!password) throw new Error("TEST_PASSWORD no esta definido");
-  return password;
+  // Password de pruebas: solo para cuentas efimeras del entorno de pruebas. Se puede sobrescribir con la env var TEST_PASSWORD.
+  return process.env.TEST_PASSWORD || "TestPass2026!";
 }
 
 export async function registrar(request: APIRequestContext) {
