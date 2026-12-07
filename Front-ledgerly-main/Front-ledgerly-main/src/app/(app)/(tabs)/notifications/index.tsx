@@ -23,7 +23,7 @@ export default function NotificationsView() {
     };
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} testID="notifications-screen">
             <Text style={styles.title}>Notificaciones</Text>
             <FlatList
                 data={debtsBetween.debts}

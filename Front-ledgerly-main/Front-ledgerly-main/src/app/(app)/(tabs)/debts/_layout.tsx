@@ -10,7 +10,7 @@ const TopTabs = createMaterialTopTabNavigator();
 
 export default function DebtsLayout() {
     return (
-        <View style={{ flex: 1, backgroundColor: '#F5F5F7' }}>
+        <View style={{ flex: 1, backgroundColor: '#F5F5F7' }} testID="debts-screen">
             <SafeAreaView style={{ backgroundColor: '#ffffff'}} edges={["top"]}>
                 <View style={{ paddingLeft: 16, alignItems: 'flex-start', justifyContent: 'center', paddingTop: 8, paddingBottom: 0 }}>
                     <IconLedgerly style={{ width: 140, height: 36 }} />
@@ -41,8 +41,8 @@ export default function DebtsLayout() {
                         tabBarPressColor: 'transparent', 
                     }}
                 >
-                    <TopTabs.Screen name="payable" component={PayableView} options={{ title: 'Por pagar' }} />
-                    <TopTabs.Screen name="receivable" component={ReceivableView} options={{ title: 'Por cobrar' }} />
+                    <TopTabs.Screen name="payable" component={PayableView} options={{ title: 'Por pagar', tabBarButtonTestID: 'debts-tab-payable' }} />
+                    <TopTabs.Screen name="receivable" component={ReceivableView} options={{ title: 'Por cobrar', tabBarButtonTestID: 'debts-tab-receivable' }} />
                 </TopTabs.Navigator>
             </View>
         </View>

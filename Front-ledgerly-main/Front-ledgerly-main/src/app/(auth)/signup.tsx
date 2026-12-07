@@ -52,16 +52,18 @@ export default function SignupScreen() {
     };
 
     return (
-        <View style={styles.container}>
+        <View style={styles.container} testID="signup-screen">
             <Text style={styles.title}>Crear cuenta</Text>
             <View style={styles.inputContainer}>
                 <AuthInput
+                    testID="signup-first-name"
                     placeholder="Nombre"
                     value={firstName}
                     onChangeText={setFirstName}
                     containerStyle={styles.input}
                 />
                 <AuthInput
+                    testID="signup-last-name"
                     placeholder="Apellido"
                     value={lastName}
                     onChangeText={setLastName}
@@ -75,6 +77,7 @@ export default function SignupScreen() {
                     containerStyle={[styles.input, { backgroundColor: "#F0F0F0" }]}
                 />
                 <AuthInput
+                    testID="signup-phone"
                     placeholder="Teléfono"
                     value={phoneNumber}
                     onChangeText={setPhoneNumber}
@@ -82,6 +85,7 @@ export default function SignupScreen() {
                     containerStyle={styles.input}
                 />
                 <AuthInput
+                    testID="signup-email"
                     placeholder="Correo"
                     value={email}
                     onChangeText={setEmail}
@@ -90,6 +94,7 @@ export default function SignupScreen() {
                     autoCapitalize="none"
                 />
                 <AuthInput
+                    testID="signup-password"
                     placeholder="Contraseña"
                     value={password}
                     onChangeText={setPassword}
@@ -101,6 +106,9 @@ export default function SignupScreen() {
             <View style={styles.policyRow}>
                 <TouchableOpacity
                     style={styles.checkbox}
+                    testID="signup-accept-policy"
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: acceptPolicy }}
                     onPress={() => setAcceptPolicy(!acceptPolicy)}
                 >
                     {acceptPolicy ? (
@@ -124,6 +132,7 @@ export default function SignupScreen() {
 
             <Button
                 title="Crear Cuenta"
+                testID="signup-submit"
                 onPress={handleRegister}
                 disabled={loading || !acceptPolicy}
                 style={[

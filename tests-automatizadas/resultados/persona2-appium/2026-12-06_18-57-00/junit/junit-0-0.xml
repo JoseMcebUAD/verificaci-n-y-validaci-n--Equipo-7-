@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" errors="0" skipped="0">
+  <testsuite name="CP 0001 Registro exitoso en Android" timestamp="2026-12-06T18:57:14" time="24.153" tests="1" failures="0" errors="0" skipped="0">
+    <properties>
+      <property name="specId" value="0"/>
+      <property name="suiteName" value="CP-0001 · Registro exitoso en Android"/>
+      <property name="capabilities" value="android.emulator-5554"/>
+      <property name="file" value="file://./test/specs/cp0001-registro.e2e.ts"/>
+    </properties>
+    <testcase classname="android.emulator-5554.CP-0001_·_Registro_exitoso_en_Android" name="CP 0001 crea la cuenta muestra la pantalla principal de deudas y no expone la contrase a" time="24.148">
+      <system-out><![CDATA[
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/terminate_app - {"appId":"com.frontledgerly"}
+RESULT: {"appId":"com.frontledgerly"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/execute/sync - {"script":"<script> [19 bytes]","args":[{"appId":"com.frontledgerly"}]}
+RESULT: {"script":"<script> [19 bytes]","args":[{"appId":"com.frontledgerly"}]}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/start_recording_screen - {"options":{"timeLimit":"180","bitRate":"2000000"}}
+RESULT: {"options":{"timeLimit":"180","bitRate":"2000000"}}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/activate_app - {"appId":"com.frontledgerly"}
+RESULT: {"appId":"com.frontledgerly"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-email\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-email\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000015/displayed - {}
+RESULT: {}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-go-signup\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-go-signup\")"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000001f/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-screen\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-screen\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000039/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-first-name\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-first-name\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/clear - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/value - {"text":"Ana"}
+RESULT: {"text":"Ana"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-last-name\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-last-name\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/clear - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/value - {"text":"Prueba"}
+RESULT: {"text":"Prueba"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-phone\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-phone\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/clear - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/value - {"text":"9950358340"}
+RESULT: {"text":"9950358340"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-email\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-email\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/clear - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/value - {"text":"ledgerly.p2cp0001.17966050358340@example.com"}
+RESULT: {"text":"ledgerly.p2cp0001.17966050358340@example.com"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-password\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-password\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/clear - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/value - {"text":"<contraseña-de-prueba>"}
+RESULT: {"text":"<contraseña-de-prueba>"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/is_keyboard_shown - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/hide_keyboard - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-accept-policy\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-accept-policy\")"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000047/click - {}
+RESULT: {}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot - {}
+RESULT: {}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/source - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-submit\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"signup-submit\")"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000004a/click - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-screen\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-screen\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000057/displayed - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"id","value":"android:id/alertTitle"}
+RESULT: {"using":"id","value":"android:id/alertTitle"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/elements - {"using":"id","value":"android:id/alertTitle"}
+RESULT: {"using":"id","value":"android:id/alertTitle"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-tab-payable\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-tab-payable\")"}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff000000cb/displayed - {}
+RESULT: {}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot - {}
+RESULT: {}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/source - {}
+RESULT: {}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/se/log - {"type":"logcat"}
+RESULT: {"type":"logcat"}
+COMMAND: POST /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/stop_recording_screen - {}
+RESULT: {}
+COMMAND: GET /session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot - {}
+RESULT: {}
+COMMAND: DELETE /session/ab9a7383-008c-45d8-993c-fc3f3380b47a - {}
+RESULT: {}
+]]></system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

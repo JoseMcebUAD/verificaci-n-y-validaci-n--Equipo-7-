@@ -1,0 +1,13 @@
+fecha=06-12-2026 19:01:09 CST
+emulador_avd=Ledgerly_Pixel_API29
+modelo=Android SDK built for arm64
+android=10 (API 29)
+abi=arm64-v8a
+appium=4.0.2
+uiautomator2=10.6.0
+webdriverio=9.32.0
+node=v26.8.1
+apk_sha256=96e41f6f3d5af46b5baf4b5427436b193df77144a64005cbed6ca6c56b153ab0
+front_commit=2756265 (persona2-appium)
+back_commit=1ea4a4d
+duracion_total_s=151

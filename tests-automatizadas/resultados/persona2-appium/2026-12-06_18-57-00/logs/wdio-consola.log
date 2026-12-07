@@ -1,0 +1,103 @@
+
+Execution of 3 workers started at 2026-12-07T00:57:05.844Z
+
+[0-0] RUNNING in Android(10) on Android - file:///test/specs/cp0001-registro.e2e.ts
+[0-0] PASSED in Android(10) on Android - file:///test/specs/cp0001-registro.e2e.ts
+[0-1] RUNNING in Android(10) on Android - file:///test/specs/cp0003-login.e2e.ts
+[0-1] Error in "CP-0003 · Inicio de sesión en Android.CP-0003 V2: contraseña incorrecta rechaza el acceso sin abrir sesión"
+Error: No apareció ningún mensaje (alerta) tras el intento
+    at async leerYCerrarAlerta (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/support/ui.ts:45:5)
+    at async Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:38:19)
+[0-1] Error in "CP-0003 · Inicio de sesión en Android.CP-0003 V2: el mensaje de rechazo está en español"
+Error: expect(received).toBeDefined()
+
+Received: undefined
+    at Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:49:29)
+[0-1] Error in "CP-0003 · Inicio de sesión en Android.CP-0003 V3: correo no registrado rechaza el acceso sin abrir sesión"
+Error: No apareció ningún mensaje (alerta) tras el intento
+    at async leerYCerrarAlerta (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/support/ui.ts:45:5)
+    at async Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:59:19)
+[0-1] Error in "CP-0003 · Inicio de sesión en Android.CP-0003 V3: el mensaje de rechazo está en español"
+Error: expect(received).toBeDefined()
+
+Received: undefined
+    at Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:70:29)
+[0-1] FAILED in Android(10) on Android - file:///test/specs/cp0003-login.e2e.ts
+[0-2] RUNNING in Android(10) on Android - file:///test/specs/cp0008-aceptar-deuda.e2e.ts
+[0-2] Error in "CP-0008 · Aceptación de deuda pendiente en Android.CP-0008: el deudor acepta la deuda y el estado pasa a ACCEPTED en la app y en el backend"
+Error: La deuda no apareció en Por pagar
+    at async Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0008-aceptar-deuda.e2e.ts:43:9)
+[0-2] FAILED in Android(10) on Android - file:///test/specs/cp0008-aceptar-deuda.e2e.ts
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[ledgerly-test.apk Android #0-0] Running: ledgerly-test.apk on Android
+[ledgerly-test.apk Android #0-0] Session ID: ab9a7383-008c-45d8-993c-fc3f3380b47a
+[ledgerly-test.apk Android #0-0]
+[ledgerly-test.apk Android #0-0] » test/specs/cp0001-registro.e2e.ts
+[ledgerly-test.apk Android #0-0] CP-0001 · Registro exitoso en Android
+[ledgerly-test.apk Android #0-0]    ✓ CP-0001: crea la cuenta, muestra la pantalla principal de deudas y no expone la contraseña
+[ledgerly-test.apk Android #0-0]
+[ledgerly-test.apk Android #0-0] 1 passing (25s)
+------------------------------------------------------------------
+[ledgerly-test.apk Android #0-1] Running: ledgerly-test.apk on Android
+[ledgerly-test.apk Android #0-1] Session ID: 319f4c69-c35e-413e-a7e1-2a683d075e37
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] » test/specs/cp0003-login.e2e.ts
+[ledgerly-test.apk Android #0-1] CP-0003 · Inicio de sesión en Android
+[ledgerly-test.apk Android #0-1]    ✓ CP-0003 V1: credenciales correctas inician sesión y muestran la pantalla principal
+[ledgerly-test.apk Android #0-1]    ✖ CP-0003 V2: contraseña incorrecta rechaza el acceso sin abrir sesión
+[ledgerly-test.apk Android #0-1]    ✖ CP-0003 V2: el mensaje de rechazo está en español
+[ledgerly-test.apk Android #0-1]    ✖ CP-0003 V3: correo no registrado rechaza el acceso sin abrir sesión
+[ledgerly-test.apk Android #0-1]    ✖ CP-0003 V3: el mensaje de rechazo está en español
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] 1 passing (1m 39.3s)
+[ledgerly-test.apk Android #0-1] 4 failing
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] 1) CP-0003 · Inicio de sesión en Android CP-0003 V2: contraseña incorrecta rechaza el acceso sin abrir sesión
+[ledgerly-test.apk Android #0-1] No apareció ningún mensaje (alerta) tras el intento
+[ledgerly-test.apk Android #0-1] Error: No apareció ningún mensaje (alerta) tras el intento
+[ledgerly-test.apk Android #0-1]     at async leerYCerrarAlerta (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/support/ui.ts:45:5)
+[ledgerly-test.apk Android #0-1]     at async Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:38:19)
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] 2) CP-0003 · Inicio de sesión en Android CP-0003 V2: el mensaje de rechazo está en español
+[ledgerly-test.apk Android #0-1] expect(received).toBeDefined()
+
+Received: undefined
+[ledgerly-test.apk Android #0-1] Error: expect(received).toBeDefined()
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] Received: undefined
+[ledgerly-test.apk Android #0-1]     at Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:49:29)
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] 3) CP-0003 · Inicio de sesión en Android CP-0003 V3: correo no registrado rechaza el acceso sin abrir sesión
+[ledgerly-test.apk Android #0-1] No apareció ningún mensaje (alerta) tras el intento
+[ledgerly-test.apk Android #0-1] Error: No apareció ningún mensaje (alerta) tras el intento
+[ledgerly-test.apk Android #0-1]     at async leerYCerrarAlerta (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/support/ui.ts:45:5)
+[ledgerly-test.apk Android #0-1]     at async Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:59:19)
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] 4) CP-0003 · Inicio de sesión en Android CP-0003 V3: el mensaje de rechazo está en español
+[ledgerly-test.apk Android #0-1] expect(received).toBeDefined()
+
+Received: undefined
+[ledgerly-test.apk Android #0-1] Error: expect(received).toBeDefined()
+[ledgerly-test.apk Android #0-1]
+[ledgerly-test.apk Android #0-1] Received: undefined
+[ledgerly-test.apk Android #0-1]     at Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0003-login.e2e.ts:70:29)
+------------------------------------------------------------------
+[ledgerly-test.apk Android #0-2] Running: ledgerly-test.apk on Android
+[ledgerly-test.apk Android #0-2] Session ID: d71d1130-2c66-41fb-aa60-8a1ce52ee5af
+[ledgerly-test.apk Android #0-2]
+[ledgerly-test.apk Android #0-2] » test/specs/cp0008-aceptar-deuda.e2e.ts
+[ledgerly-test.apk Android #0-2] CP-0008 · Aceptación de deuda pendiente en Android
+[ledgerly-test.apk Android #0-2]    ✖ CP-0008: el deudor acepta la deuda y el estado pasa a ACCEPTED en la app y en el backend
+[ledgerly-test.apk Android #0-2]
+[ledgerly-test.apk Android #0-2] 1 failing (1m 6.9s)
+[ledgerly-test.apk Android #0-2]
+[ledgerly-test.apk Android #0-2] 1) CP-0008 · Aceptación de deuda pendiente en Android CP-0008: el deudor acepta la deuda y el estado pasa a ACCEPTED en la app y en el backend
+[ledgerly-test.apk Android #0-2] La deuda no apareció en Por pagar
+[ledgerly-test.apk Android #0-2] Error: La deuda no apareció en Por pagar
+[ledgerly-test.apk Android #0-2]     at async Context.<anonymous> (/Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/test/specs/cp0008-aceptar-deuda.e2e.ts:43:9)
+
+
+Spec Files:	 1 passed, 2 failed, 3 total (100% completed) in 00:03:30  
+

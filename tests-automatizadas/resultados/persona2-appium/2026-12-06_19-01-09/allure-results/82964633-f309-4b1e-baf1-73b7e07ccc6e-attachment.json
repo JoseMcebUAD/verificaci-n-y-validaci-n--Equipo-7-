@@ -1,0 +1,5 @@
+{
+  "titulo": "Inicio de sesión fallido",
+  "mensaje": "bad credentials",
+  "http": 401
+}

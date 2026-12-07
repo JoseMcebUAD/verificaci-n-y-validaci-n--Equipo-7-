@@ -39,6 +39,7 @@ const NotificationDebtCard: React.FC<NotificationDebtCardProps> = ({
 }) => (
     <TouchableOpacity
         style={styles.card}
+        testID={`notification-debt-${debt.id}`}
         activeOpacity={0.95}
         onPress={() => onPress?.(debt.id)}
     >
@@ -57,6 +58,7 @@ const NotificationDebtCard: React.FC<NotificationDebtCardProps> = ({
             <View style={styles.actions}>
                 <Button
                     title="Aceptar"
+                    testID={`debt-accept-${debt.id}`}
                     onPress={() => {
                         
                         onAccept?.(debt.id);
@@ -66,6 +68,7 @@ const NotificationDebtCard: React.FC<NotificationDebtCardProps> = ({
                 />
                 <Button
                     title="Rechazar"
+                    testID={`debt-reject-${debt.id}`}
                     onPress={() => {
                         
                         onReject?.(debt.id);

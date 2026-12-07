@@ -1,0 +1,23 @@
+2026-12-07T00:57:05.840Z INFO @wdio/cli:launcher: Run onPrepare hook
+2026-12-07T00:57:05.845Z INFO @wdio/cli:launcher: Run onWorkerStart hook
+2026-12-07T00:57:05.846Z INFO @wdio/xvfb: XvfbManager.init() called
+2026-12-07T00:57:05.846Z INFO @wdio/xvfb: Xvfb not needed on current platform
+2026-12-07T00:57:05.846Z INFO @wdio/local-runner: Start worker 0-0 with arg: run ./wdio.conf.ts
+2026-12-07T00:57:05.853Z INFO @wdio/xvfb:ProcessFactory: xvfb-run not found, falling back to regular fork
+2026-12-07T00:57:05.853Z INFO @wdio/xvfb:ProcessFactory: ProcessFactory: shouldRun=false, isAvailable=false
+2026-12-07T00:57:05.853Z INFO @wdio/xvfb:ProcessFactory: Creating worker process with regular fork
+2026-12-07T00:57:39.476Z INFO @wdio/cli:launcher: Run onWorkerEnd hook
+2026-12-07T00:57:39.477Z INFO @wdio/cli:launcher: Run onWorkerStart hook
+2026-12-07T00:57:39.478Z INFO @wdio/local-runner: Start worker 0-1 with arg: run ./wdio.conf.ts
+2026-12-07T00:57:39.496Z INFO @wdio/xvfb:ProcessFactory: xvfb-run not found, falling back to regular fork
+2026-12-07T00:57:39.496Z INFO @wdio/xvfb:ProcessFactory: ProcessFactory: shouldRun=false, isAvailable=false
+2026-12-07T00:57:39.496Z INFO @wdio/xvfb:ProcessFactory: Creating worker process with regular fork
+2026-12-07T00:59:24.932Z INFO @wdio/cli:launcher: Run onWorkerEnd hook
+2026-12-07T00:59:24.933Z INFO @wdio/cli:launcher: Run onWorkerStart hook
+2026-12-07T00:59:24.934Z INFO @wdio/local-runner: Start worker 0-2 with arg: run ./wdio.conf.ts
+2026-12-07T00:59:24.948Z INFO @wdio/xvfb:ProcessFactory: xvfb-run not found, falling back to regular fork
+2026-12-07T00:59:24.948Z INFO @wdio/xvfb:ProcessFactory: ProcessFactory: shouldRun=false, isAvailable=false
+2026-12-07T00:59:24.948Z INFO @wdio/xvfb:ProcessFactory: Creating worker process with regular fork
+2026-12-07T01:00:36.380Z INFO @wdio/cli:launcher: Run onWorkerEnd hook
+2026-12-07T01:00:36.382Z INFO @wdio/local-runner: Shutting down spawned worker
+2026-12-07T01:00:36.635Z INFO @wdio/local-runner: Waiting for 0 to shut down gracefully

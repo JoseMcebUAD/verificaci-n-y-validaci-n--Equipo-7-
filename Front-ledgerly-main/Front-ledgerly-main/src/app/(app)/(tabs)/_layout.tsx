@@ -14,6 +14,7 @@ export default function TabLayout() {
                 name="debts"
                 options={{
                     title: "Deudas",
+                    tabBarButtonTestID: "tab-debts",
                     headerShown: false,
                     headerTitleStyle: {
                         ...headerStyles.title,
@@ -33,6 +34,7 @@ export default function TabLayout() {
                 name="groups"
                 options={{
                     title: "Grupos",
+                    tabBarButtonTestID: "tab-groups",
                     headerTitleStyle: headerStyles.title,
                     headerTitleAlign: "center",
                     headerLeft: () => (
@@ -48,6 +50,7 @@ export default function TabLayout() {
                 name="friends"
                 options={{
                     title: "Amigos",
+                    tabBarButtonTestID: "tab-friends",
                     headerTitleStyle: headerStyles.title,
                     headerTitleAlign: "center",
                     headerLeft: () => (
@@ -61,6 +64,7 @@ export default function TabLayout() {
                 name="notifications"
                 options={{
                     title: "Notificaciones",
+                    tabBarButtonTestID: "tab-notifications",
                     headerTitleStyle: {
                         ...headerStyles.title,
                         display: "none",
@@ -79,6 +83,7 @@ export default function TabLayout() {
                 name="profile"
                 options={{
                     title: "Perfil",
+                    tabBarButtonTestID: "tab-profile",
                     headerTitleStyle: headerStyles.title,
                     headerTitleAlign: "center",
                     headerLeft: () => (

@@ -1,0 +1,1 @@
+La lista "Por pagar" no se actualizó automáticamente tras aceptar; se refrescó deslizando hacia abajo (RefreshControl).

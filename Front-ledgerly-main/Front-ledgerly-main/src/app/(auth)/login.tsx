@@ -51,6 +51,7 @@ export default function LoginScreen() {
     return (
         <ImageBackground
             source={require("@asset/img/bg_screen.jpg")}
+            testID="login-screen"
             style={styles.background}
             resizeMode="cover"
         >
@@ -65,6 +66,7 @@ export default function LoginScreen() {
             <View style={styles.formContainer}>
                 <Text style={styles.loginTitle}>Iniciar sesión</Text>
                 <AuthInput
+                    testID="login-email"
                     placeholder="Correo electrónico"
                     value={email}
                     onChangeText={setEmail}
@@ -78,6 +80,7 @@ export default function LoginScreen() {
                     ]}
                 />
                 <AuthInput
+                    testID="login-password"
                     placeholder="Contraseña"
                     value={password}
                     onChangeText={setPassword}
@@ -98,6 +101,7 @@ export default function LoginScreen() {
                 </View>
                 <Button
                     title={loading ? "Cargando..." : "Iniciar sesión"}
+                    testID="login-submit"
                     onPress={handleLogin}
                     disabled={loading}
                     style={styles.loginButton}
@@ -111,6 +115,7 @@ export default function LoginScreen() {
                 </Text>
                 <Button
                     title="Regístrate"
+                    testID="login-go-signup"
                     onPress={() => router.push("signup")}
                     style={styles.registerButton}
                     textStyle={styles.registerButtonText}

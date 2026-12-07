@@ -1,0 +1,976 @@
+2026-12-07T00:57:06.335Z INFO @wdio/local-runner: Run worker command: run
+2026-12-07T00:57:06.529Z INFO webdriver: Initiate new session using the WebDriver protocol
+2026-12-07T00:57:06.530Z INFO @wdio/utils: Connecting to existing driver at http://127.0.0.1:4723/
+2026-12-07T00:57:06.537Z INFO webdriver: [POST] http://127.0.0.1:4723/session
+2026-12-07T00:57:14.313Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T00:57:14.314Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/terminate_app
+2026-12-07T00:57:14.314Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T00:57:14.816Z INFO webdriver: RESULT true
+2026-12-07T00:57:14.817Z INFO webdriver: COMMAND executeScript("mobile: clearApp", <object>)
+2026-12-07T00:57:14.817Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/execute/sync
+2026-12-07T00:57:14.817Z INFO webdriver: DATA {
+  script: 'mobile: clearApp',
+  args: [ { appId: 'com.frontledgerly' } ]
+}
+2026-12-07T00:57:14.926Z INFO webdriver: RESULT null
+2026-12-07T00:57:14.927Z INFO webdriver: COMMAND startRecordingScreen(<object>)
+2026-12-07T00:57:14.927Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/start_recording_screen
+2026-12-07T00:57:14.927Z INFO webdriver: DATA { options: { timeLimit: '180', bitRate: '2000000' } }
+2026-12-07T00:57:15.677Z INFO webdriver: RESULT 
+2026-12-07T00:57:15.677Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T00:57:15.677Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/activate_app
+2026-12-07T00:57:15.677Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T00:57:15.833Z INFO webdriver: RESULT null
+2026-12-07T00:57:15.835Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T00:57:15.836Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:15.836Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T00:57:18.092Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000015'
+}
+2026-12-07T00:57:18.097Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff00000015")
+2026-12-07T00:57:18.097Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000015/displayed
+2026-12-07T00:57:18.125Z INFO webdriver: RESULT true
+2026-12-07T00:57:18.126Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T00:57:18.126Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot
+2026-12-07T00:57:18.442Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T00:57:18.444Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-go-signup")")
+2026-12-07T00:57:18.444Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:18.444Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-go-signup")'
+}
+2026-12-07T00:57:18.459Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff0000001f',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff0000001f'
+}
+2026-12-07T00:57:18.461Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff0000001f")
+2026-12-07T00:57:18.461Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000001f/click
+2026-12-07T00:57:18.520Z INFO webdriver: RESULT null
+2026-12-07T00:57:18.521Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-screen")")
+2026-12-07T00:57:18.521Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:18.521Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-screen")'
+}
+2026-12-07T00:57:19.246Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000039',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000039'
+}
+2026-12-07T00:57:19.248Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff00000039")
+2026-12-07T00:57:19.248Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000039/displayed
+2026-12-07T00:57:19.276Z INFO webdriver: RESULT true
+2026-12-07T00:57:19.276Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-first-name")")
+2026-12-07T00:57:19.277Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:19.277Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-first-name")'
+}
+2026-12-07T00:57:19.289Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff0000003c',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff0000003c'
+}
+2026-12-07T00:57:19.291Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff0000003c")
+2026-12-07T00:57:19.291Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/displayed
+2026-12-07T00:57:19.310Z INFO webdriver: RESULT true
+2026-12-07T00:57:19.310Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff0000003c")
+2026-12-07T00:57:19.311Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/click
+2026-12-07T00:57:19.353Z INFO webdriver: RESULT null
+2026-12-07T00:57:19.353Z INFO webdriver: COMMAND elementClear("00000000-0000-0010-ffff-ffff0000003c")
+2026-12-07T00:57:19.354Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/clear
+2026-12-07T00:57:20.410Z INFO webdriver: RESULT null
+2026-12-07T00:57:20.410Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0010-ffff-ffff0000003c", "Ana")
+2026-12-07T00:57:20.410Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003c/value
+2026-12-07T00:57:20.410Z INFO webdriver: DATA { text: 'Ana' }
+2026-12-07T00:57:22.529Z INFO webdriver: RESULT null
+2026-12-07T00:57:22.531Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-last-name")")
+2026-12-07T00:57:22.532Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:22.532Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-last-name")'
+}
+2026-12-07T00:57:23.420Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff0000003e',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff0000003e'
+}
+2026-12-07T00:57:23.422Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff0000003e")
+2026-12-07T00:57:23.422Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/displayed
+2026-12-07T00:57:23.438Z INFO webdriver: RESULT true
+2026-12-07T00:57:23.438Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff0000003e")
+2026-12-07T00:57:23.438Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/click
+2026-12-07T00:57:23.511Z INFO webdriver: RESULT null
+2026-12-07T00:57:23.511Z INFO webdriver: COMMAND elementClear("00000000-0000-0010-ffff-ffff0000003e")
+2026-12-07T00:57:23.511Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/clear
+2026-12-07T00:57:24.104Z INFO webdriver: RESULT null
+2026-12-07T00:57:24.104Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0010-ffff-ffff0000003e", "Prueba")
+2026-12-07T00:57:24.105Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000003e/value
+2026-12-07T00:57:24.105Z INFO webdriver: DATA { text: 'Prueba' }
+2026-12-07T00:57:25.338Z INFO webdriver: RESULT null
+2026-12-07T00:57:25.338Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-phone")")
+2026-12-07T00:57:25.338Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:25.339Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-phone")'
+}
+2026-12-07T00:57:26.240Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000042',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000042'
+}
+2026-12-07T00:57:26.242Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff00000042")
+2026-12-07T00:57:26.242Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/displayed
+2026-12-07T00:57:26.263Z INFO webdriver: RESULT true
+2026-12-07T00:57:26.263Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff00000042")
+2026-12-07T00:57:26.263Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/click
+2026-12-07T00:57:26.378Z INFO webdriver: RESULT null
+2026-12-07T00:57:26.379Z INFO webdriver: COMMAND elementClear("00000000-0000-0010-ffff-ffff00000042")
+2026-12-07T00:57:26.380Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/clear
+2026-12-07T00:57:27.168Z INFO webdriver: RESULT null
+2026-12-07T00:57:27.168Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0010-ffff-ffff00000042", "9950358340")
+2026-12-07T00:57:27.168Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000042/value
+2026-12-07T00:57:27.168Z INFO webdriver: DATA { text: '9950358340' }
+2026-12-07T00:57:28.252Z INFO webdriver: RESULT null
+2026-12-07T00:57:28.254Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-email")")
+2026-12-07T00:57:28.256Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:28.256Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-email")'
+}
+2026-12-07T00:57:28.843Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000044',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000044'
+}
+2026-12-07T00:57:28.845Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff00000044")
+2026-12-07T00:57:28.846Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/displayed
+2026-12-07T00:57:28.879Z INFO webdriver: RESULT true
+2026-12-07T00:57:28.880Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff00000044")
+2026-12-07T00:57:28.880Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/click
+2026-12-07T00:57:29.594Z INFO webdriver: RESULT null
+2026-12-07T00:57:29.594Z INFO webdriver: COMMAND elementClear("00000000-0000-0010-ffff-ffff00000044")
+2026-12-07T00:57:29.594Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/clear
+2026-12-07T00:57:29.618Z INFO webdriver: RESULT null
+2026-12-07T00:57:29.619Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0010-ffff-ffff00000044", "ledgerly.p2cp0001.17966050358340@example.com")
+2026-12-07T00:57:29.619Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000044/value
+2026-12-07T00:57:29.619Z INFO webdriver: DATA { text: 'ledgerly.p2cp0001.17966050358340@example.com' }
+2026-12-07T00:57:30.869Z INFO webdriver: RESULT null
+2026-12-07T00:57:30.869Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-password")")
+2026-12-07T00:57:30.869Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:30.869Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-password")'
+}
+2026-12-07T00:57:31.511Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000046',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000046'
+}
+2026-12-07T00:57:31.513Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff00000046")
+2026-12-07T00:57:31.513Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/displayed
+2026-12-07T00:57:31.528Z INFO webdriver: RESULT true
+2026-12-07T00:57:31.528Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff00000046")
+2026-12-07T00:57:31.528Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/click
+2026-12-07T00:57:32.292Z INFO webdriver: RESULT null
+2026-12-07T00:57:32.293Z INFO webdriver: COMMAND elementClear("00000000-0000-0010-ffff-ffff00000046")
+2026-12-07T00:57:32.293Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/clear
+2026-12-07T00:57:32.317Z INFO webdriver: RESULT null
+2026-12-07T00:57:32.317Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0010-ffff-ffff00000046", "<contraseña-de-prueba>")
+2026-12-07T00:57:32.318Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000046/value
+2026-12-07T00:57:32.318Z INFO webdriver: DATA { text: '<contraseña-de-prueba>' }
+2026-12-07T00:57:33.410Z INFO webdriver: RESULT null
+2026-12-07T00:57:33.415Z INFO webdriver: COMMAND isKeyboardShown()
+2026-12-07T00:57:33.415Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/is_keyboard_shown
+2026-12-07T00:57:33.581Z INFO webdriver: RESULT true
+2026-12-07T00:57:33.581Z INFO webdriver: COMMAND hideKeyboard()
+2026-12-07T00:57:33.581Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/device/hide_keyboard
+2026-12-07T00:57:34.173Z INFO webdriver: RESULT true
+2026-12-07T00:57:34.174Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-accept-policy")")
+2026-12-07T00:57:34.174Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:34.174Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-accept-policy")'
+}
+2026-12-07T00:57:34.620Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000047',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000047'
+}
+2026-12-07T00:57:34.622Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff00000047")
+2026-12-07T00:57:34.623Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000047/click
+2026-12-07T00:57:34.705Z INFO webdriver: RESULT null
+2026-12-07T00:57:34.705Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T00:57:34.706Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot
+2026-12-07T00:57:34.945Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T00:57:34.947Z INFO webdriver: COMMAND getPageSource()
+2026-12-07T00:57:34.947Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/source
+2026-12-07T00:57:35.016Z INFO webdriver: RESULT <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy index="0" class="hierarchy" rotation="0" width="1080" height="2148">
+  <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+    <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+      <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+        <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" resource-id="com.frontledgerly:id/action_bar_root" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+          <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" resource-id="android:id/content" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+            <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                  <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                </android.view.ViewGroup>
+                <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                  <android.widget.ScrollView index="0" package="com.frontledgerly" class="android.widget.ScrollView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                    <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                      <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                        <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" resource-id="signup-screen" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.TextView index="1" package="com.frontledgerly" class="android.widget.TextView" text="Crear cuenta" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[319,132][761,235]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.view.ViewGroup index="2" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[54,301][1026,439]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.EditText index="3" package="com.frontledgerly" class="android.widget.EditText" text="Ana" resource-id="signup-first-name" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[78,303][1002,435]" displayed="true" hint="Nombre" a11y-important="true" screen-reader-focusable="false" input-type="16385" drawing-order="4" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.view.ViewGroup index="4" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[54,483][1026,620]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="5" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.EditText index="5" package="com.frontledgerly" class="android.widget.EditText" text="Prueba" resource-id="signup-last-name" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[78,485][1002,617]" displayed="true" hint="Apellido" a11y-important="true" screen-reader-focusable="false" input-type="16385" drawing-order="6" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.view.ViewGroup index="6" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[54,664][1026,802]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="7" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.EditText index="7" package="com.frontledgerly" class="android.widget.EditText" text="+52" checkable="false" checked="false" clickable="true" enabled="false" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[78,666][1002,798]" displayed="true" hint="Código de país" a11y-important="true" screen-reader-focusable="false" input-type="16385" drawing-order="8" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.view.ViewGroup index="8" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[54,846][1026,983]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="9" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.EditText index="9" package="com.frontledgerly" class="android.widget.EditText" text="9950358340" resource-id="signup-phone" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[78,848][1002,980]" displayed="true" hint="Teléfono" a11y-important="true" screen-reader-focusable="false" input-type="16387" drawing-order="10" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.view.ViewGroup index="10" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[54,1027][1026,1165]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="11" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.EditText index="11" package="com.frontledgerly" class="android.widget.EditText" text="ledgerly.p2cp0001.17966050358340@example.com" resource-id="signup-email" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[78,1029][1002,1161]" displayed="true" hint="Correo" a11y-important="true" screen-reader-focusable="false" input-type="33" drawing-order="12" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.view.ViewGroup index="12" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[54,1209][1026,1346]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="13" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.EditText index="13" package="com.frontledgerly" class="android.widget.EditText" text="•••••••••••" resource-id="signup-password" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="true" long-clickable="true" password="true" scrollable="false" selected="false" bounds="[78,1211][1002,1343]" displayed="true" hint="Contraseña" a11y-important="true" screen-reader-focusable="false" input-type="16513" drawing-order="14" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.CheckBox index="14" package="com.frontledgerly" class="android.widget.CheckBox" text="" content-desc="" resource-id="signup-accept-policy" checkable="true" checked="true" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[50,1401][110,1462]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="15" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[61,1412][99,1451]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        </android.widget.CheckBox>
+                        <android.widget.TextView index="15" package="com.frontledgerly" class="android.widget.TextView" text="Acepto las políticas de privacidad" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[132,1404][712,1457]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="16" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                        <android.widget.Button index="16" package="com.frontledgerly" class="android.widget.Button" text="" content-desc="Crear Cuenta" resource-id="signup-submit" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[44,1528][1036,1731]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="17" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[44,1550][1036,1698]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Crear Cuenta" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[392,1590][687,1657]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                          </android.view.ViewGroup>
+                        </android.widget.Button>
+                      </android.view.ViewGroup>
+                    </android.view.ViewGroup>
+                  </android.widget.ScrollView>
+                </android.view.ViewGroup>
+              </android.view.ViewGroup>
+            </android.widget.FrameLayout>
+          </android.widget.FrameLayout>
+        </android.widget.LinearLayout>
+      </android.widget.FrameLayout>
+    </android.widget.LinearLayout>
+  </android.widget.FrameLayout>
+</hierarchy>
+2026-12-07T00:57:35.018Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("signup-submit")")
+2026-12-07T00:57:35.018Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:35.018Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("signup-submit")'
+}
+2026-12-07T00:57:35.034Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff0000004a',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff0000004a'
+}
+2026-12-07T00:57:35.035Z INFO webdriver: COMMAND elementClick("00000000-0000-0010-ffff-ffff0000004a")
+2026-12-07T00:57:35.035Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff0000004a/click
+2026-12-07T00:57:37.297Z INFO webdriver: RESULT null
+2026-12-07T00:57:37.298Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T00:57:37.299Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:37.299Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T00:57:37.343Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff00000057',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff00000057'
+}
+2026-12-07T00:57:37.345Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff00000057")
+2026-12-07T00:57:37.345Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff00000057/displayed
+2026-12-07T00:57:37.363Z INFO webdriver: RESULT true
+2026-12-07T00:57:37.363Z INFO webdriver: COMMAND findElement("id", "android:id/alertTitle")
+2026-12-07T00:57:37.363Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:37.363Z INFO webdriver: DATA { using: 'id', value: 'android:id/alertTitle' }
+2026-12-07T00:57:37.391Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T00:57:37.397Z INFO webdriver: COMMAND findElements("id", "android:id/alertTitle")
+2026-12-07T00:57:37.397Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/elements
+2026-12-07T00:57:37.397Z INFO webdriver: DATA { using: 'id', value: 'android:id/alertTitle' }
+2026-12-07T00:57:37.420Z INFO webdriver: RESULT []
+2026-12-07T00:57:37.421Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-tab-payable")")
+2026-12-07T00:57:37.421Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element
+2026-12-07T00:57:37.421Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-tab-payable")'
+}
+2026-12-07T00:57:37.435Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0010-ffff-ffff000000cb',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0010-ffff-ffff000000cb'
+}
+2026-12-07T00:57:37.437Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0010-ffff-ffff000000cb")
+2026-12-07T00:57:37.437Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/element/00000000-0000-0010-ffff-ffff000000cb/displayed
+2026-12-07T00:57:37.450Z INFO webdriver: RESULT true
+2026-12-07T00:57:37.452Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T00:57:37.452Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot
+2026-12-07T00:57:37.776Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T00:57:37.777Z INFO webdriver: COMMAND getPageSource()
+2026-12-07T00:57:37.777Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/source
+2026-12-07T00:57:37.843Z INFO webdriver: RESULT <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy index="0" class="hierarchy" rotation="0" width="1080" height="2148">
+  <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+    <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+      <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+        <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" resource-id="com.frontledgerly:id/action_bar_root" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+          <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" resource-id="android:id/content" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+            <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                  <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                </android.view.ViewGroup>
+                <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                  <android.widget.ScrollView index="0" package="com.frontledgerly" class="android.widget.ScrollView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                    <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                      <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                        <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                          <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" resource-id="debts-screen" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2013]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,193]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                  <com.horcrux.svg.SvgView index="0" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[44,105][300,193]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                    <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[47,128][299,180]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                      <com.horcrux.svg.PathView index="0" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[47,128][232,180]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                      <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[236,128][299,180]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                    </com.horcrux.svg.GroupView>
+                                  </com.horcrux.svg.SvgView>
+                                </android.view.ViewGroup>
+                                <android.view.ViewGroup index="2" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,193][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                  <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,193][1080,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                    <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,193][1080,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                      <android.view.View index="0" package="com.frontledgerly" class="android.view.View" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="true" selected="false" bounds="[0,193][1080,344]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                        <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,193][1080,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                          <android.view.View index="0" package="com.frontledgerly" class="android.view.View" text="" content-desc="Por pagar" resource-id="debts-tab-payable" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="true" bounds="[0,193][540,344]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                            <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,193][540,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                              <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[139,221][401,317]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                                <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Por pagar" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[150,232][390,306]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                              </android.view.ViewGroup>
+                                            </android.view.ViewGroup>
+                                          </android.view.View>
+                                          <android.view.View index="1" package="com.frontledgerly" class="android.view.View" text="" content-desc="Por cobrar" resource-id="debts-tab-receivable" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[540,193][1080,344]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                            <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[540,193][1080,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[670,221][951,317]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                                <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Por cobrar" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[681,232][940,306]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                              </android.view.ViewGroup>
+                                            </android.view.ViewGroup>
+                                          </android.view.View>
+                                        </android.view.ViewGroup>
+                                      </android.view.View>
+                                    </android.view.ViewGroup>
+                                    <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,193][1080,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                      <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,333][540,344]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                    </android.view.ViewGroup>
+                                  </android.view.ViewGroup>
+                                  <android.widget.FrameLayout index="1" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                    <androidx.viewpager.widget.ViewPager index="0" package="com.frontledgerly" class="androidx.viewpager.widget.ViewPager" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="true" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" is-collection="true">
+                                      <androidx.recyclerview.widget.RecyclerView index="0" package="com.frontledgerly" class="androidx.recyclerview.widget.RecyclerView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="true" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" is-collection="true">
+                                        <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" is-collection-item="true">
+                                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                            <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                              <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                                <android.widget.ScrollView index="0" package="com.frontledgerly" class="android.widget.ScrollView" text="" resource-id="payable-list" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="true" selected="false" bounds="[0,344][1080,2013]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                                  <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,344][1080,595]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                                    <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="No tienes deudas por pagar." checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[44,498][1036,551]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                                  </android.view.ViewGroup>
+                                                </android.widget.ScrollView>
+                                              </android.view.ViewGroup>
+                                              <android.view.ViewGroup index="2" package="com.frontledgerly" class="android.view.ViewGroup" text="" content-desc="+" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[863,1796][1014,1947]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                                <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="+" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[899,1796][977,1947]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                              </android.view.ViewGroup>
+                                            </android.view.ViewGroup>
+                                          </android.view.ViewGroup>
+                                        </android.widget.FrameLayout>
+                                      </androidx.recyclerview.widget.RecyclerView>
+                                    </androidx.viewpager.widget.ViewPager>
+                                  </android.widget.FrameLayout>
+                                </android.view.ViewGroup>
+                              </android.view.ViewGroup>
+                            </android.view.ViewGroup>
+                          </android.widget.FrameLayout>
+                        </android.view.ViewGroup>
+                        <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,2013][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,2014][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                          <android.view.View index="1" package="com.frontledgerly" class="android.view.View" text="" content-desc="Deudas" resource-id="tab-debts" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="true" bounds="[0,2014][216,2148]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Deudas" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[61,2104][155,2142]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                            <com.horcrux.svg.SvgView index="2" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[73,2032][141,2101]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                              <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[73,2032][141,2100]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[73,2032][141,2100]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                              </com.horcrux.svg.GroupView>
+                            </com.horcrux.svg.SvgView>
+                          </android.view.View>
+                          <android.view.View index="2" package="com.frontledgerly" class="android.view.View" text="" content-desc="Grupos" resource-id="tab-groups" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[216,2014][432,2148]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <com.horcrux.svg.SvgView index="1" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[289,2032][357,2101]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                              <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[289,2032][357,2100]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[289,2032][357,2100]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                              </com.horcrux.svg.GroupView>
+                            </com.horcrux.svg.SvgView>
+                            <android.widget.TextView index="2" package="com.frontledgerly" class="android.widget.TextView" text="Grupos" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[278,2104][369,2142]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                          </android.view.View>
+                          <android.view.View index="3" package="com.frontledgerly" class="android.view.View" text="" content-desc="Amigos" resource-id="tab-friends" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[432,2014][648,2148]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="4" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Amigos" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[492,2104][587,2142]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                            <com.horcrux.svg.SvgView index="1" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[497,2024][583,2109]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                              <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[506,2030][574,2102]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                <com.horcrux.svg.CircleView index="0" package="com.frontledgerly" class="com.horcrux.svg.CircleView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[521,2030][551,2060]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[506,2067][553,2097]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                <com.horcrux.svg.CircleView index="2" package="com.frontledgerly" class="com.horcrux.svg.CircleView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[541,2070][573,2102]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                                <com.horcrux.svg.PathView index="3" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[549,2076][568,2095]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                              </com.horcrux.svg.GroupView>
+                            </com.horcrux.svg.SvgView>
+                          </android.view.View>
+                          <android.view.View index="4" package="com.frontledgerly" class="android.view.View" text="" content-desc="Notificaciones" resource-id="tab-notifications" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[648,2014][864,2148]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="5" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <com.horcrux.svg.SvgView index="1" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[721,2032][789,2101]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                              <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[721,2032][789,2100]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[721,2032][789,2100]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                              </com.horcrux.svg.GroupView>
+                            </com.horcrux.svg.SvgView>
+                            <android.widget.TextView index="2" package="com.frontledgerly" class="android.widget.TextView" text="Notificaciones" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[665,2104][846,2142]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                          </android.view.View>
+                          <android.view.View index="5" package="com.frontledgerly" class="android.view.View" text="" content-desc="Perfil" resource-id="tab-profile" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[864,2014][1080,2148]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="6" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                            <com.horcrux.svg.SvgView index="1" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[936,2031][1008,2102]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                              <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[936,2031][1007,2102]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16">
+                                <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[936,2031][1007,2102]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                              </com.horcrux.svg.GroupView>
+                            </com.horcrux.svg.SvgView>
+                            <android.widget.TextView index="2" package="com.frontledgerly" class="android.widget.TextView" text="Perfil" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[939,2104][1005,2142]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="16" />
+                          </android.view.View>
+                        </android.view.ViewGroup>
+                      </android.view.ViewGroup>
+                    </android.view.ViewGroup>
+                  </android.widget.ScrollView>
+                </android.view.ViewGroup>
+              </android.view.ViewGroup>
+            </android.widget.FrameLayout>
+          </android.widget.FrameLayout>
+        </android.widget.LinearLayout>
+      </android.widget.FrameLayout>
+    </android.widget.LinearLayout>
+  </android.widget.FrameLayout>
+</hierarchy>
+2026-12-07T00:57:37.843Z INFO webdriver: COMMAND getLogs("logcat")
+2026-12-07T00:57:37.843Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/se/log
+2026-12-07T00:57:37.843Z INFO webdriver: DATA { type: 'logcat' }
+2026-12-07T00:57:37.859Z INFO webdriver: RESULT [
+  {
+    timestamp: 1796605028220,
+    level: 'ALL',
+    message: '--------- beginning of main'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:00.005   548   548 D KeyguardClockSwitch: Updating clock: 657'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: "12-06 18:57:01.736   384   411 E memtrack: Couldn't load memtrack module"
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:01.736   384   411 W android.os.Debug: failed to get memory consumption info: -1'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:01.751   638  5388 I Vision  : Requesting optional module download of ocr.'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:01.752   638  5388 I Vision  : Checking for download completion for 2210373 -- ocr'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: "12-06 18:57:01.752   384   411 E memtrack: Couldn't load memtrack module"
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:01.752   384   411 W android.os.Debug: failed to get memory consumption info: -1'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: "12-06 18:57:02.628   384   411 E memtrack: Couldn't load memtrack module"
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:02.628   384   411 W android.os.Debug: failed to get memory consumption info: -1'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: "12-06 18:57:02.634   384   411 E memtrack: Couldn't load memtrack module"
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '12-06 18:57:02.634   384   411 W android.os.Debug: failed to get memory consumption info: -1'
+  },
+  {
+    timestamp: 1796605028222,
+    level: 'ALL',
+    message: '--------- beginning of system'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:01.147  1068  1922 E ActivityThread: Failed to find provider info for com.google.android.apps.wellbeing.api'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.121   384   384 V SettingsProvider: Notifying for 0: content://settings/global/hidden_api_policy_pre_p_apps'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.136   384   384 V SettingsProvider: Notifying for 0: content://settings/global/hidden_api_policy_p_apps'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.151   384   384 V SettingsProvider: Notifying for 0: content://settings/global/hidden_api_policy'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.188  5216  5216 I abb     : StartCommandInProcess(73657474696e67730067657400676c6f settings.get.glo [truncated])'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.184   384   384 W Binder:384_4: type=1400 audit(0.0:39): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.188   384   384 I chatty  : uid=1000 system_server identical 1 line'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.188   384   384 W Binder:384_4: type=1400 audit(0.0:41): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.188   220   220 W adbd    : type=1400 audit(0.0:42): avc: denied { shutdown } for scontext=u:r:adbd:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.192  5216  5216 I abb     : StartCommandInProcess(7061636b61676500696e7374616c6c00 package.install. [truncated])'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.236   384   384 W Binder:384_4: type=1400 audit(0.0:43): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028223,
+    level: 'ALL',
+    message: '12-06 18:57:06.268   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_DOCUMENTS from package com.google.android.youtube (protectionLevel=262146 flags=0x30dbbe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission com.google.android.googleapps.permission.GOOGLE_AUTH from package com.android.providers.calendar (protectionLevel=2 flags=0x30883e45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission com.google.android.googleapps.permission.GOOGLE_AUTH.cl from package com.android.providers.calendar (protectionLevel=2 flags=0x30883e45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission android.permission.WRITE_SECURE_SETTINGS from package com.google.android.apps.enterprise.dmagent (protectionLevel=50 flags=0x30883e05)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission android.permission.CONNECTIVITY_INTERNAL from package com.google.android.apps.enterprise.dmagent (protectionLevel=18 flags=0x30883e05)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_USB from package com.google.android.apps.enterprise.dmagent (protectionLevel=18 flags=0x30883e05)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission android.permission.CHANGE_COMPONENT_ENABLED_STATE from package com.google.android.apps.enterprise.dmagent (protectionLevel=18 flags=0x30883e05)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_CA_CERTIFICATES from package com.google.android.apps.enterprise.dmagent (protectionLevel=18 flags=0x30883e05)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_USERS from package com.google.android.apps.enterprise.dmagent (protectionLevel=18 flags=0x30883e05)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.269   384   428 I PackageManager: Un-granting permission com.google.android.setupwizard.READ_DEVICE_ORIGIN from package com.google.android.apps.messaging (protectionLevel=18 flags=0x38cbbe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.270   384   428 I PackageManager: Un-granting permission android.permission.BIND_WALLPAPER from package com.android.camera2 (protectionLevel=18 flags=0x20d8bc45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.270   384   428 I PackageManager: Un-granting permission android.permission.REQUEST_INSTALL_PACKAGES from package com.google.android.gm (protectionLevel=66 flags=0x38cbbe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.270   384   428 I PackageManager: Un-granting permission android.permission.BIND_JOB_SERVICE from package com.google.android.music (protectionLevel=2 flags=0x38cbbe65)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.270   384   428 I PackageManager: Un-granting permission android.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS from package com.google.android.captiveportallogin (protectionLevel=18 flags=0x38c8be45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.270   384   428 I PackageManager: Un-granting permission android.permission.NETWORK_BYPASS_PRIVATE_DNS from package com.google.android.captiveportallogin (protectionLevel=2 flags=0x38c8be45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.270   384   428 I PackageManager: Un-granting permission android.permission.REQUEST_INSTALL_PACKAGES from package com.google.android.apps.docs (protectionLevel=66 flags=0x38cbbe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.INTERACT_ACROSS_USERS from package com.google.android.syncadapters.contacts (protectionLevel=50 flags=0x20883e45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.REQUEST_INSTALL_PACKAGES from package com.android.chrome (protectionLevel=66 flags=0xa0cbbe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission com.google.android.apps.now.CURRENT_ACCOUNT_ACCESS from package com.android.chrome (protectionLevel=2 flags=0xa0cbbe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.CAPTURE_VIDEO_OUTPUT from package com.google.android.gms (protectionLevel=2 flags=0xb0cabe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_DEVICE_ADMINS from package com.google.android.gms (protectionLevel=2 flags=0xb0cabe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_ACTIVITY_STACKS from package com.google.android.gms (protectionLevel=2 flags=0xb0cabe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.CAPTURE_SECURE_VIDEO_OUTPUT from package com.google.android.gms (protectionLevel=2 flags=0xb0cabe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.271   384   428 I PackageManager: Un-granting permission android.permission.MANAGE_ROLLBACKS from package com.google.android.gms (protectionLevel=514 flags=0xb0cabe45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.272   384   428 I PackageManager: Un-granting permission android.permission.WRITE_MEDIA_STORAGE from package com.google.android.apps.photos (protectionLevel=18 flags=0x38d9be45)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.273   384   428 I PackageManager: Un-granting permission android.permission.SYSTEM_ALERT_WINDOW from package com.frontledgerly (protectionLevel=1250 flags=0x28c8be44)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.273   384   428 I PackageManager: Un-granting permission android.permission.WRITE_SETTINGS from package io.appium.settings (protectionLevel=1218 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.273   384   428 I PackageManager: Un-granting permission android.permission.ACCESS_MOCK_LOCATION from package io.appium.settings (protectionLevel=2 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.273   384   428 I PackageManager: Un-granting permission android.permission.SET_ANIMATION_SCALE from package io.appium.settings (protectionLevel=50 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.273   384   428 I PackageManager: Un-granting permission android.permission.CHANGE_CONFIGURATION from package io.appium.settings (protectionLevel=50 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.299   384   428 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.299   384   428 D PackageManager: Clear ephemeral installer activity'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 W PackageManager: Cannot whitelist unknown permission: android.permission.READ_MEDIA_IMAGES'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 W PackageManager: Cannot whitelist unknown permission: android.permission.FOREGROUND_SERVICE_LOCATION'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 W PackageManager: Cannot whitelist unknown permission: android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 W PackageManager: Cannot whitelist unknown permission: android.permission.BLUETOOTH_CONNECT'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 W PackageManager: Cannot whitelist unknown permission: android.permission.BLUETOOTH_SCAN'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 I PackageManager: Un-granting permission android.permission.WRITE_SETTINGS from package io.appium.settings (protectionLevel=1218 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 I PackageManager: Un-granting permission android.permission.ACCESS_MOCK_LOCATION from package io.appium.settings (protectionLevel=2 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 I PackageManager: Un-granting permission android.permission.SET_ANIMATION_SCALE from package io.appium.settings (protectionLevel=50 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.309   384   428 I PackageManager: Un-granting permission android.permission.CHANGE_CONFIGURATION from package io.appium.settings (protectionLevel=50 flags=0x20083e46)'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.315   130   711 D vold    : Remounting 10145 as mode default'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.319   130   140 D vold    : Remounting 10145 as mode default'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.324   177   177 I netd    : trafficSetNetPermForUids(4, [10145]) <1.60ms>'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: "12-06 18:57:06.326   241   241 E         : Couldn't opendir /data/app/vmdl1210570447.tmp: No such file or directory"
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.326   241   241 E installd: Failed to delete /data/app/vmdl1210570447.tmp: No such file or directory'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.324   384   384 W Binder:384_4: type=1400 audit(0.0:44): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.324   384   384 I chatty  : uid=1000 system_server identical 1 line'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.324   384   384 W Binder:384_4: type=1400 audit(0.0:46): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.324   220   220 W adbd    : type=1400 audit(0.0:47): avc: denied { shutdown } for scontext=u:r:adbd:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.335   177   177 I netd    : networkSetPermissionForUser(1, [10145]) <0.02ms>'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.336   177   177 I netd    : networkSetPermissionForUser(2, []) <0.00ms>'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.339   384   384 I RoleManagerService: Granting default permissions...'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.339   177   177 I netd    : firewallSetUidRule(2, 10145, 2) <0.06ms>'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.348   384   482 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.348   384   412 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.349   384   412 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.349   384   412 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.349   384   412 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.351   384   412 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.351   384   412 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.353  1068  1922 E ActivityThread: Failed to find provider info for com.google.android.apps.wellbeing.api'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.353   384   478 I InputReader: Reconfiguring input devices.  changes=0x00000010'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.367   803   803 D CarrierSvcBindHelper: No carrier app for: 0'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.387   803   803 D CarrierConfigLoader: mHandler: 9 phoneId: 0'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.449   384   384 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: DDC.oR@AJ4'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.461   384  1622 I ConditionProviders:  Allowing condition provider io.appium.settings/io.appium.settings.NLService'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.463   384  1622 I NotificationListeners:  Allowing notification listener io.appium.settings/io.appium.settings.NLService'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.463   384  1622 V NotificationListeners: enabling notification listener for 0: ComponentInfo{io.appium.settings/io.appium.settings.NLService}'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.463   384  1622 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=io.appium.settings/.NLService (has extras) }'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.464   384  1622 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener}'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.464   384  1622 V NotificationListeners: Not registering ComponentInfo{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener} is already bound'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.466   384   384 V SettingsProvider: Notifying for 0: content://settings/secure/enabled_notification_listeners'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.483   530  5439 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.486   530  5445 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.appium.settings flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }'
+  },
+  {
+    timestamp: 1796605028226,
+    level: 'ALL',
+    message: '12-06 18:57:06.506   638  5447 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED'
+  },
+  ... 2178 more items
+]
+2026-12-07T00:57:38.056Z INFO webdriver: COMMAND stopRecordingScreen()
+2026-12-07T00:57:38.056Z INFO webdriver: [POST] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/appium/stop_recording_screen
+2026-12-07T00:57:38.150Z INFO webdriver: RESULT 
+2026-12-07T00:57:38.150Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T00:57:38.150Z INFO webdriver: [GET] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a/screenshot
+2026-12-07T00:57:38.451Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T00:57:38.454Z INFO webdriver: COMMAND deleteSession()
+2026-12-07T00:57:38.454Z INFO webdriver: [DELETE] http://127.0.0.1:4723/session/ab9a7383-008c-45d8-993c-fc3f3380b47a
+2026-12-07T00:57:39.293Z INFO webdriver: RESULT null

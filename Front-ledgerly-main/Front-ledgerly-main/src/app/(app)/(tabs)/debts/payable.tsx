@@ -94,6 +94,7 @@ export default function PayableView() {
     return (
         <View style={{ flex: 1, backgroundColor: "#f5f5f5" }}>
             <FlatList
+                testID="payable-list"
                 data={mappedDebts}
                 keyExtractor={(item) => `${item.id}-${item.type}-${item.status}`}
                 renderItem={({ item }) => (

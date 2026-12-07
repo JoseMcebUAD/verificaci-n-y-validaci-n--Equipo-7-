@@ -35,12 +35,13 @@ const CardDebt: React.FC<CardDebtProps> = ({ debt, onSettle, onPress }) => {
     return (
         <TouchableOpacity
             style={styles.card}
+            testID={`debt-card-${debt.id}`}
             activeOpacity={0.95}
             onPress={() => onPress?.(debt.id)}
         >
             <View style={styles.row}>
                 <View style={styles.titleContainer}>
-                    <Text style={styles.title}>
+                    <Text style={styles.title} testID={`debt-title-${debt.id}`}>
                         {formatTitle(debt.title, debt.purpose)}
                     </Text>
                     <Text style={styles.creditor}>{debt.creditor ?? ""}</Text>
@@ -55,7 +56,7 @@ const CardDebt: React.FC<CardDebtProps> = ({ debt, onSettle, onPress }) => {
                 activeOpacity={0.8}
             >
                 <StatusIcon width={22} height={22} style={styles.checkIcon} />
-                <Text style={styles.settleText}>
+                <Text style={styles.settleText} testID={`debt-status-${debt.id}`}>
                     {DebtStatusText[debt.status as keyof typeof DebtStatusText] ?? "Desconocido"}
                 </Text>
             </TouchableOpacity>

@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="1" failures="0" errors="0" skipped="0">
+  <testsuite name="CP 0008 Aceptaci n de deuda pendiente en Android" timestamp="2026-12-06T19:03:16" time="25.53" tests="1" failures="0" errors="0" skipped="0">
+    <properties>
+      <property name="specId" value="0"/>
+      <property name="suiteName" value="CP-0008 · Aceptación de deuda pendiente en Android"/>
+      <property name="capabilities" value="android.emulator-5554"/>
+      <property name="file" value="file://./test/specs/cp0008-aceptar-deuda.e2e.ts"/>
+    </properties>
+    <testcase classname="android.emulator-5554.CP-0008_·_Aceptación_de_deuda_pendiente_en_Android" name="CP 0008 el deudor acepta la deuda y el estado pasa a ACCEPTED en la app y en el backend" time="25.523">
+      <system-out><![CDATA[
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/appium/device/terminate_app - {"appId":"com.frontledgerly"}
+RESULT: {"appId":"com.frontledgerly"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/execute/sync - {"script":"<script> [19 bytes]","args":[{"appId":"com.frontledgerly"}]}
+RESULT: {"script":"<script> [19 bytes]","args":[{"appId":"com.frontledgerly"}]}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/appium/start_recording_screen - {"options":{"timeLimit":"180","bitRate":"2000000"}}
+RESULT: {"options":{"timeLimit":"180","bitRate":"2000000"}}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/appium/device/activate_app - {"appId":"com.frontledgerly"}
+RESULT: {"appId":"com.frontledgerly"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-email\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-email\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000015/displayed - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-email\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-email\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000015/displayed - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000015/click - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000015/clear - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000015/value - {"text":"ledgerly.p2cp0008deu.17966053982001@example.com"}
+RESULT: {"text":"ledgerly.p2cp0008deu.17966053982001@example.com"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-password\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-password\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000017/displayed - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000017/click - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000017/clear - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000017/value - {"text":"<contraseña-de-prueba>"}
+RESULT: {"text":"<contraseña-de-prueba>"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/appium/device/is_keyboard_shown - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/appium/device/hide_keyboard - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-submit\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"login-submit\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff0000001a/click - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-screen\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-screen\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff0000003e/displayed - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"tab-notifications\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"tab-notifications\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000081/click - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"notification-debt-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"notification-debt-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"notification-debt-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"notification-debt-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff000000dd/displayed - {}
+RESULT: {}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/screenshot - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-accept-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-accept-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff000000e1/click - {}
+RESULT: {}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff000000dd/displayed - {}
+RESULT: {}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/screenshot - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"tab-debts\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"tab-debts\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff00000050/click - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-tab-payable\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debts-tab-payable\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff000000b2/click - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/screenshot - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"payable-list\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"payable-list\")"}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/execute/sync - {"script":"<script> [19 bytes]","args":[{"elementId":"00000000-0000-0060-ffff-ffff000000ac","direction":"down","percent":0.75}]}
+RESULT: {"script":"<script> [19 bytes]","args":[{"elementId":"00000000-0000-0060-ffff-ffff000000ac","direction":"down","percent":0.75}]}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element - {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+RESULT: {"using":"-android uiautomator","value":"new UiSelector().resourceId(\"debt-status-4aaa13b6-b652-457c-83b1-0bedab46aae0\")"}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff000000f7/displayed - {}
+RESULT: {}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/element/00000000-0000-0060-ffff-ffff000000f7/text - {}
+RESULT: {}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/screenshot - {}
+RESULT: {}
+COMMAND: POST /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/appium/stop_recording_screen - {}
+RESULT: {}
+COMMAND: GET /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708/screenshot - {}
+RESULT: {}
+COMMAND: DELETE /session/150f9bd9-81af-4a2b-bf08-d9293c6f5708 - {}
+RESULT: {}
+]]></system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

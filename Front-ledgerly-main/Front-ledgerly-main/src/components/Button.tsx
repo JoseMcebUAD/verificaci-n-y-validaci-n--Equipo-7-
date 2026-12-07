@@ -17,6 +17,8 @@ interface Props {
     style?: StyleProp<ViewStyle>;
     textStyle?: StyleProp<TextStyle>;
     children?: React.ReactNode;
+    testID?: string;
+    accessibilityLabel?: string;
 }
 
 export const Button = ({
@@ -26,6 +28,8 @@ export const Button = ({
     style,
     textStyle,
     children,
+    testID,
+    accessibilityLabel,
 }: Props) => {
     const scaleAnim = useRef(new Animated.Value(1)).current;
     const opacityAnim = useRef(new Animated.Value(1)).current;
@@ -68,6 +72,9 @@ export const Button = ({
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
             disabled={disabled}
+            testID={testID}
+            accessibilityLabel={accessibilityLabel ?? title}
+            accessibilityRole="button"
         >
             <Animated.View
                 style={[

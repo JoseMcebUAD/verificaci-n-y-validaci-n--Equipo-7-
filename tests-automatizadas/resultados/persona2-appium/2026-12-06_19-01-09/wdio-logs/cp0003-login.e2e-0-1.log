@@ -1,0 +1,953 @@
+2026-12-07T01:01:39.186Z INFO @wdio/local-runner: Run worker command: run
+2026-12-07T01:01:39.332Z INFO webdriver: Initiate new session using the WebDriver protocol
+2026-12-07T01:01:39.332Z INFO @wdio/utils: Connecting to existing driver at http://127.0.0.1:4723/
+2026-12-07T01:01:39.339Z INFO webdriver: [POST] http://127.0.0.1:4723/session
+2026-12-07T01:01:42.901Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:01:42.901Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:01:42.901Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:01:43.180Z INFO webdriver: RESULT true
+2026-12-07T01:01:43.181Z INFO webdriver: COMMAND executeScript("mobile: clearApp", <object>)
+2026-12-07T01:01:43.181Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/execute/sync
+2026-12-07T01:01:43.181Z INFO webdriver: DATA {
+  script: 'mobile: clearApp',
+  args: [ { appId: 'com.frontledgerly' } ]
+}
+2026-12-07T01:01:43.363Z INFO webdriver: RESULT null
+2026-12-07T01:01:43.363Z INFO webdriver: COMMAND startRecordingScreen(<object>)
+2026-12-07T01:01:43.363Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/start_recording_screen
+2026-12-07T01:01:43.363Z INFO webdriver: DATA { options: { timeLimit: '180', bitRate: '2000000' } }
+2026-12-07T01:01:43.974Z INFO webdriver: RESULT 
+2026-12-07T01:01:43.974Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:01:43.974Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:01:43.974Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:01:44.057Z INFO webdriver: RESULT null
+2026-12-07T01:01:44.058Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:01:44.058Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:44.058Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:01:45.618Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0047-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0047-ffff-ffff00000015'
+}
+2026-12-07T01:01:45.624Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0047-ffff-ffff00000015")
+2026-12-07T01:01:45.624Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000015/displayed
+2026-12-07T01:01:45.654Z INFO webdriver: RESULT true
+2026-12-07T01:01:45.655Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:01:45.655Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:45.655Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:01:45.667Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0047-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0047-ffff-ffff00000015'
+}
+2026-12-07T01:01:45.669Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0047-ffff-ffff00000015")
+2026-12-07T01:01:45.669Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000015/displayed
+2026-12-07T01:01:45.684Z INFO webdriver: RESULT true
+2026-12-07T01:01:45.684Z INFO webdriver: COMMAND elementClick("00000000-0000-0047-ffff-ffff00000015")
+2026-12-07T01:01:45.684Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000015/click
+2026-12-07T01:01:45.792Z INFO webdriver: RESULT null
+2026-12-07T01:01:45.792Z INFO webdriver: COMMAND elementClear("00000000-0000-0047-ffff-ffff00000015")
+2026-12-07T01:01:45.793Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000015/clear
+2026-12-07T01:01:46.452Z INFO webdriver: RESULT null
+2026-12-07T01:01:46.453Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0047-ffff-ffff00000015", "ledgerly.p2cp0003.17966053026590@example.com")
+2026-12-07T01:01:46.453Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000015/value
+2026-12-07T01:01:46.453Z INFO webdriver: DATA { text: 'ledgerly.p2cp0003.17966053026590@example.com' }
+2026-12-07T01:01:47.697Z INFO webdriver: RESULT null
+2026-12-07T01:01:47.698Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-password")")
+2026-12-07T01:01:47.698Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:47.698Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-password")'
+}
+2026-12-07T01:01:48.312Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0047-ffff-ffff00000017',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0047-ffff-ffff00000017'
+}
+2026-12-07T01:01:48.313Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0047-ffff-ffff00000017")
+2026-12-07T01:01:48.313Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000017/displayed
+2026-12-07T01:01:48.368Z INFO webdriver: RESULT true
+2026-12-07T01:01:48.368Z INFO webdriver: COMMAND elementClick("00000000-0000-0047-ffff-ffff00000017")
+2026-12-07T01:01:48.368Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000017/click
+2026-12-07T01:01:49.055Z INFO webdriver: RESULT null
+2026-12-07T01:01:49.056Z INFO webdriver: COMMAND elementClear("00000000-0000-0047-ffff-ffff00000017")
+2026-12-07T01:01:49.056Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000017/clear
+2026-12-07T01:01:49.089Z INFO webdriver: RESULT null
+2026-12-07T01:01:49.089Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0047-ffff-ffff00000017", "<contraseña-de-prueba>")
+2026-12-07T01:01:49.089Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000017/value
+2026-12-07T01:01:49.089Z INFO webdriver: DATA { text: '<contraseña-de-prueba>' }
+2026-12-07T01:01:50.282Z INFO webdriver: RESULT null
+2026-12-07T01:01:50.290Z INFO webdriver: COMMAND isKeyboardShown()
+2026-12-07T01:01:50.293Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/is_keyboard_shown
+2026-12-07T01:01:50.529Z INFO webdriver: RESULT true
+2026-12-07T01:01:50.529Z INFO webdriver: COMMAND hideKeyboard()
+2026-12-07T01:01:50.529Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/hide_keyboard
+2026-12-07T01:01:50.854Z INFO webdriver: RESULT true
+2026-12-07T01:01:50.854Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-submit")")
+2026-12-07T01:01:50.854Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:50.854Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-submit")'
+}
+2026-12-07T01:01:51.413Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0047-ffff-ffff0000001a',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0047-ffff-ffff0000001a'
+}
+2026-12-07T01:01:51.416Z INFO webdriver: COMMAND elementClick("00000000-0000-0047-ffff-ffff0000001a")
+2026-12-07T01:01:51.416Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff0000001a/click
+2026-12-07T01:01:51.518Z INFO webdriver: RESULT null
+2026-12-07T01:01:51.519Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:01:51.519Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:51.519Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:01:53.257Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0047-ffff-ffff0000003e',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0047-ffff-ffff0000003e'
+}
+2026-12-07T01:01:53.259Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0047-ffff-ffff0000003e")
+2026-12-07T01:01:53.259Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff0000003e/displayed
+2026-12-07T01:01:53.287Z INFO webdriver: RESULT true
+2026-12-07T01:01:53.287Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("tab-debts")")
+2026-12-07T01:01:53.287Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:53.287Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("tab-debts")'
+}
+2026-12-07T01:01:53.302Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0047-ffff-ffff00000050',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0047-ffff-ffff00000050'
+}
+2026-12-07T01:01:53.305Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0047-ffff-ffff00000050")
+2026-12-07T01:01:53.305Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0047-ffff-ffff00000050/displayed
+2026-12-07T01:01:53.321Z INFO webdriver: RESULT true
+2026-12-07T01:01:53.325Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:01:53.325Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:01:53.570Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:01:53.572Z INFO webdriver: COMMAND stopRecordingScreen()
+2026-12-07T01:01:53.572Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/stop_recording_screen
+2026-12-07T01:01:53.652Z INFO webdriver: RESULT 
+2026-12-07T01:01:53.652Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:01:53.652Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:01:53.822Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:01:53.868Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:01:53.868Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:01:53.868Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:01:54.123Z INFO webdriver: RESULT true
+2026-12-07T01:01:54.123Z INFO webdriver: COMMAND executeScript("mobile: clearApp", <object>)
+2026-12-07T01:01:54.123Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/execute/sync
+2026-12-07T01:01:54.123Z INFO webdriver: DATA {
+  script: 'mobile: clearApp',
+  args: [ { appId: 'com.frontledgerly' } ]
+}
+2026-12-07T01:01:54.344Z INFO webdriver: RESULT null
+2026-12-07T01:01:54.344Z INFO webdriver: COMMAND startRecordingScreen(<object>)
+2026-12-07T01:01:54.344Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/start_recording_screen
+2026-12-07T01:01:54.344Z INFO webdriver: DATA { options: { timeLimit: '180', bitRate: '2000000' } }
+2026-12-07T01:01:54.929Z INFO webdriver: RESULT 
+2026-12-07T01:01:54.929Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:01:54.929Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:01:54.929Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:01:55.048Z INFO webdriver: RESULT null
+2026-12-07T01:01:55.049Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:01:55.049Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:55.049Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:01:56.821Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0049-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0049-ffff-ffff00000015'
+}
+2026-12-07T01:01:56.824Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0049-ffff-ffff00000015")
+2026-12-07T01:01:56.824Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000015/displayed
+2026-12-07T01:01:56.850Z INFO webdriver: RESULT true
+2026-12-07T01:01:56.850Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:01:56.850Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:56.850Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:01:56.862Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0049-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0049-ffff-ffff00000015'
+}
+2026-12-07T01:01:56.863Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0049-ffff-ffff00000015")
+2026-12-07T01:01:56.863Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000015/displayed
+2026-12-07T01:01:56.876Z INFO webdriver: RESULT true
+2026-12-07T01:01:56.876Z INFO webdriver: COMMAND elementClick("00000000-0000-0049-ffff-ffff00000015")
+2026-12-07T01:01:56.876Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000015/click
+2026-12-07T01:01:56.945Z INFO webdriver: RESULT null
+2026-12-07T01:01:56.945Z INFO webdriver: COMMAND elementClear("00000000-0000-0049-ffff-ffff00000015")
+2026-12-07T01:01:56.945Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000015/clear
+2026-12-07T01:01:57.599Z INFO webdriver: RESULT null
+2026-12-07T01:01:57.599Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0049-ffff-ffff00000015", "ledgerly.p2cp0003.17966053026590@example.com")
+2026-12-07T01:01:57.599Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000015/value
+2026-12-07T01:01:57.599Z INFO webdriver: DATA { text: 'ledgerly.p2cp0003.17966053026590@example.com' }
+2026-12-07T01:01:58.861Z INFO webdriver: RESULT null
+2026-12-07T01:01:58.861Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-password")")
+2026-12-07T01:01:58.861Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:01:58.861Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-password")'
+}
+2026-12-07T01:01:59.504Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0049-ffff-ffff00000017',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0049-ffff-ffff00000017'
+}
+2026-12-07T01:01:59.505Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0049-ffff-ffff00000017")
+2026-12-07T01:01:59.505Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000017/displayed
+2026-12-07T01:01:59.523Z INFO webdriver: RESULT true
+2026-12-07T01:01:59.523Z INFO webdriver: COMMAND elementClick("00000000-0000-0049-ffff-ffff00000017")
+2026-12-07T01:01:59.523Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000017/click
+2026-12-07T01:02:00.176Z INFO webdriver: RESULT null
+2026-12-07T01:02:00.176Z INFO webdriver: COMMAND elementClear("00000000-0000-0049-ffff-ffff00000017")
+2026-12-07T01:02:00.176Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000017/clear
+2026-12-07T01:02:00.194Z INFO webdriver: RESULT null
+2026-12-07T01:02:00.195Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0049-ffff-ffff00000017", "<contraseña-incorrecta>")
+2026-12-07T01:02:00.195Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff00000017/value
+2026-12-07T01:02:00.195Z INFO webdriver: DATA { text: '<contraseña-incorrecta>' }
+2026-12-07T01:02:01.803Z INFO webdriver: RESULT null
+2026-12-07T01:02:01.804Z INFO webdriver: COMMAND isKeyboardShown()
+2026-12-07T01:02:01.805Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/is_keyboard_shown
+2026-12-07T01:02:01.954Z INFO webdriver: RESULT true
+2026-12-07T01:02:01.954Z INFO webdriver: COMMAND hideKeyboard()
+2026-12-07T01:02:01.954Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/hide_keyboard
+2026-12-07T01:02:02.273Z INFO webdriver: RESULT true
+2026-12-07T01:02:02.273Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-submit")")
+2026-12-07T01:02:02.273Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:02.273Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-submit")'
+}
+2026-12-07T01:02:02.795Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0049-ffff-ffff0000001a',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0049-ffff-ffff0000001a'
+}
+2026-12-07T01:02:02.798Z INFO webdriver: COMMAND elementClick("00000000-0000-0049-ffff-ffff0000001a")
+2026-12-07T01:02:02.798Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff0000001a/click
+2026-12-07T01:02:04.251Z INFO webdriver: RESULT null
+2026-12-07T01:02:04.251Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")")
+2026-12-07T01:02:04.251Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:04.251Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")'
+}
+2026-12-07T01:02:04.312Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-004a-ffff-ffff0000003e',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-004a-ffff-ffff0000003e'
+}
+2026-12-07T01:02:04.315Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-004a-ffff-ffff0000003e")
+2026-12-07T01:02:04.315Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004a-ffff-ffff0000003e/displayed
+2026-12-07T01:02:04.328Z INFO webdriver: RESULT true
+2026-12-07T01:02:04.328Z INFO webdriver: COMMAND getElementText("00000000-0000-004a-ffff-ffff0000003e")
+2026-12-07T01:02:04.328Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004a-ffff-ffff0000003e/text
+2026-12-07T01:02:04.354Z INFO webdriver: RESULT Inicio de sesión fallido
+2026-12-07T01:02:04.354Z INFO webdriver: COMMAND findElement("id", "android:id/message")
+2026-12-07T01:02:04.354Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:04.354Z INFO webdriver: DATA { using: 'id', value: 'android:id/message' }
+2026-12-07T01:02:04.363Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-004a-ffff-ffff00000047',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-004a-ffff-ffff00000047'
+}
+2026-12-07T01:02:04.370Z INFO webdriver: COMMAND findElements("id", "android:id/message")
+2026-12-07T01:02:04.371Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:02:04.371Z INFO webdriver: DATA { using: 'id', value: 'android:id/message' }
+2026-12-07T01:02:04.382Z INFO webdriver: RESULT [
+  {
+    ELEMENT: '00000000-0000-004a-ffff-ffff00000047',
+    'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-004a-ffff-ffff00000047'
+  }
+]
+2026-12-07T01:02:04.384Z INFO webdriver: COMMAND getElementText("00000000-0000-004a-ffff-ffff00000047")
+2026-12-07T01:02:04.384Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004a-ffff-ffff00000047/text
+2026-12-07T01:02:04.390Z INFO webdriver: RESULT bad credentials
+2026-12-07T01:02:04.512Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:02:04.512Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:02:04.719Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:02:04.720Z INFO webdriver: COMMAND findElement("id", "android:id/button1")
+2026-12-07T01:02:04.721Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:04.721Z INFO webdriver: DATA { using: 'id', value: 'android:id/button1' }
+2026-12-07T01:02:04.730Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-004a-ffff-ffff00000050',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-004a-ffff-ffff00000050'
+}
+2026-12-07T01:02:04.732Z INFO webdriver: COMMAND elementClick("00000000-0000-004a-ffff-ffff00000050")
+2026-12-07T01:02:04.732Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004a-ffff-ffff00000050/click
+2026-12-07T01:02:04.803Z INFO webdriver: RESULT null
+2026-12-07T01:02:04.804Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-004a-ffff-ffff0000003e")
+2026-12-07T01:02:04.804Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004a-ffff-ffff0000003e/displayed
+2026-12-07T01:02:16.583Z WARN webdriver: Request encountered a stale element - terminating request
+2026-12-07T01:02:16.585Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")")
+2026-12-07T01:02:16.585Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:16.585Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")'
+}
+2026-12-07T01:02:16.603Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:02:16.605Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-004a-ffff-ffff0000003e")
+2026-12-07T01:02:16.605Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004a-ffff-ffff0000003e/displayed
+2026-12-07T01:02:27.739Z WARN webdriver: Request encountered a stale element - terminating request
+2026-12-07T01:02:27.740Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")")
+2026-12-07T01:02:27.740Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:27.740Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")'
+}
+2026-12-07T01:02:27.772Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:02:27.775Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-submit")")
+2026-12-07T01:02:27.775Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:27.775Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-submit")'
+}
+2026-12-07T01:02:27.791Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0049-ffff-ffff0000001a',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0049-ffff-ffff0000001a'
+}
+2026-12-07T01:02:27.793Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0049-ffff-ffff0000001a")
+2026-12-07T01:02:27.793Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0049-ffff-ffff0000001a/displayed
+2026-12-07T01:02:27.806Z INFO webdriver: RESULT true
+2026-12-07T01:02:27.806Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:02:27.806Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:27.806Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:02:27.817Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:02:27.818Z INFO webdriver: COMMAND findElements("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:02:27.818Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:02:27.819Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:02:27.829Z INFO webdriver: RESULT []
+2026-12-07T01:02:27.831Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("tab-debts")")
+2026-12-07T01:02:27.831Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:27.831Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("tab-debts")'
+}
+2026-12-07T01:02:27.844Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:02:27.846Z INFO webdriver: COMMAND findElements("-android uiautomator", "new UiSelector().resourceId("tab-debts")")
+2026-12-07T01:02:27.846Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:02:27.846Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("tab-debts")'
+}
+2026-12-07T01:02:27.855Z INFO webdriver: RESULT []
+2026-12-07T01:02:27.856Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:02:27.856Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:02:27.856Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:02:28.091Z INFO webdriver: RESULT true
+2026-12-07T01:02:28.091Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:02:28.091Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:02:28.092Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:02:28.233Z INFO webdriver: RESULT null
+2026-12-07T01:02:28.234Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:02:28.234Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:28.234Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:02:29.972Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-004c-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-004c-ffff-ffff00000015'
+}
+2026-12-07T01:02:29.974Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-004c-ffff-ffff00000015")
+2026-12-07T01:02:29.974Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-004c-ffff-ffff00000015/displayed
+2026-12-07T01:02:30.004Z INFO webdriver: RESULT true
+2026-12-07T01:02:30.005Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:02:30.005Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:30.005Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:02:30.018Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:02:30.020Z INFO webdriver: COMMAND findElements("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:02:30.020Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:02:30.020Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:02:30.032Z INFO webdriver: RESULT []
+2026-12-07T01:02:30.034Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:02:30.034Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:02:30.232Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:02:30.234Z INFO webdriver: COMMAND stopRecordingScreen()
+2026-12-07T01:02:30.234Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/stop_recording_screen
+2026-12-07T01:02:30.303Z INFO webdriver: RESULT 
+2026-12-07T01:02:30.304Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:02:30.304Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:02:30.475Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:02:30.523Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:02:30.523Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:02:30.524Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:02:30.698Z INFO webdriver: RESULT true
+2026-12-07T01:02:30.698Z INFO webdriver: COMMAND executeScript("mobile: clearApp", <object>)
+2026-12-07T01:02:30.698Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/execute/sync
+2026-12-07T01:02:30.698Z INFO webdriver: DATA {
+  script: 'mobile: clearApp',
+  args: [ { appId: 'com.frontledgerly' } ]
+}
+2026-12-07T01:02:30.806Z INFO webdriver: RESULT null
+2026-12-07T01:02:30.806Z INFO webdriver: COMMAND startRecordingScreen(<object>)
+2026-12-07T01:02:30.806Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/start_recording_screen
+2026-12-07T01:02:30.806Z INFO webdriver: DATA { options: { timeLimit: '180', bitRate: '2000000' } }
+2026-12-07T01:02:31.464Z INFO webdriver: RESULT 
+2026-12-07T01:02:31.464Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:02:31.464Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:02:31.464Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:02:31.536Z INFO webdriver: RESULT null
+2026-12-07T01:02:31.546Z INFO webdriver: COMMAND stopRecordingScreen()
+2026-12-07T01:02:31.546Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/stop_recording_screen
+2026-12-07T01:02:31.708Z INFO webdriver: RESULT 
+2026-12-07T01:02:31.709Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:02:31.709Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:02:32.251Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:02:32.253Z INFO webdriver: COMMAND getPageSource()
+2026-12-07T01:02:32.253Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/source
+2026-12-07T01:02:33.262Z INFO webdriver: RESULT <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy index="0" class="hierarchy" rotation="0" width="1080" height="2148">
+  <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+    <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+      <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+        <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" resource-id="com.frontledgerly:id/action_bar_root" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+          <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" resource-id="android:id/content" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+            <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                  <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                </android.view.ViewGroup>
+                <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                  <android.widget.ScrollView index="0" package="com.frontledgerly" class="android.widget.ScrollView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                    <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                      <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                        <android.widget.ImageView index="0" package="com.frontledgerly" class="android.widget.ImageView" text="" resource-id="login-screen" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.TextView index="1" package="com.frontledgerly" class="android.widget.TextView" text="Bienvenid@ a" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[376,275][704,349]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.TextView index="2" package="com.frontledgerly" class="android.widget.TextView" text="Ledgerly!" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[248,362][831,538]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.view.ViewGroup index="3" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,731][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="4" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.TextView index="4" package="com.frontledgerly" class="android.widget.TextView" text="Iniciar sesión" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[343,813][737,901]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="5" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.view.ViewGroup index="5" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,968][998,1105]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="6" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.EditText index="6" package="com.frontledgerly" class="android.widget.EditText" text="Correo electrónico" resource-id="login-email" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[116,973][965,1100]" displayed="true" hint="Correo electrónico" a11y-important="true" screen-reader-focusable="false" input-type="33" drawing-order="7" showing-hint="true" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.view.ViewGroup index="7" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,974][191,1101]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="16" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                          <com.horcrux.svg.SvgView index="0" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,1007][191,1068]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                            <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,1007][191,1068]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                              <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,1007][191,1068]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                            </com.horcrux.svg.GroupView>
+                          </com.horcrux.svg.SvgView>
+                        </android.view.ViewGroup>
+                        <android.view.ViewGroup index="8" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1201][998,1338]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="8" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.EditText index="9" package="com.frontledgerly" class="android.widget.EditText" text="Contraseña" resource-id="login-password" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="true" scrollable="false" selected="false" bounds="[116,1206][965,1333]" displayed="true" hint="Contraseña" a11y-important="true" screen-reader-focusable="false" input-type="16513" drawing-order="9" showing-hint="true" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.view.ViewGroup index="10" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1207][202,1334]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="17" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                          <com.horcrux.svg.SvgView index="0" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1229][202,1312]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                            <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1229][202,1312]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                              <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1229][202,1312]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                            </com.horcrux.svg.GroupView>
+                          </com.horcrux.svg.SvgView>
+                        </android.view.ViewGroup>
+                        <android.widget.TextView index="11" package="com.frontledgerly" class="android.widget.TextView" text="¿Olvidaste tu contraseña?" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[124,1366][569,1419]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="10" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.TextView index="12" package="com.frontledgerly" class="android.widget.TextView" text="¡Haz click aquí!" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[580,1366][841,1419]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="11" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.Button index="13" package="com.frontledgerly" class="android.widget.Button" text="" content-desc="Iniciar sesión" resource-id="login-submit" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1524][998,1705]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="12" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1524][998,1664]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Iniciar sesión" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[374,1557][706,1631]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                          </android.view.ViewGroup>
+                        </android.widget.Button>
+                        <android.view.ViewGroup index="14" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1755][998,1758]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="13" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.TextView index="15" package="com.frontledgerly" class="android.widget.TextView" text="¿No tienes una cuenta?" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[307,1806][773,1865]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="14" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                        <android.widget.Button index="16" package="com.frontledgerly" class="android.widget.Button" text="" content-desc="Regístrate" resource-id="login-go-signup" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1899][998,2050]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="15" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1899][998,2050]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Regístrate" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[413,1937][668,2011]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="78" />
+                          </android.view.ViewGroup>
+                        </android.widget.Button>
+                      </android.view.ViewGroup>
+                    </android.view.ViewGroup>
+                  </android.widget.ScrollView>
+                </android.view.ViewGroup>
+              </android.view.ViewGroup>
+            </android.widget.FrameLayout>
+          </android.widget.FrameLayout>
+        </android.widget.LinearLayout>
+      </android.widget.FrameLayout>
+    </android.widget.LinearLayout>
+  </android.widget.FrameLayout>
+</hierarchy>
+2026-12-07T01:02:33.303Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:02:33.303Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:02:33.303Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:02:33.539Z INFO webdriver: RESULT true
+2026-12-07T01:02:33.540Z INFO webdriver: COMMAND executeScript("mobile: clearApp", <object>)
+2026-12-07T01:02:33.540Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/execute/sync
+2026-12-07T01:02:33.540Z INFO webdriver: DATA {
+  script: 'mobile: clearApp',
+  args: [ { appId: 'com.frontledgerly' } ]
+}
+2026-12-07T01:02:33.669Z INFO webdriver: RESULT null
+2026-12-07T01:02:33.669Z INFO webdriver: COMMAND startRecordingScreen(<object>)
+2026-12-07T01:02:33.669Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/start_recording_screen
+2026-12-07T01:02:33.669Z INFO webdriver: DATA { options: { timeLimit: '180', bitRate: '2000000' } }
+2026-12-07T01:02:34.302Z INFO webdriver: RESULT 
+2026-12-07T01:02:34.302Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:02:34.302Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:02:34.302Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:02:34.377Z INFO webdriver: RESULT null
+2026-12-07T01:02:34.378Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:02:34.378Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:34.378Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:02:36.110Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0050-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0050-ffff-ffff00000015'
+}
+2026-12-07T01:02:36.113Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0050-ffff-ffff00000015")
+2026-12-07T01:02:36.113Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000015/displayed
+2026-12-07T01:02:36.135Z INFO webdriver: RESULT true
+2026-12-07T01:02:36.135Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:02:36.135Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:36.135Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:02:36.146Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0050-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0050-ffff-ffff00000015'
+}
+2026-12-07T01:02:36.149Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0050-ffff-ffff00000015")
+2026-12-07T01:02:36.149Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000015/displayed
+2026-12-07T01:02:36.173Z INFO webdriver: RESULT true
+2026-12-07T01:02:36.173Z INFO webdriver: COMMAND elementClick("00000000-0000-0050-ffff-ffff00000015")
+2026-12-07T01:02:36.173Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000015/click
+2026-12-07T01:02:36.244Z INFO webdriver: RESULT null
+2026-12-07T01:02:36.245Z INFO webdriver: COMMAND elementClear("00000000-0000-0050-ffff-ffff00000015")
+2026-12-07T01:02:36.245Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000015/clear
+2026-12-07T01:02:37.098Z INFO webdriver: RESULT null
+2026-12-07T01:02:37.098Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0050-ffff-ffff00000015", "ledgerly.noexiste.1796605354378@example.com")
+2026-12-07T01:02:37.098Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000015/value
+2026-12-07T01:02:37.098Z INFO webdriver: DATA { text: 'ledgerly.noexiste.1796605354378@example.com' }
+2026-12-07T01:02:38.356Z INFO webdriver: RESULT null
+2026-12-07T01:02:38.357Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-password")")
+2026-12-07T01:02:38.357Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:38.357Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-password")'
+}
+2026-12-07T01:02:39.055Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0050-ffff-ffff00000017',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0050-ffff-ffff00000017'
+}
+2026-12-07T01:02:39.057Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0050-ffff-ffff00000017")
+2026-12-07T01:02:39.057Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000017/displayed
+2026-12-07T01:02:39.073Z INFO webdriver: RESULT true
+2026-12-07T01:02:39.073Z INFO webdriver: COMMAND elementClick("00000000-0000-0050-ffff-ffff00000017")
+2026-12-07T01:02:39.074Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000017/click
+2026-12-07T01:02:39.741Z INFO webdriver: RESULT null
+2026-12-07T01:02:39.741Z INFO webdriver: COMMAND elementClear("00000000-0000-0050-ffff-ffff00000017")
+2026-12-07T01:02:39.741Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000017/clear
+2026-12-07T01:02:39.760Z INFO webdriver: RESULT null
+2026-12-07T01:02:39.761Z INFO webdriver: COMMAND elementSendKeys("00000000-0000-0050-ffff-ffff00000017", "<contraseña-de-prueba>")
+2026-12-07T01:02:39.761Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff00000017/value
+2026-12-07T01:02:39.761Z INFO webdriver: DATA { text: '<contraseña-de-prueba>' }
+2026-12-07T01:02:40.827Z INFO webdriver: RESULT null
+2026-12-07T01:02:40.827Z INFO webdriver: COMMAND isKeyboardShown()
+2026-12-07T01:02:40.827Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/is_keyboard_shown
+2026-12-07T01:02:40.945Z INFO webdriver: RESULT true
+2026-12-07T01:02:40.945Z INFO webdriver: COMMAND hideKeyboard()
+2026-12-07T01:02:40.945Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/hide_keyboard
+2026-12-07T01:02:41.307Z INFO webdriver: RESULT true
+2026-12-07T01:02:41.307Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-submit")")
+2026-12-07T01:02:41.307Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:41.307Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-submit")'
+}
+2026-12-07T01:02:41.794Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0050-ffff-ffff0000001a',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0050-ffff-ffff0000001a'
+}
+2026-12-07T01:02:41.797Z INFO webdriver: COMMAND elementClick("00000000-0000-0050-ffff-ffff0000001a")
+2026-12-07T01:02:41.797Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff0000001a/click
+2026-12-07T01:02:41.893Z INFO webdriver: RESULT null
+2026-12-07T01:02:41.894Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")")
+2026-12-07T01:02:41.894Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:41.894Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")'
+}
+2026-12-07T01:02:43.089Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0051-ffff-ffff0000003e',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0051-ffff-ffff0000003e'
+}
+2026-12-07T01:02:43.092Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0051-ffff-ffff0000003e")
+2026-12-07T01:02:43.092Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0051-ffff-ffff0000003e/displayed
+2026-12-07T01:02:43.243Z INFO webdriver: RESULT true
+2026-12-07T01:02:43.243Z INFO webdriver: COMMAND getElementText("00000000-0000-0051-ffff-ffff0000003e")
+2026-12-07T01:02:43.243Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0051-ffff-ffff0000003e/text
+2026-12-07T01:02:43.288Z INFO webdriver: RESULT Inicio de sesión fallido
+2026-12-07T01:02:43.288Z INFO webdriver: COMMAND findElement("id", "android:id/message")
+2026-12-07T01:02:43.288Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:43.288Z INFO webdriver: DATA { using: 'id', value: 'android:id/message' }
+2026-12-07T01:02:43.303Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0051-ffff-ffff00000047',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0051-ffff-ffff00000047'
+}
+2026-12-07T01:02:43.304Z INFO webdriver: COMMAND findElements("id", "android:id/message")
+2026-12-07T01:02:43.304Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:02:43.304Z INFO webdriver: DATA { using: 'id', value: 'android:id/message' }
+2026-12-07T01:02:43.319Z INFO webdriver: RESULT [
+  {
+    ELEMENT: '00000000-0000-0051-ffff-ffff00000047',
+    'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0051-ffff-ffff00000047'
+  }
+]
+2026-12-07T01:02:43.321Z INFO webdriver: COMMAND getElementText("00000000-0000-0051-ffff-ffff00000047")
+2026-12-07T01:02:43.321Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0051-ffff-ffff00000047/text
+2026-12-07T01:02:43.328Z INFO webdriver: RESULT the account with the provided email does not exist.
+2026-12-07T01:02:43.336Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:02:43.336Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:02:43.525Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:02:43.526Z INFO webdriver: COMMAND findElement("id", "android:id/button1")
+2026-12-07T01:02:43.526Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:43.526Z INFO webdriver: DATA { using: 'id', value: 'android:id/button1' }
+2026-12-07T01:02:43.536Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0051-ffff-ffff00000050',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0051-ffff-ffff00000050'
+}
+2026-12-07T01:02:43.537Z INFO webdriver: COMMAND elementClick("00000000-0000-0051-ffff-ffff00000050")
+2026-12-07T01:02:43.537Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0051-ffff-ffff00000050/click
+2026-12-07T01:02:44.171Z INFO webdriver: RESULT null
+2026-12-07T01:02:44.171Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0051-ffff-ffff0000003e")
+2026-12-07T01:02:44.171Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0051-ffff-ffff0000003e/displayed
+2026-12-07T01:02:55.348Z WARN webdriver: Request encountered a stale element - terminating request
+2026-12-07T01:02:55.350Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")")
+2026-12-07T01:02:55.350Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:02:55.350Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")'
+}
+2026-12-07T01:02:55.375Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:02:55.376Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0051-ffff-ffff0000003e")
+2026-12-07T01:02:55.376Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0051-ffff-ffff0000003e/displayed
+2026-12-07T01:03:06.525Z WARN webdriver: Request encountered a stale element - terminating request
+2026-12-07T01:03:06.526Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")")
+2026-12-07T01:03:06.526Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:03:06.526Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceIdMatches(".*:id/(alert_title|alertTitle)")'
+}
+2026-12-07T01:03:06.547Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:03:06.549Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-submit")")
+2026-12-07T01:03:06.549Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:03:06.549Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-submit")'
+}
+2026-12-07T01:03:06.572Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0050-ffff-ffff0000001a',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0050-ffff-ffff0000001a'
+}
+2026-12-07T01:03:06.573Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0050-ffff-ffff0000001a")
+2026-12-07T01:03:06.574Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0050-ffff-ffff0000001a/displayed
+2026-12-07T01:03:06.589Z INFO webdriver: RESULT true
+2026-12-07T01:03:06.589Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:03:06.589Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:03:06.589Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:03:06.601Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:03:06.602Z INFO webdriver: COMMAND findElements("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:03:06.602Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:03:06.602Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:03:06.614Z INFO webdriver: RESULT []
+2026-12-07T01:03:06.614Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("tab-debts")")
+2026-12-07T01:03:06.614Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:03:06.614Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("tab-debts")'
+}
+2026-12-07T01:03:06.626Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:03:06.627Z INFO webdriver: COMMAND findElements("-android uiautomator", "new UiSelector().resourceId("tab-debts")")
+2026-12-07T01:03:06.627Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:03:06.627Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("tab-debts")'
+}
+2026-12-07T01:03:06.636Z INFO webdriver: RESULT []
+2026-12-07T01:03:06.637Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:03:06.637Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:03:06.637Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:03:06.864Z INFO webdriver: RESULT true
+2026-12-07T01:03:06.865Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:03:06.865Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:03:06.865Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:03:07.041Z INFO webdriver: RESULT null
+2026-12-07T01:03:07.041Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("login-email")")
+2026-12-07T01:03:07.041Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:03:07.041Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("login-email")'
+}
+2026-12-07T01:03:08.687Z INFO webdriver: RESULT {
+  ELEMENT: '00000000-0000-0053-ffff-ffff00000015',
+  'element-6066-11e4-a52e-4f735466cecf': '00000000-0000-0053-ffff-ffff00000015'
+}
+2026-12-07T01:03:08.694Z INFO webdriver: COMMAND isElementDisplayed("00000000-0000-0053-ffff-ffff00000015")
+2026-12-07T01:03:08.694Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element/00000000-0000-0053-ffff-ffff00000015/displayed
+2026-12-07T01:03:08.727Z INFO webdriver: RESULT true
+2026-12-07T01:03:08.728Z INFO webdriver: COMMAND findElement("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:03:08.728Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/element
+2026-12-07T01:03:08.728Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:03:08.739Z INFO webdriver: RESULT {
+  error: 'no such element',
+  message: 'An element could not be located on the page using the given search parameters.',
+  stacktrace: 'NoSuchElementError: An element could not be located on the page using the given search parameters.\n' +
+    '    at AndroidUiautomator2Driver.findElOrEls (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/.appium/node_modules/appium-uiautomator2-driver/node_modules/appium-android-driver/build/lib/commands/find.js:57:15)\n' +
+    '    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n' +
+    '    at async AndroidUiautomator2Driver.findElOrElsWithProcessing (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:75:16)\n' +
+    '    at async AndroidUiautomator2Driver.findElement (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/commands/find.js:13:12)\n' +
+    '    at async runWithCommandTimeout.restart (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:88:28)\n' +
+    '    at async runWithCommandTimeout (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/command-timeout.js:24:16)\n' +
+    '    at async runCommandPromise (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:80:20)\n' +
+    '    at async Acquisition.<anonymous> (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/@appium/base-driver/build/lib/basedriver/driver.js:359:24)\n' +
+    '    at async Acquisition.runTask (file:///Users/eduardojosematosuc/Documents/VyV-app/ledgerly-pruebas/tests-automatizadas/appium/node_modules/asyncbox/build/lib/lock/lock.js:230:32)'
+}
+2026-12-07T01:03:08.740Z INFO webdriver: COMMAND findElements("-android uiautomator", "new UiSelector().resourceId("debts-screen")")
+2026-12-07T01:03:08.740Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/elements
+2026-12-07T01:03:08.740Z INFO webdriver: DATA {
+  using: '-android uiautomator',
+  value: 'new UiSelector().resourceId("debts-screen")'
+}
+2026-12-07T01:03:08.751Z INFO webdriver: RESULT []
+2026-12-07T01:03:08.752Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:03:08.752Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:03:08.946Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:03:08.947Z INFO webdriver: COMMAND stopRecordingScreen()
+2026-12-07T01:03:08.947Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/stop_recording_screen
+2026-12-07T01:03:09.014Z INFO webdriver: RESULT 
+2026-12-07T01:03:09.015Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:03:09.015Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:03:09.186Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:03:09.229Z INFO webdriver: COMMAND terminateApp("com.frontledgerly")
+2026-12-07T01:03:09.229Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/terminate_app
+2026-12-07T01:03:09.229Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:03:09.410Z INFO webdriver: RESULT true
+2026-12-07T01:03:09.410Z INFO webdriver: COMMAND executeScript("mobile: clearApp", <object>)
+2026-12-07T01:03:09.410Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/execute/sync
+2026-12-07T01:03:09.410Z INFO webdriver: DATA {
+  script: 'mobile: clearApp',
+  args: [ { appId: 'com.frontledgerly' } ]
+}
+2026-12-07T01:03:09.538Z INFO webdriver: RESULT null
+2026-12-07T01:03:09.538Z INFO webdriver: COMMAND startRecordingScreen(<object>)
+2026-12-07T01:03:09.538Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/start_recording_screen
+2026-12-07T01:03:09.538Z INFO webdriver: DATA { options: { timeLimit: '180', bitRate: '2000000' } }
+2026-12-07T01:03:10.056Z INFO webdriver: RESULT 
+2026-12-07T01:03:10.056Z INFO webdriver: COMMAND activateApp("com.frontledgerly")
+2026-12-07T01:03:10.056Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/device/activate_app
+2026-12-07T01:03:10.056Z INFO webdriver: DATA { appId: 'com.frontledgerly' }
+2026-12-07T01:03:10.139Z INFO webdriver: RESULT null
+2026-12-07T01:03:10.141Z INFO webdriver: COMMAND stopRecordingScreen()
+2026-12-07T01:03:10.141Z INFO webdriver: [POST] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/appium/stop_recording_screen
+2026-12-07T01:03:10.275Z INFO webdriver: RESULT 
+2026-12-07T01:03:10.275Z INFO webdriver: COMMAND takeScreenshot()
+2026-12-07T01:03:10.275Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/screenshot
+2026-12-07T01:03:11.225Z INFO webdriver: RESULT iVBORw0KGgoAAAANSUhEUgAABDgAAAjoCAYAAAA5jhrUAAAAAXNSR0IArs4c6...
+2026-12-07T01:03:11.230Z INFO webdriver: COMMAND getPageSource()
+2026-12-07T01:03:11.231Z INFO webdriver: [GET] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691/source
+2026-12-07T01:03:11.942Z INFO webdriver: RESULT <?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy index="0" class="hierarchy" rotation="0" width="1080" height="2148">
+  <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+    <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+      <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+        <android.widget.LinearLayout index="0" package="com.frontledgerly" class="android.widget.LinearLayout" text="" resource-id="com.frontledgerly:id/action_bar_root" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+          <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" resource-id="android:id/content" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+            <android.widget.FrameLayout index="0" package="com.frontledgerly" class="android.widget.FrameLayout" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+              <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                  <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                </android.view.ViewGroup>
+                <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                  <android.widget.ScrollView index="0" package="com.frontledgerly" class="android.widget.ScrollView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                    <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                      <android.view.ViewGroup index="1" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                        <android.widget.ImageView index="0" package="com.frontledgerly" class="android.widget.ImageView" text="" resource-id="login-screen" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,0][1080,2280]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.TextView index="1" package="com.frontledgerly" class="android.widget.TextView" text="Bienvenid@ a" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[376,275][704,349]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="2" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.TextView index="2" package="com.frontledgerly" class="android.widget.TextView" text="Ledgerly!" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[248,362][831,538]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="3" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.view.ViewGroup index="3" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[0,731][1080,2280]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="4" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.TextView index="4" package="com.frontledgerly" class="android.widget.TextView" text="Iniciar sesión" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[343,813][737,901]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="5" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.view.ViewGroup index="5" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,968][998,1105]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="6" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.EditText index="6" package="com.frontledgerly" class="android.widget.EditText" text="Correo electrónico" resource-id="login-email" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="false" scrollable="false" selected="false" bounds="[116,973][965,1100]" displayed="true" hint="Correo electrónico" a11y-important="true" screen-reader-focusable="false" input-type="33" drawing-order="7" showing-hint="true" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.view.ViewGroup index="7" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,974][191,1101]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="16" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                          <com.horcrux.svg.SvgView index="0" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,1007][191,1068]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                            <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,1007][191,1068]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                              <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[130,1007][191,1068]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                            </com.horcrux.svg.GroupView>
+                          </com.horcrux.svg.SvgView>
+                        </android.view.ViewGroup>
+                        <android.view.ViewGroup index="8" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1201][998,1338]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="8" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.EditText index="9" package="com.frontledgerly" class="android.widget.EditText" text="Contraseña" resource-id="login-password" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="true" password="true" scrollable="false" selected="false" bounds="[116,1206][965,1333]" displayed="true" hint="Contraseña" a11y-important="true" screen-reader-focusable="false" input-type="16513" drawing-order="9" showing-hint="true" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.view.ViewGroup index="10" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1207][202,1334]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="17" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                          <com.horcrux.svg.SvgView index="0" package="com.frontledgerly" class="com.horcrux.svg.SvgView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1229][202,1312]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                            <com.horcrux.svg.GroupView index="0" package="com.frontledgerly" class="com.horcrux.svg.GroupView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1229][202,1312]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                              <com.horcrux.svg.PathView index="1" package="com.frontledgerly" class="com.horcrux.svg.PathView" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[119,1229][202,1312]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="0" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                            </com.horcrux.svg.GroupView>
+                          </com.horcrux.svg.SvgView>
+                        </android.view.ViewGroup>
+                        <android.widget.TextView index="11" package="com.frontledgerly" class="android.widget.TextView" text="¿Olvidaste tu contraseña?" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[124,1366][569,1419]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="10" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.TextView index="12" package="com.frontledgerly" class="android.widget.TextView" text="¡Haz click aquí!" checkable="false" checked="false" clickable="false" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[580,1366][841,1419]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="11" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.Button index="13" package="com.frontledgerly" class="android.widget.Button" text="" content-desc="Iniciar sesión" resource-id="login-submit" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1524][998,1705]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="12" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1524][998,1664]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Iniciar sesión" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[374,1557][706,1631]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                          </android.view.ViewGroup>
+                        </android.widget.Button>
+                        <android.view.ViewGroup index="14" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1755][998,1758]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="13" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.TextView index="15" package="com.frontledgerly" class="android.widget.TextView" text="¿No tienes una cuenta?" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[307,1806][773,1865]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="14" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                        <android.widget.Button index="16" package="com.frontledgerly" class="android.widget.Button" text="" content-desc="Regístrate" resource-id="login-go-signup" checkable="false" checked="false" clickable="true" enabled="true" focusable="true" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1899][998,2050]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="15" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                          <android.view.ViewGroup index="0" package="com.frontledgerly" class="android.view.ViewGroup" text="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[83,1899][998,2050]" displayed="true" a11y-important="false" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85">
+                            <android.widget.TextView index="0" package="com.frontledgerly" class="android.widget.TextView" text="Regístrate" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" long-clickable="false" password="false" scrollable="false" selected="false" bounds="[413,1937][668,2011]" displayed="true" a11y-important="true" screen-reader-focusable="false" drawing-order="1" showing-hint="false" text-entry-key="false" dismissable="false" a11y-focused="false" heading="false" live-region="0" context-clickable="false" content-invalid="false" window-id="85" />
+                          </android.view.ViewGroup>
+                        </android.widget.Button>
+                      </android.view.ViewGroup>
+                    </android.view.ViewGroup>
+                  </android.widget.ScrollView>
+                </android.view.ViewGroup>
+              </android.view.ViewGroup>
+            </android.widget.FrameLayout>
+          </android.widget.FrameLayout>
+        </android.widget.LinearLayout>
+      </android.widget.FrameLayout>
+    </android.widget.LinearLayout>
+  </android.widget.FrameLayout>
+</hierarchy>
+2026-12-07T01:03:11.945Z INFO webdriver: COMMAND deleteSession()
+2026-12-07T01:03:11.945Z INFO webdriver: [DELETE] http://127.0.0.1:4723/session/f0c8e06b-840b-4636-8b93-fa4bc1812691
+2026-12-07T01:03:12.425Z INFO webdriver: RESULT null
