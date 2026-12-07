@@ -53,6 +53,9 @@ function argsDocker(montajes, proyecto, objetivo, salida) {
     "--out", "/report",
     // OSS Index exige credenciales de Sonatype; sin ellas el analizador falla, por eso se desactiva.
     "--disableOssIndex");
+  // El analizador Central consulta search.maven.org por el SHA-1 de cada JAR; en el Codespace quedo sin respuesta
+  // mas de 5 minutos en dos corridas. Se desactiva (DC_CENTRAL=1 lo reactiva); los JAR se identifican con el analizador de JAR.
+  if (process.env.DC_CENTRAL !== "1") args.push("--disableCentral");
   if (clave) args.push("--nvdApiKey", clave);
   // Sin clave, NVD permite 5 peticiones cada 30 s; 6.5 s entre peticiones respeta ese límite
   else args.push("--nvdApiDelay", process.env.DC_NVD_DELAY || "6500");
