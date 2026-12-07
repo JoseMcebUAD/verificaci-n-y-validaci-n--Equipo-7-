@@ -3,22 +3,12 @@
 
 export type DeudorGrupal = { debtorId: string; amount: number };
 
-// Reparto equitativo en centavos: trabaja con enteros para evitar perder centavos
-// por redondeo de punto flotante. El sobrante se distribuye de 1 en 1 entre las primeras partes
-// (INC-001 / CP-0006): 10.00 entre 3 -> 3.34, 3.33, 3.33 (suma exacta 10.00).
+// Reparto equitativo: divide el total entre los integrantes y redondea cada parte a dos decimales.
+// Es el mismo calculo que usaba la pantalla: (total / n).toFixed(2) para cada integrante.
 export function repartirEquitativo(total: number, ids: string[]): Record<string, string> {
+    const per = ids.length ? (total / ids.length).toFixed(2) : "0.00";
     const montos: Record<string, string> = {};
-    const n = ids.length;
-    if (n === 0) return montos;
-
-    const totalCentavos = Math.round(total * 100);
-    const base = Math.trunc(totalCentavos / n);
-    const sobrante = totalCentavos - base * n;
-
-    ids.forEach((id, i) => {
-        const centavos = base + (i < sobrante ? 1 : 0);
-        montos[id] = (centavos / 100).toFixed(2);
-    });
+    for (const id of ids) montos[id] = per;
     return montos;
 }
 
