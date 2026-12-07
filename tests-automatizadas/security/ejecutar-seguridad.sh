@@ -3,7 +3,8 @@
 # Uso:
 #   bash tests-automatizadas/security/ejecutar-seguridad.sh [fase]
 # Fases: estaticos (Semgrep + Trivy) | depcheck (Dependency-Check) | jwt (INC-003) |
-#        dinamicos (backend + web de pruebas + ZAP) | resumen | todo (todas, en ese orden)
+#        dinamicos (backend + web de pruebas + ZAP) | resumen | allure (suites + reporte consolidado) |
+#        todo (todas, en ese orden)
 # Ningún secreto (JWT_SECRET, NVD_API_KEY, tokens, contraseñas) se imprime ni se guarda.
 set -uo pipefail
 
@@ -239,6 +240,28 @@ except Exception: print("")')"
   detener_backend
 }
 
+fase_allure() {
+  # Ejecuta las suites que publican en Allure y genera el reporte consolidado.
+  local d="$OUT/allure"; mkdir -p "$d"
+  rm -rf "$PRUEBAS/allure-results/jest" "$PRUEBAS/allure-results/playwright"
+  info "Allure: JUnit 5 + Mockito (suite completa del backend)"
+  (cd "$BACK" && ./gradlew --no-daemon test --continue > "$d/01-junit5-gradle.log" 2>&1)
+  info "Allure: Jest con allure-jest"
+  (cd "$FRONT" && npx jest --config jest.allure.config.js --ci > "$d/02-jest.log" 2>&1)
+  info "Allure: Playwright API con allure-playwright"
+  configurar_bd
+  iniciar_backend "$d/backend-playwright.log" segura
+  if esperar_backend 300; then
+    (cd "$PRUEBAS" && TEST_PASSWORD="Auto${RANDOM}${RANDOM}Zx" npx playwright test --config=web-api/playwright.config.ts --project=api > "$d/03-playwright-api.log" 2>&1)
+  else
+    echo "El backend no arrancó; Playwright API no se ejecutó" > "$d/03-playwright-api.log"
+  fi
+  detener_backend
+  info "Allure: consolidación y generación del reporte"
+  (cd "$PRUEBAS" && node allure/consolidar-allure.js > "$d/04-consolidacion.log" 2>&1)
+  tail -n 5 "$d/04-consolidacion.log"
+}
+
 fase_resumen() {
   node "$PRUEBAS/security/resumen-seguridad.js"
 }
@@ -258,6 +281,7 @@ case "$FASE" in
   jwt)       fase_jwt ;;
   dinamicos) fase_dinamicos ;;
   resumen)   fase_resumen ;;
-  todo)      fase_estaticos; fase_jwt; fase_dinamicos; fase_depcheck; fase_resumen ;;
+  allure)    fase_allure ;;
+  todo)      fase_estaticos; fase_jwt; fase_dinamicos; fase_depcheck; fase_resumen; fase_allure ;;
   *) echo "Fase desconocida: $FASE"; exit 2 ;;
 esac

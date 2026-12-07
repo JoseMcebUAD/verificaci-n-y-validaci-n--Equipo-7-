@@ -1,0 +1,6 @@
+Fecha: 2026-12-06 18:55:38 CST
+Commit: b074f49 (persona4-seguridad)
+Sistema: Linux 6.8.0-1070-azure x86_64
+Docker: 29.9.2-2
+Node: v24.22.2
+Java (JAVA_HOME): openjdk version "21.0.13.0.2" 2026-10-22 LTS

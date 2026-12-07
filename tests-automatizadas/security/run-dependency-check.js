@@ -42,6 +42,8 @@ function extraerLibs(jar, destino) {
 
 function argsDocker(montajes, proyecto, objetivo, salida) {
   const args = ["run", "--rm", ...c.usuarioDocker(), "-e", "HOME=/tmp"];
+  // Límite de memoria de la JVM (en el Codespace de 8 GB, sin límite el kernel mató el proceso con código 137)
+  args.push("-e", `JAVA_OPTS=${process.env.DC_JAVA_OPTS || "-Xmx1536m"}`);
   for (const [host, cont, modo] of montajes) args.push("-v", `${host}:${cont}${modo ? ":" + modo : ""}`);
   args.push("-v", `${datos}:/usr/share/dependency-check/data`, "-v", `${salida}:/report`, imagen,
     "--project", proyecto,
@@ -52,6 +54,8 @@ function argsDocker(montajes, proyecto, objetivo, salida) {
     // OSS Index exige credenciales de Sonatype; sin ellas el analizador falla, por eso se desactiva.
     "--disableOssIndex");
   if (clave) args.push("--nvdApiKey", clave);
+  // Sin clave, NVD permite 5 peticiones cada 30 s; 6.5 s entre peticiones respeta ese límite
+  else args.push("--nvdApiDelay", process.env.DC_NVD_DELAY || "6500");
   return args;
 }
 
@@ -75,7 +79,7 @@ function argsDocker(montajes, proyecto, objetivo, salida) {
     console.error(meta.motivo);
     process.exit(1);
   }
-  meta.version = c.salidaDe("docker", ["run", "--rm", imagen, "--version"]).split(/\r?\n/).pop();
+  meta.version = (/\d+\.\d+\.\d+/.exec(c.salidaDe("docker", ["run", "--rm", imagen, "--version"])) || ["no registrada"])[0];
 
   // 1) Backend: construir el artefacto con Gradle y extraer sus bibliotecas
   const gradlew = path.join(c.backend, process.platform === "win32" ? "gradlew.bat" : "gradlew");

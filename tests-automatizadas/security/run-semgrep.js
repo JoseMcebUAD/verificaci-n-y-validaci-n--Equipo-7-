@@ -23,7 +23,7 @@ const objetivos = ["Ledgerly-back-main", "Front-ledgerly-main", "tests-automatiz
     console.error(meta.motivo);
     process.exit(1);
   }
-  meta.version = c.salidaDe("docker", ["run", "--rm", imagen, "semgrep", "--version"]).split(/\r?\n/).pop();
+  meta.version = (/\d+\.\d+\.\d+/.exec(c.salidaDe("docker", ["run", "--rm", imagen, "semgrep", "--version"])) || ["no registrada"])[0];
   const args = ["run", "--rm", ...c.usuarioDocker(), "-e", "HOME=/tmp",
     // Permite que Semgrep use git (ls-files) aunque el dueño del repositorio sea otro usuario
     "-e", "GIT_CONFIG_COUNT=1", "-e", "GIT_CONFIG_KEY_0=safe.directory", "-e", "GIT_CONFIG_VALUE_0=*",

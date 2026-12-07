@@ -1,0 +1,177 @@
+{
+  "semgrep|yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Las 4 alertas (líneas 14, 18, 23 y 29) son acciones oficiales con etiqueta @v4 en Ledgerly-back-main/Ledgerly-back-main/.github/workflows/build.yml. Ese workflow quedó en una subcarpeta y GitHub solo ejecuta los de .github/workflows en la raíz, así que hoy no corre en este repositorio.",
+    "accion": "Si el equipo reactiva el workflow, fijar cada acción por SHA (en marzo de 2026 se reasignaron etiquetas de trivy-action, CVE-2026-33634)."
+  },
+  "npm|@babel/core@7.28.5": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro-config > @babel/core; 34 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|@xmldom/xmldom@0.8.11": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > @expo/plist > @xmldom/xmldom; 6 ruta(s) en package-lock.json). Expo CLI lo usa para leer archivos plist durante la compilación.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|baseline-browser-mapping@2.8.31": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro-config > browserslist > baseline-browser-mapping; 6 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|brace-expansion@1.1.12": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > glob > minimatch > brace-expansion; 6 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|brace-expansion@2.0.2": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > minimatch > brace-expansion; 9 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|browserslist@4.28.0": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro-config > browserslist; 10 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|compression@1.8.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > compression; 1 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|cross-spawn@7.0.6": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > @expo/spawn-async > cross-spawn; 11 ruta(s) en package-lock.json). Expo CLI lo usa para lanzar procesos (npx, adb, git) en la máquina del desarrollador; las inyecciones aplican en Windows con argumentos no confiables y aquí los argumentos vienen de la configuración del propio proyecto.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|glob@10.5.0": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > glob; 5 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|glob@13.0.7": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/config > glob; 12 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|glob@7.2.3": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > glob; 7 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|image-size@1.2.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro > metro > image-size; 6 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|js-yaml@3.14.2": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > babel-jest > babel-plugin-istanbul > @istanbuljs/load-nyc-config > js-yaml; 2 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|js-yaml@4.1.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > @expo/xcpretty > js-yaml; 3 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|minimatch@10.2.6": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/config > glob > minimatch; 12 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|minimatch@3.1.2": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > glob > minimatch; 9 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|minimatch@9.0.5": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > minimatch; 9 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|node-forge@1.3.2": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > node-forge; 2 ruta(s) en package-lock.json). Expo CLI lo usa para certificados del servidor de desarrollo y firma de actualizaciones; no se incluye en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|picomatch@2.3.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > jest-environment-node > jest-util > picomatch; 13 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|picomatch@3.0.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > picomatch; 1 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|picomatch@4.0.3": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/config > sucrase > tinyglobby > picomatch; 6 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|postcss@8.4.49": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro-config > postcss; 2 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|shell-quote@1.8.3": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > react-devtools-core > shell-quote; 1 ruta(s) en package-lock.json). Lo usa react-devtools-core del lado de Node (abrir el editor desde DevTools); solo existe en desarrollo y no se ejecuta en la app distribuida.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|source-map-js@1.2.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro-config > postcss > source-map-js; 4 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|svgo@3.3.2": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native-svg-transformer > @svgr/plugin-svgo > svgo; 1 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|tar@7.5.2": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > tar; 1 ruta(s) en package-lock.json). Expo CLI lo usa para extraer plantillas y paquetes (create/prebuild); el riesgo es extraer un archivo malicioso en la máquina del desarrollador, no en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|terser@5.44.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro > metro-transform-worker > metro-minify-terser > terser; 6 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|undici@6.22.0": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > undici; 1 ruta(s) en package-lock.json). Cliente HTTP de Expo CLI; no forma parte del bundle de la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|ws@6.2.3": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > ws; 3 ruta(s) en package-lock.json). Dependencia de las herramientas de desarrollo de react-native (proxy del inspector/servidor de desarrollo, en Node); la app usa el WebSocket nativo.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|ws@7.5.10": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: react-native > react-devtools-core > ws; 7 ruta(s) en package-lock.json). Lado Node de react-devtools-core (solo desarrollo).",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|ws@8.18.3": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/cli > ws; 2 ruta(s) en package-lock.json). Servidor de desarrollo de Expo CLI.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|yaml@2.8.1": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "No está en el artefacto distribuido: solo llega por herramientas de compilación o desarrollo (ruta de ejemplo: expo > @expo/metro > metro-config > yaml; 6 ruta(s) en package-lock.json). Paquete de herramientas de compilación, pruebas o desarrollo (Metro, Babel, Expo CLI, Jest o scripts de react-native); se ejecuta en Node y no se empaqueta en la app.",
+    "accion": "Actualizar el SDK de Expo y react-native a versiones que incluyan las dependencias corregidas, o usar overrides de npm tras validar la compilación."
+  },
+  "npm|nanoid@3.3.11": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Sí se empaqueta (React Navigation lo usa para generar claves de rutas), pero los tres CVE requieren pasar un tamaño controlado por el atacante (0, negativo o 2147483648). React Navigation llama nanoid/non-secure con el tamaño fijo por defecto (21) y la app nunca le pasa datos del usuario, así que el camino vulnerable no es alcanzable.",
+    "accion": "Actualizar @react-navigation/* cuando incluya nanoid >= 3.3.18, o usar un override de npm."
+  },
+  "npm|decode-uri-component@0.2.2": {
+    "clasificacion": "Vulnerabilidad confirmada",
+    "justificacion": "Se empaqueta en la app (expo-router > query-string > decode-uri-component) y procesa URL y enlaces profundos. Un enlace manipulado puede congelar la app del usuario que lo abre (DoS en el cliente, CVE-2026-118664). No expone datos ni afecta al backend: impacto bajo en este contexto, pero la versión corregida (0.5.1) existe.",
+    "accion": "Actualizar expo-router/query-string o forzar decode-uri-component >= 0.5.1 con overrides y volver a probar la navegación (Persona 1)."
+  }
+}

@@ -61,7 +61,7 @@ Casos incluidos: CPA-W01, CPA-W02, CPA-W03, CPA-W04, CPA-W05, CPA-W06, CPA-S01, 
 
 El reporte Allure se genera en `allure-report`.
 Los resultados compartidos quedan en `allure-results`.
-Los reportes de seguridad quedan en `security/reports`.
+Los reportes de seguridad quedan en `resultados/persona4-seguridad/<AAAA-MM-DD>/<herramienta>/` (ver la sección de Persona 4).
 
 ## Orden recomendado
 
@@ -94,3 +94,65 @@ Requisitos: JDK 21 y Node 20 o superior.
 El script corre las pruebas de JUnit 5 y Mockito (CP-0005 a CP-0009), inicia el backend con `gradlew :bootRun`, corre las pruebas de API con Playwright (CP-0001 a CP-0009), corre Jest en el cliente (CP-0006) y genera `resultados/RESUMEN.md`.
 
 Si no se define `DB_SOURCE_LEDGERLY`, el backend usa H2 en memoria en modo MySQL. Para usar `ledgerly_test` en MySQL 8.0.41 defina `DB_SOURCE_LEDGERLY`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` antes de ejecutar. El script genera una `JWT_SECRET` y una `TEST_PASSWORD` aleatorias si no existen.
+
+## Seguridad y Allure (Persona 4, ADA09)
+
+### Escaneos ESC-01 a ESC-04 en un entorno aislado
+
+Requisitos: Linux o Codespaces con Docker, JDK 21 y Node 20+. Todas las herramientas se ejecutan con su imagen
+oficial de Docker y el repositorio se monta en solo lectura:
+
+| Escaneo | Herramienta (imagen) | Script |
+|---|---|---|
+| ESC-01 | Semgrep (`semgrep/semgrep`) | `npm run sec:semgrep` |
+| ESC-02 | OWASP Dependency-Check 12.1.6 (`owasp/dependency-check:12.1.6`) | `npm run sec:depcheck` |
+| ESC-03 | Trivy 0.69.3 (`aquasec/trivy:0.69.3`) | `npm run sec:trivy` |
+| ESC-04 | OWASP ZAP (`ghcr.io/zaproxy/zaproxy:stable`) | `npm run sec:zap` |
+
+Para correr todo (incluida la verificación de INC-003, el arranque del backend y de la web de pruebas, el resumen y Allure):
+
+```bash
+bash tests-automatizadas/security/ejecutar-seguridad.sh todo
+# o por fases: estaticos | depcheck | jwt | dinamicos | resumen | allure
+```
+
+- Los reportes originales quedan en `tests-automatizadas/resultados/persona4-seguridad/<AAAA-MM-DD>/<herramienta>/`
+  y el resumen con la clasificación de cada hallazgo en `RESUMEN-SEGURIDAD.md` de esa carpeta.
+- La revisión manual de hallazgos se registra en `security/clasificacion-hallazgos.json`
+  ("Vulnerabilidad confirmada", "Falso positivo", "Riesgo aceptado" o "Corregido", con justificación y acción).
+- `NVD_API_KEY` es opcional; si existe se toma de la variable de entorno y nunca se escribe en logs ni reportes.
+- ZAP solo acepta objetivos locales (`localhost`); para otro entorno de pruebas hay que declarar `ZAP_PERMITIR_REMOTO=1`.
+  Nunca debe apuntar a producción.
+- Trivy se fija en 0.69.3 a propósito: las versiones 0.69.4 a 0.69.6 publicadas en marzo de 2026 eran maliciosas.
+- El backend exige `JWT_SECRET` (ver el README del backend). Los scripts generan una clave aleatoria en memoria.
+- La web de Expo necesita `react-native-web`, que no está en `package.json`; para ESC-04 se instaló con
+  `npm install --no-save react-native-web@~0.21.0` (sin modificar el proyecto). Persona 1 lo necesita para Playwright Web.
+
+### Estructura común de resultados de Allure
+
+Cada herramienta escribe solo en su carpeta dentro de `tests-automatizadas/allure-results/`:
+
+| Carpeta | Herramienta | Cómo se generan los resultados |
+|---|---|---|
+| `junit5/` | JUnit 5 + Mockito | `./gradlew test`; el consolidador convierte los XML de `build/test-results/test` |
+| `jest/` | Jest (allure-jest) | En el Front: `npm run test:allure` (usa `jest.allure.config.js`) |
+| `playwright/` | Playwright API y Web (allure-playwright) | `npm run test:api` / `npm run test:web` |
+| `appium/` | Appium/WebdriverIO | `@wdio/allure-reporter` con `outputDir: "../allure-results/appium"` (Persona 2) |
+| `seguridad/` | ESC-01 a ESC-04 e INC-003 | Lo genera el consolidador a partir de `RESUMEN-SEGURIDAD.md` y adjunta los reportes originales |
+
+Para WebdriverIO (Persona 2), en `wdio.conf.ts`:
+
+```ts
+reporters: ["spec", ["allure", { outputDir: "../allure-results/appium", disableWebdriverStepsReporting: true }]],
+```
+
+Para generar el reporte consolidado (etiqueta herramienta, caso CP-xxxx/ESC-xx, severidad y responsable):
+
+```bash
+cd tests-automatizadas
+npm run report          # node allure/consolidar-allure.js
+```
+
+Resultado: `allure-report/awesome/index.html` (navegable) y `allure-report/archivo-unico/index.html`
+(un solo archivo, se copia también a `resultados/persona4-seguridad/<fecha>/allure/`).
+

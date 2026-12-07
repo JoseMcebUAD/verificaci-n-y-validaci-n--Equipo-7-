@@ -21,7 +21,7 @@ function estadoRevision(cl) {
   return cl.clasificacion;
 }
 function justificado(cl) { return Boolean(cl && JUSTIFICADO.has(cl.clasificacion)); }
-const celda = (t) => String(t ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").slice(0, 220);
+const celda = (t) => String(t ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").slice(0, 600);
 const rel = (p) => path.relative(base, p).split(path.sep).join("/");
 function existe(p) { return fs.existsSync(p) ? p : null; }
 function meta(herr) { return c.leerJson(path.join(base, herr, "ejecucion.json")) || {}; }
@@ -45,7 +45,9 @@ function paquetesDev() {
 function semgrep() {
   const m = meta("semgrep");
   const archivo = existe(path.join(base, "semgrep", "semgrep.json"));
-  const r = { id: "ESC-01", nombre: "Análisis estático con Semgrep", herramienta: `Semgrep ${m.version || ""}`.trim(), meta: m,
+  const jv = c.leerJson(path.join(base, "semgrep", "semgrep.json"));
+  const ver = (jv && jv.version) || (/\d+\.\d+\.\d+/.exec(m.version || "") || [""])[0];
+  const r = { id: "ESC-01", nombre: "Análisis estático con Semgrep", herramienta: `Semgrep ${ver}`.trim(), meta: m,
     criterio: "Cero hallazgos ERROR sin justificar; los WARNING se revisan uno por uno.",
     evidencias: ["semgrep/semgrep.json", "semgrep/semgrep.sarif", "semgrep/semgrep.txt", "semgrep/semgrep.log"].filter((f) => existe(path.join(base, f))) };
   if (!archivo) { r.estado = m.estado || "NO EJECUTADA"; return r; }
@@ -77,7 +79,8 @@ function puntaje(v) {
 }
 function depcheck() {
   const m = meta("dependency-check");
-  const r = { id: "ESC-02", nombre: "Análisis de dependencias con OWASP Dependency-Check", herramienta: `OWASP Dependency-Check ${m.version || ""}`.trim(), meta: m,
+  const verDc = (/\d+\.\d+\.\d+/.exec(m.version || "") || [(m.imagen || "").split(":")[1] || ""])[0];
+  const r = { id: "ESC-02", nombre: "Análisis de dependencias con OWASP Dependency-Check", herramienta: `OWASP Dependency-Check ${verDc}`.trim(), meta: m,
     criterio: "Ninguna vulnerabilidad con CVSS >= 7.0 sin justificar.", evidencias: [] };
   const dev = paquetesDev();
   const hall = [];
@@ -95,7 +98,11 @@ function depcheck() {
         const pkg = ((d.packages || [])[0] || {}).id || d.fileName;
         const nombreVer = (pkg || "").replace(/^pkg:npm\//, "").replace(/%40/g, "@");
         const soloDev = parte === "frontend" ? dev.get(nombreVer.replace(/^([^@]+@[^@]+)@?.*/, "$1")) : false;
-        const cl = buscarClasificacion(`dc|${v.name}|${pkg}`, `dc|${v.name}|${d.fileName}`, `dc|${v.name}`);
+        const npm = (pkg || "").startsWith("pkg:npm/") ? decodeURIComponent(pkg.replace(/^pkg:npm\//, "")) : null;
+        const mvn = (pkg || "").startsWith("pkg:maven/") ? pkg.replace(/^pkg:maven\//, "").replace(/\//, ":") : null;
+        const cl = buscarClasificacion(`dc|${v.name}|${pkg}`, `dc|${v.name}|${d.fileName}`, `dc|${v.name}`,
+          npm && `npm|${npm}`, npm && `npm|${npm.replace(/@[^@]+$/, "")}`,
+          mvn && `maven|${mvn}`, mvn && `maven|${mvn.replace(/@[^@]+$/, "")}`, `cve|${v.name}`);
         hall.push({ parte, cve: v.name, severidad: (v.severity || "").toUpperCase(), cvss: puntaje(v), fuente: v.source, dependencia: d.fileName, paquete: pkg, solo_desarrollo: Boolean(soloDev), descripcion: (v.description || "").split("\n")[0], cl });
       }
     }
@@ -127,7 +134,8 @@ function trivy() {
   const misconf = [];
   for (const res of j.Results || []) {
     for (const v of res.Vulnerabilities || []) {
-      const cl = buscarClasificacion(`trivy|${v.VulnerabilityID}|${v.PkgName}`, `trivy|${v.VulnerabilityID}`);
+      const cl = buscarClasificacion(`trivy|${v.VulnerabilityID}|${v.PkgName}`, `trivy|${v.VulnerabilityID}`,
+        `npm|${v.PkgName}@${v.InstalledVersion}`, `npm|${v.PkgName}`, `cve|${v.VulnerabilityID}`);
       vulns.push({ id: v.VulnerabilityID, paquete: v.PkgName, instalada: v.InstalledVersion, corregida: v.FixedVersion || "", severidad: v.Severity, objetivo: res.Target, titulo: v.Title || "", cl });
     }
     for (const s of res.Secrets || []) {
@@ -210,10 +218,20 @@ function md(r) {
   }
   if (r.id === "ESC-02" && r.hallazgos) {
     l.push(`Dependencias analizadas: ${r.dependencias_analizadas}. Vulnerabilidades encontradas: ${r.hallazgos.length}. Con CVSS >= 7.0: ${r.altas.length}.`, "");
-    const lista = [...r.hallazgos].sort((a, b) => (b.cvss || 0) - (a.cvss || 0));
+    const grupos = new Map();
+    for (const h of r.hallazgos) {
+      const k = `${h.parte}|${h.paquete}`;
+      if (!grupos.has(k)) grupos.set(k, { parte: h.parte, paquete: h.paquete, dev: h.solo_desarrollo, cvss: 0, ids: [], cl: h.cl });
+      const g = grupos.get(k);
+      g.cvss = Math.max(g.cvss, h.cvss || 0);
+      g.ids.push(`${h.cve}${h.cvss ? ` (${h.cvss})` : ""}`);
+      if (!h.cl || (g.cl && h.cl.clasificacion === "Vulnerabilidad confirmada")) g.cl = h.cl || g.cl;
+    }
+    const lista = [...grupos.values()].sort((a, b) => b.cvss - a.cvss);
     if (lista.length) {
-      l.push("| CVSS | Severidad | Vulnerabilidad | Parte | Dependencia | Solo desarrollo | Revisión | Justificación |", "|---|---|---|---|---|---|---|---|");
-      for (const h of lista) l.push(`| ${h.cvss ?? "—"} | ${h.severidad} | ${celda(h.cve)} | ${h.parte} | ${celda(h.paquete)} | ${h.parte === "frontend" ? (h.solo_desarrollo ? "sí" : "no") : "no aplica"} | ${estadoRevision(h.cl)} | ${celda(h.cl && h.cl.justificacion)} |`);
+      l.push("Tabla agrupada por dependencia (CVSS máximo y todas las vulnerabilidades de esa dependencia):", "");
+      l.push("| CVSS máx. | Parte | Dependencia | Vulnerabilidades (CVSS) | Solo desarrollo | Revisión | Justificación | Acción |", "|---|---|---|---|---|---|---|---|");
+      for (const g of lista) l.push(`| ${g.cvss || "—"} | ${g.parte} | ${celda(g.paquete)} | ${celda(g.ids.join(", "))} | ${g.parte === "frontend" ? (g.dev ? "sí" : "no") : "no aplica"} | ${estadoRevision(g.cl)} | ${celda(g.cl && g.cl.justificacion)} | ${celda(g.cl && g.cl.accion)} |`);
       l.push("");
     }
   }
@@ -224,10 +242,23 @@ function md(r) {
       for (const s of r.secretos) l.push(`| ${celda(s.regla)} | ${celda(s.archivo)}:${s.linea} | ${s.severidad} | ${estadoRevision(s.cl)} | ${celda(s.cl && s.cl.justificacion)} |`);
       l.push("");
     }
-    const imp = r.vulnerabilidades.filter((v) => ["CRITICAL", "HIGH"].includes(v.severidad));
-    if (imp.length) {
-      l.push("| Severidad | Vulnerabilidad | Paquete | Instalada | Corregida en | Archivo | Revisión | Justificación |", "|---|---|---|---|---|---|---|---|");
-      for (const v of imp) l.push(`| ${v.severidad} | ${celda(v.id)} | ${celda(v.paquete)} | ${celda(v.instalada)} | ${celda(v.corregida)} | ${celda(v.objetivo)} | ${estadoRevision(v.cl)} | ${celda(v.cl && v.cl.justificacion)} |`);
+    const grupos = new Map();
+    for (const v of r.vulnerabilidades) {
+      const k = `${v.paquete}@${v.instalada}`;
+      if (!grupos.has(k)) grupos.set(k, { k, sev: {}, criticas: [], altas: [], corregida: new Set(), cl: v.cl });
+      const g = grupos.get(k);
+      g.sev[v.severidad] = (g.sev[v.severidad] || 0) + 1;
+      if (v.severidad === "CRITICAL") g.criticas.push(v.id);
+      if (v.severidad === "HIGH") g.altas.push(v.id);
+      if (v.corregida) g.corregida.add(v.corregida.split(",")[0].trim());
+      if (!v.cl) g.cl = null;
+    }
+    const peso = (g) => (g.sev.CRITICAL || 0) * 1000 + (g.sev.HIGH || 0);
+    const lista = [...grupos.values()].sort((a, b) => peso(b) - peso(a));
+    if (lista.length) {
+      l.push("Tabla agrupada por paquete (todas las severidades; se listan los CVE CRITICAL y HIGH):", "");
+      l.push("| Paquete | C / H / M / L | CVE CRITICAL | CVE HIGH | Corregida en | Revisión | Justificación | Acción |", "|---|---|---|---|---|---|---|---|");
+      for (const g of lista) l.push(`| ${celda(g.k)} | ${g.sev.CRITICAL || 0} / ${g.sev.HIGH || 0} / ${g.sev.MEDIUM || 0} / ${g.sev.LOW || 0} | ${celda(g.criticas.join(", ") || "—")} | ${celda(g.altas.join(", ") || "—")} | ${celda([...g.corregida].join("; "))} | ${estadoRevision(g.cl)} | ${celda(g.cl && g.cl.justificacion)} | ${celda(g.cl && g.cl.accion)} |`);
       l.push("");
     }
     if (r.configuraciones.length) {
