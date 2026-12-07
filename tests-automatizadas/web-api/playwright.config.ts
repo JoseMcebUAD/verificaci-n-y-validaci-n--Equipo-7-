@@ -13,7 +13,8 @@ export default defineConfig({
   reporter: [
     ["list"],
     ["html", { open: "never", outputFolder: path.resolve(__dirname, "../playwright-report") }],
-    ["allure-playwright", { resultsDir: path.resolve(__dirname, "../allure-results") }],
+    // Resultados de Allure en la carpeta común de Playwright (ver allure/consolidar-allure.js)
+    ["allure-playwright", { resultsDir: process.env.ALLURE_RESULTS_DIR || path.resolve(__dirname, "../allure-results/playwright") }],
     // Resumen en JSON para el registro de resultados (lo usa ejecutar-pruebas)
     ...(process.env.PW_JSON_OUT ? [["json", { outputFile: process.env.PW_JSON_OUT }] as const] : []),
   ],

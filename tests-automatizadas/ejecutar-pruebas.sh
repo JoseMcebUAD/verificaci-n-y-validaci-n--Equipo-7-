@@ -44,7 +44,7 @@ echo; echo "=== 3/4 Pruebas de API con Playwright (CP-0001 a CP-0009) ==="
 
 echo; echo "=== 4/4 Pruebas del cliente con Jest (CP-0006) ==="
 (cd "$FRONT" && { [ -d node_modules/jest-expo ] || npm install; } && \
-  npx jest --ci --json --outputFile="$RES/jest-resultados.json" 2>&1 | tee "$RES/03-jest.log")
+  npx jest --config jest.allure.config.js --ci --json --outputFile="$RES/jest-resultados.json" 2>&1 | tee "$RES/03-jest.log")
 
 if [ "$INICIADO_AQUI" = "1" ]; then
   echo; echo "Deteniendo el backend..."
@@ -55,4 +55,7 @@ fi
 
 echo; echo "=== Registro de resultados ==="
 (cd "$TESTS" && node resumen-resultados.js)
+
+# Reporte Allure consolidado (JUnit, Jest, Playwright y, si existen, seguridad y Appium)
+(cd "$TESTS" && node allure/consolidar-allure.js) || echo "No se pudo generar el reporte Allure"
 echo; echo "Listo. Envia el archivo tests-automatizadas/resultados/RESUMEN.md"

@@ -1,0 +1,31 @@
+{
+  "escaneo": "ESC-03",
+  "herramienta": "Trivy",
+  "imagen": "aquasec/trivy:0.69.3",
+  "scanners": [
+    "vuln",
+    "secret",
+    "misconfig"
+  ],
+  "omitir": [
+    "**/node_modules",
+    "**/build",
+    "**/.gradle",
+    "**/.expo",
+    "**/dist",
+    "**/resultados",
+    "**/allure-results",
+    "**/allure-report",
+    "**/allure-history",
+    "**/playwright-report",
+    "**/test-results",
+    "tests-automatizadas/security/reports"
+  ],
+  "commit": "b074f49 (con cambios locales sin commit)",
+  "inicio": "2026-12-07T00:39:05.786Z",
+  "version": "Version: 0.69.3",
+  "codigo": 0,
+  "segundos": 74.099,
+  "fin": "2026-12-07T00:40:33.554Z",
+  "estado": "EJECUTADA"
+}

@@ -61,7 +61,7 @@ Pop-Location
 Write-Host "`n=== 4/4 Pruebas del cliente con Jest (CP-0006) ===" -ForegroundColor Cyan
 Push-Location $front
 if (-not (Test-Path "node_modules\jest-expo")) { npm install }
-npx jest --ci --json --outputFile="$res\jest-resultados.json" 2>&1 | Tee-Object -FilePath (Join-Path $res "03-jest.log")
+npx jest --config jest.allure.config.js --ci --json --outputFile="$res\jest-resultados.json" 2>&1 | Tee-Object -FilePath (Join-Path $res "03-jest.log")
 Pop-Location
 
 if ($iniciadoAqui) {
@@ -75,5 +75,8 @@ if ($iniciadoAqui) {
 Write-Host "`n=== Registro de resultados ===" -ForegroundColor Cyan
 Push-Location $tests
 node resumen-resultados.js
+
+# Reporte Allure consolidado (JUnit, Jest, Playwright y, si existen, seguridad y Appium)
+node allure\consolidar-allure.js
 Pop-Location
 Write-Host "`nListo. Envia el archivo tests-automatizadas\resultados\RESUMEN.md (y la carpeta resultados si te la piden)." -ForegroundColor Green
