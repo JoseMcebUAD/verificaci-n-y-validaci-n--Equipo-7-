@@ -1,0 +1,37 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [api] › web-api/tests/api/auth.api.spec.ts:8:3 › Escenario 1 cuenta y sesiones (API) › CP-0001 registro exitoso con datos validos y sin exponer la contrasena (743ms)
+  ✓  2 [api] › web-api/tests/api/auth.api.spec.ts:46:3 › Escenario 1 cuenta y sesiones (API) › CP-0002 rechaza el registro con un correo ya registrado (584ms)
+  ✓  3 [api] › web-api/tests/api/auth.api.spec.ts:87:3 › Escenario 1 cuenta y sesiones (API) › CP-0003 solo las credenciales correctas inician sesion (430ms)
+  ✓  4 [api] › web-api/tests/api/debts.api.spec.ts:14:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0005 registro exitoso de deuda individual entre amigos (570ms)
+  ✓  5 [api] › web-api/tests/api/debts.api.spec.ts:46:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0007 edicion exitosa de una deuda en estado pendiente (396ms)
+  ✓  6 [api] › web-api/tests/api/debts.api.spec.ts:86:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0008 aceptar una deuda con estado pendiente (381ms)
+  ✓  7 [api] › web-api/tests/api/debts.api.spec.ts:112:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0009 confirmacion por parte del acreedor de una deuda saldada por el deudor (554ms)
+  ✘  8 [api] › web-api/tests/api/debts.api.spec.ts:146:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0009 (verificacion adicional) el acreedor no puede confirmar un pago que no fue reportado (403ms)
+  ✓  9 [api] › web-api/tests/api/groups.api.spec.ts:6:3 › Escenario 2 grupos (API) › CP-0004 crea un grupo con nombre, descripcion e integrantes (754ms)
+
+
+  1) [api] › web-api/tests/api/debts.api.spec.ts:146:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0009 (verificacion adicional) el acreedor no puede confirmar un pago que no fue reportado 
+
+    Error: Se permitio confirmar un pago no reportado
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      164 |
+      165 |     // Verificar: la transicion ACCEPTED a PAYMENT_CONFIRMED se rechaza y la deuda sigue en ACCEPTED
+    > 166 |     expect(confirmacion.status(), "Se permitio confirmar un pago no reportado").toBeGreaterThanOrEqual(400);
+          |                                                                                 ^
+      167 |     const final = await obtenerDeuda(request, b.token, deuda.id);
+      168 |     expect(final.status).toBe("ACCEPTED");
+      169 |   });
+        at /workspaces/verificaci-n-y-validaci-n--Equipo-7-/tests-automatizadas/web-api/tests/api/debts.api.spec.ts:166:81
+
+    Error Context: test-results/debts.api-Escenario-2-y-4--e4c65-n-pago-que-no-fue-reportado-api/error-context.md
+
+  1 failed
+    [api] › web-api/tests/api/debts.api.spec.ts:146:3 › Escenario 2 y 4 deuda entre amigos y ciclo de vida (API) › CP-0009 (verificacion adicional) el acreedor no puede confirmar un pago que no fue reportado 
+  8 passed (8.0s)
