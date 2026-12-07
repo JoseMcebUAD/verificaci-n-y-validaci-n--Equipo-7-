@@ -102,7 +102,9 @@ function depcheck() {
         const mvn = (pkg || "").startsWith("pkg:maven/") ? pkg.replace(/^pkg:maven\//, "").replace(/\//, ":") : null;
         const cl = buscarClasificacion(`dc|${v.name}|${pkg}`, `dc|${v.name}|${d.fileName}`, `dc|${v.name}`,
           npm && `npm|${npm}`, npm && `npm|${npm.replace(/@[^@]+$/, "")}`,
-          mvn && `maven|${mvn}`, mvn && `maven|${mvn.replace(/@[^@]+$/, "")}`, `cve|${v.name}`);
+          mvn && `maven|${mvn}`, mvn && `maven|${mvn.replace(/@[^@]+$/, "")}`, `cve|${v.name}`,
+          // JAR sin coordenadas Maven (p. ej. spring-core) o bibliotecas JS dentro de un JAR: se clasifican por paquete o archivo
+          `paquete|${pkg}`, `archivo|${d.fileName}`);
         hall.push({ parte, cve: v.name, severidad: (v.severity || "").toUpperCase(), cvss: puntaje(v), fuente: v.source, dependencia: d.fileName, paquete: pkg, solo_desarrollo: Boolean(soloDev), descripcion: (v.description || "").split("\n")[0], cl });
       }
     }

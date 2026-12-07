@@ -121,6 +121,10 @@ bash tests-automatizadas/security/ejecutar-seguridad.sh todo
 - La revisión manual de hallazgos se registra en `security/clasificacion-hallazgos.json`
   ("Vulnerabilidad confirmada", "Falso positivo", "Riesgo aceptado" o "Corregido", con justificación y acción).
 - `NVD_API_KEY` es opcional; si existe se toma de la variable de entorno y nunca se escribe en logs ni reportes.
+- Dependency-Check corre con el analizador Central desactivado, porque search.maven.org no respondió desde el Codespace.
+  Los JAR se identifican con el analizador de JAR. `DC_CENTRAL=1` lo reactiva.
+- En Allure se adjuntan los reportes legibles de cada escaneo (HTML, Markdown, texto y logs). Los JSON y SARIF se citan por ruta;
+  `ALLURE_ADJUNTAR_TODO=1` también los adjunta.
 - ZAP solo acepta objetivos locales (`localhost`); para otro entorno de pruebas hay que declarar `ZAP_PERMITIR_REMOTO=1`.
   Nunca debe apuntar a producción.
 - Trivy se fija en 0.69.3 a propósito: las versiones 0.69.4 a 0.69.6 publicadas en marzo de 2026 eran maliciosas.

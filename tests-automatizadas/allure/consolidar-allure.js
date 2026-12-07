@@ -195,10 +195,17 @@ function registrarSeguridad() {
       labels: [{ name: "suite", value: `${e.id} · ${e.herramienta}` }, { name: "severity", value: (CASOS[e.id] || [])[1] || "critical" }],
       attachments: [],
     };
+    // Se adjuntan las versiones legibles (HTML, Markdown, texto y logs). Los JSON/SARIF siguen en la carpeta de
+    // evidencias y se listan en la descripción; ALLURE_ADJUNTAR_TODO=1 también los adjunta (el reporte crece mucho).
+    const todo = process.env.ALLURE_ADJUNTAR_TODO === "1";
+    const estructurados = [];
     for (const ev of e.evidencias || []) {
       const p = path.join(evidenciasSeg, ev);
-      if (fs.existsSync(p) && fs.statSync(p).isFile()) r.attachments.push(adjuntar(dir, p, ev));
+      if (!(fs.existsSync(p) && fs.statSync(p).isFile())) continue;
+      if (!todo && /\.(json|sarif)$/i.test(ev)) { estructurados.push(path.relative(raiz, p).split(path.sep).join("/")); continue; }
+      r.attachments.push(adjuntar(dir, p, ev));
     }
+    if (estructurados.length) r.description += `\n\nResultados estructurados de la herramienta (no adjuntos, en el repositorio):\n${estructurados.map((x) => `- \`${x}\``).join("\n")}`;
     if (fs.existsSync(resumenMd)) r.attachments.push(adjuntar(dir, resumenMd, "RESUMEN-SEGURIDAD.md"));
     etiquetar(r, "seguridad", { parentSuite: HERRAMIENTAS.seguridad.nombre });
     escribir(path.join(dir, `${r.uuid}-result.json`), r);
