@@ -1,16 +1,16 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.1",
-	"@generated": "Mon, 7 Dec 2026 01:13:00",
-	"created": "2026-12-07T01:13:00.149505733Z",
+	"@generated": "Mon, 7 Dec 2026 01:28:26",
+	"created": "2026-12-07T01:28:26.593572083Z",
 	"insights":[
 		{
-			"level": "Medium",
+			"level": "Low",
 			"reason": "Exceeded High",
 			"site": "http://localhost:8080",
-			"key": "insight.code.4xx",
-			"description": "Percentage of responses with status code 4xx",
-			"statistic": "98"
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "73"
 		},
 		{
 			"level": "Info",
@@ -18,15 +18,15 @@
 			"site": "http://localhost:8080",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "1"
+			"statistic": "2"
 		},
 		{
 			"level": "Info",
-			"reason": "Informational",
+			"reason": "Exceeded Low",
 			"site": "http://localhost:8080",
-			"key": "insight.code.5xx",
-			"description": "Percentage of responses with status code 5xx",
-			"statistic": "1"
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "23"
 		},
 		{
 			"level": "Info",
@@ -34,7 +34,15 @@
 			"site": "http://localhost:8080",
 			"key": "insight.endpoint.ctype.application/json",
 			"description": "Percentage of endpoints with content type application/json",
-			"statistic": "20"
+			"statistic": "86"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://localhost:8080",
+			"key": "insight.endpoint.ctype.image/jpeg",
+			"description": "Percentage of endpoints with content type image/jpeg",
+			"statistic": "1"
 		},
 		{
 			"level": "Info",
@@ -90,7 +98,7 @@
 			"site": "http://localhost:8080",
 			"key": "insight.response.slow",
 			"description": "Percentage of slow responses",
-			"statistic": "5"
+			"statistic": "1"
 		}
 	],
 	"site":[ 
@@ -100,6 +108,56 @@
 			"@port": "8080",
 			"@ssl": "false",
 			"alerts": [ 
+				{
+					"pluginid": "30001",
+					"alertRef": "30001",
+					"alert": "Buffer Overflow",
+					"name": "Buffer Overflow",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Buffer overflow errors are characterized by the overwriting of memory spaces of the background web process, which should have never been modified intentionally or unintentionally. Overwriting values of the IP (Instruction Pointer), BP (Base Pointer) and other registers causes exceptions, segmentation faults, and other process errors to occur. Usually these errors end execution of the application in an unexpected way.</p>",
+					"instances":[ 
+						{
+							"id": "6615",
+							"uri": "http://localhost:8080/api/friends/search?field=NAME&query=ZAP&limit=10",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search (field,limit,query)",
+							"method": "GET",
+							"param": "field",
+							"attack": "bLOyYBVDwrjFMnPZWaZSQHJTWUAalAFfjwwCJfmpbVBskXtRJGxvnAUEErqxdfIwuDFdAVbZRcfVkadrilHMpVWvyireWmavPtJiKgaAihgmaXoCjPgmjkcuiHpdkawqPNoHUtIYLvnAlVBibiewxJMXGfcsAVOMVZZEjIFlDmkIpFHLOyfhAmRLpxcUcPVVZLuJimcNeLNvyHRMPHUqllDEJKmpMADIAcQELTSILhKOqXEmxAJANRtnhdXnEuapMkKycRyQNLZOnsWefIxomFqAYoWYdExytNXAlMKKJGPuoMQvovxWytKSkCUwQdfyrFhvNQJAQOWQbVLRZWYWfiPUOOayQZsgXBiUhqyVFuyMUgHeRmtKsbaawiuMSNabfyuCNHBmpCVdeGNFUQUjHNvQMYlkOAcMjuOrQvmSUMsqmbVEVvRbAaYluPLBaLuPbRNCBnoowqSAELWetNqrkjmmBaCOLFeSoObaOVlDSTChFtQAESMSOAqUrYdXfIgURSJvsPbiQnQEgCfodOXRUwbXgUVixcjGtOSFMhCOiTQmGMfsUbPUxcORgmIfhPVmwEAIimYopljoJhnFsgiDxnybvdIVtoOGREFhLmHFjACLcLWoxeltDnFRoXQYIHxrUwmWiGOaGWKKDIiHjFayyaRMrTPvSboFYyVBHmWTUXeOylXDbFqlVrfsFyDBHiemtbSXRoxNyBhSTUxyFEkIWDGKibZaJLYvgkmiHReRYxWngFtchxnQadBLVRkqPtbiiNUrINGgkmKtfjBACWgsBQHVxJMKfDedSsLgOLTohmdatrcuJUJxAoCDaiQpKHiIBTYfatXjfLDteJVWptqgtmsfTGrMMhULsDooZwBXajZTjxCfNDlOdpefmGoibhRtomCoaMhlgXksIJxfjKgBWrFlcpGYNUvHHnLRKlCBxXtJQgVEJfTDnXZQicdTMIZaQhDhrsYmKWbUerpgwSLHCYvlQrOncuqRUFZkGvpoQfRADCZUlsoCXssxjGdKHfabqIIKPJdPBenMisKbWojwrhrPcwegOAOSFjQcHnJJcfylQsgJylxLVnNEgNneTwNjuRgyxnfiudsFGGBGtOxtkxCMqgatfVqVUNSwGGnpULVtCnofLMaJxyDafkjdLuncUphTHjTbhuNpOEpBepAofNGhwinWIUDFoLQLiiGmRltHXrdSbHHgmqRstuJaJGSEiibiPWhmTdaqIfkqRioYkTgdUxknFtxTEfNrYMuxaCWqgTcuOcNoqrkkoqCBkgsYJvUZmsqItkpfCnnBbuFGewmqJKrgGvfTsLPHGfFPQJOPJanOgRuSjiuUXYRVenyOBtKCZYFxcrriexUhXrEZcYGPxZlpnWYCFvuTucwcdmuHYsGyOlbgsvjsTNtkVJrotXoLPxCONGssBeJJLqKdORGbeMHSRjnmmAZjjQvJAMIhgWmXRtZDxswABjsxWgyWJVQnZtYJwqJQZyfmlvnbdFCDbVSHGfiNidXyELHawDIbiDDdhJOXqVpppIegcCvWAGcqSADmRKmPMMtCCNYodLQSiggmRoCyGkOnTFCVnZhwxsXLLdykESMSmGueNoJNMARkEYCOeyDFFVyunvsrSnUJCYdxLBjFapDxXsiYostoKFEYLsIgZxOjYCJJOFeacPXPHCPewOeRutNdRwdRWCCHjieWYCkMyvVEyYNQiqhPbDytZVvbkwbnlvUbxtTTwBVyaIoAZMVOQQQjcYpmqRvLRJWxFfLWfvMATuQwJIKGBRIUfHyTbVayvwJjHcmiRokGpBAbwtKLlZWCCFkFbZwqImFIPnhfTXovyqnOpMdsDkVqRmdEbpKrxJpccyjikYneLJhDHEQMVafhKhuOWkcIYFiuNDToADQgqXMyNLBcsdrSVrShnZChEWiEqOcHFUkQsiyUFQBmnclUZbyxbUGTAkPCnJBtHxQLOwDTPBLXVvyLHyeYcnpKYabRFQhdouBWwKcLeKlSHhwuyMKbALYHJxEnCCgaHdOpcuLGnKkryAZgIOhuSiswriLTAXLjETUfkjJUSCESxBqWUrRuQRfBpJBwrHxWtOmmCxGpySmNQEwwSiso",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "6618",
+							"uri": "http://localhost:8080/api/friends/search?field=NAME&query=ZAP&limit=10",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search (field,limit,query)",
+							"method": "GET",
+							"param": "limit",
+							"attack": "pclVQMDVUkwjVOMOULUDYvqymxeJParTtSkqalBUpdnIrMMxwHAqEbFVGFkwhZKgFWeXDDSYLGQHmldfNHLyDHaNCeLLGskWrtKkMFfCrWsfBPIaFbdwRPDiODMXxrvWGesuEimhWBkCmnhjIHLxhfXLECMqlBcCPwKfxUhJfcJrtbAYwkdbUnBEKOcsbiEsWDtXgwXVOUpjvMuvAGRxatxGoZBdrwjXRSXIcccWiHyTNmMhApBIEVkFuvLypLeXUuwJIohOKEafTHiELbsuwFfJmKsnEthTbyXGBYoPJGGLlYubLClxetcadpwFyTACSTHAGqRwsjjJlEdmvscPOagBwIkqpTkEWSvjphWFJCHRorebFbfcxnIjFvcmbnFHNBJRdAXDjXHXerxVBTasJjLMMJNFThnBdPiuvEgnIFcpgDSndDrgZWPDgJiTjsClNnpYrboVphnhRTjkVqVnDFPHIOSiSEiDNwAlZRURoyfUqQhXQwOClPfiDpcrbuhJECuVJNInhfpDyAvnKZlqnjRAVscVEJSqCMoiwZZHZNniUYSiyOwQovBiUELJkqsKdxLUBKMWOfnSHAANEgDoYhDKEglUYmJKTtfvsBgKyZyxaRkVADpDrHENohgDMlKMLMMmMscVBMtbhanlLSBPILmsRSeALKeYOiSRxciBWHAHRFVxIXdiVmtPZqyQBlmMPDhCmvyfrOIyJimFEFcAXuAaJkkrRwMBFAMQCFyUNVVXepsZQbHIYjdngeHjrIkGpxIqrfrhVltTAgrAiICOqVEojFqqCKXXFsndqoNGyEyLsHjlmQaSSDOvxuNjUfGtrWyaLdAtjfNCkFMeVUqdRnvTCCdKEFXTDeeHRSOTmTJipmBtwtMmpdjTwyYtjQpnrkZEQDMafBXtUkYahBcdJLeHxaqCueZebWiWpfNQdixtYWoOjoLRNgYHXyYygtxXEcvUYsWpVBANbdxHxnOBAPEVFYnFqCeCyVTsNeZJIOpmwSqvUnceKVPXZEZQJjJMcuBLKkwEaOccmvLNEaApbLTUAfdFGhkIpLvcsBqOqtQwJsNWQwGPAdqsmgojnkETuOKEXWdpqrnYtoirwpRfWVVTtqZJwCGdTeRDgavPIAQyAGDJCKfQnVduxsFeiUwjIDuytMsyvkeyKpwBsoXcqLmGWZYrNgrPkdwETsTvQtLQTqjCTiZOHjwErMLkOrefnKdXtucFttMtbLGNGLrDFygTFtdmhoXQlEKhdjwMhmUsZfhOnKWaqyGpmBijBuxXKYLTWgJDZdQiyDgYBqshFiskdAuOlKWVTGZYrwajyhKnxOZwdAjTiPBPDPNcKIGCDjlBBFEFFeBtNQvTNeoWgTBQCPcPUaEKnkhBOWtFZfixMjDXqcKegBKpunUYSFbavQuuWVepEFGWhluqJwJVSSwTkuSJQMNlvUYbOZtoffhsWSAUhUZTVLcLCogiREIdXarSBJqdsOjTPqWvUqPYZfNjgdcvloqEaHDoJvyYJTGibTBwciPERjOCuPpDsyUrqIlAbiDeLlXiFjBlCNcrsYNQumcnTMESFLilwkvxsGZHSZTEWAnDsNntQvnZSTMmIAUJuXCyJVdBOIafZgMPEsMKowspNwAtUmbPfXjfGUANehbEEgjuAeaVsmoGQRVypoeAyvCTTBhWApEBFBoQybSFDGWPVsnPtQUIGAhMRGJkbuTpaklNpXGLNJHKHcdDalABYrvhcZXhiliHirXmBqJYgmhgNuWnnbHRullNpxmiowUlWKkJiYSIyGVDEREtXednVjUZWBloxQqQWgsOOjpkvSuoIZBNDcEDWbHLSZdXlvCveYGiLuCZkaaqcsmCuhdRgxCvDSEvFonFssRkkfOAkSEubMybcsdIJZbHWHecFWHOLZJEWjqtVnkKUhvvDJoltVkEisAqOfAaiMXTjCsJGRXlFqqIaxMiunjCTXIjEcIwoYEFeioSIChXmsDijBkDhpUTnUohYTqepSaVYDVTRasPiKaodOaAExucGQqrDpxxiQXYaVxPSNQDBPEsEOllCGaGMZRlKroygpwZgABgPGYAfpqmbeNamOYBEixHvVqxwfDB",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						},
+						{
+							"id": "6610",
+							"uri": "http://localhost:8080/api/quick-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})",
+							"method": "POST",
+							"param": "amount",
+							"attack": "welXhVrIIZOoookyIYHMxdNXYxKAGpfReCHVKUYFXwfQUNyYffIQqZQPrewlkZdPEnSrOFUQnOeCYKmAuFCVHeTAeiWrHbMofPKBJSkFjqXnsHFphpmkCFtLTyGLHkAvDBTDWGqihQAFeRGEjgTuXbBucDsbhxdKnEjuhgFocgYQPUhciLFCmawajnaUeTAblqCAUYvAUPfMTHhvTAJChStJftBrGmknFFYPQhaxOXYNkfdoWpiFOsyjfUfIqVfSLDaLFbVOesWAVuRrbPFyrgBFWljhclNJqMRUoRDMMXVsMBFDqsFLabwckQhVnjjBnfxkdJAbytQwDJJWvBxxexEaHEIAsNUgImGgdgBOGCRTchylgqoJfyjUENrtSdBhuCePyYSRvncPsEvGgFmIuumrgFhpQpkNLPscSUoufwqDbuPLVFwFqZmAdCdvPVAdyFnWOYCgWBfNuLOpaQLdnrHFtwLQHXDvqIxRFkoaeFuwwtYGdFhQPisHwlbHJBioABjJPhevQvyOrNlrUWIXCJyoaMgRCbnqEhbMlAZQqUBvijunOwIlQOhNsUFETfUCehMKsAqyJjlofpiTcMBaQGNEUlOqhprmWACSkSSExrKsLXVYggfCKIxPqQIMYiWteQaOdJTeXthEdKrZrYmfvVwaCKOwCFaVFbUasbPiSDquvYPTNBtgtwbXGEZDhoKvWGiyasNefcHKnBeDUjRYOBHmufUjsoMQrgBhmAaQCMXETyIPKrHMtuxTLihXNoRfewSwhkuFdprRfOONsfmUwGTYfjfSHdooPdOsxgnjyFfGbPuICJuDUiTWDGLZpUYIZnmlXBvRceBqENOrmLWsFqKAcJlcNkMFkUCGxDUEMmQKQbZTtulrjBmXDUHSGdoNsJpYRJhxtMpaKRTyOTvScLLaThDtkBIkJnKfdrEuRDNLIAYFkKBQbeZnhaYUiFUXwYykMIAqXXtDAbqYqaYuyrVDsrOIQbMSZcNMXdpQubvpXHKZhPrxflabErdeybjUlCRFwjCtySAewavDsFmsuZUZvBREtjqCHPNPaHZVKlQPnYrRQbcWoymWwKihjYTOhcWkchHreGeVcFURqRZSGrfyHrWIWPfTayYhjmhVnwvKZJJQminvmQOVHAywsKRCFcTEVpksxtwDpIlvLvVBsfZcejoqDTqskQZOVPtIJRLGbnIvUgdSuvsllPYQMuZMZoqpdjQavamHPGtJXjLOJAYKqljrpxMGscTNXuLyAYiTncyXMxXPmQnYxHBtBKXhKMkAMdrmayXGYfwPbsqvPmMrmpoFdrBWhabndyDNxhbmLhycUbOIgQKPbSWeOxGWjqgPpOgbaJAwJjUkyAATSkgpjOGLOXTLvKTGRKpMaDvnEdnfpyqtwbSAOdiyaFwCbQbQYEWvpEnwTRBpvFHFQbEnIdINCXefbRJUhfOkcILDVXnGunlmKuyjvlaMxFcXuciMeiHrZTqfVarQSwYbbcbMfNcjNNRmCUqcXDBPnOvvRCinWKvBaxefwqKrNZxOdyRJNYSgopDgyYplUEfwIDEytcLCiIVbqWmLJMPrjapMgdZpYtUYGUyvnnYjDEEceuyIMLDAhGvyGmJmaGQxNvwdTvdmwRaAJQDAFrQmBXVGCMbCGQXxJSdDbjsNimDLpbICsbKMObIRArgUjfsWEFPWitXFahUpJDecxZnexAoXmYhgoIgPBCmqvvSPdsKXkIlBKogZlZuasnMttGKENYAHkcLgLoApJWPZkvfUHbPLjEPedKlQcUbfMMKZRagBpMBCFgsEUKkOWkVeevNVDApivKDXUvlpPuALHTDRKMgyxeaFRogCsLqyfuctFfJufyekoeVCPedPnGyeOliFwAlgXrfWjptjNdbyDApBBTLSSTfqlsYtLYUrgqUNFiRxivPntcTdmbAtuAwYxXgQbBZvxRVPcGYRXluAxdvPdKlNdZafPdTKSNReESXJjgHfxPHvNxKxfdWmEpHAfeTcarwtvYCUSmivOOCeNlbaxZHhKGaASdUQWougdlabPmnmIIZAgSqbkQNeTmaUnpUtaGCDweOAdJBvGpmlLVsqaIPuglpqPLxY",
+							"evidence": "Connection: close",
+							"otherinfo": "Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error."
+						}
+					],
+					"count": "3",
+					"systemic": false,
+					"solution": "<p>Rewrite the background program using proper return length checking. This will require a recompile of the background executable.</p>",
+					"otherinfo": "<p>Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.</p>",
+					"reference": "<p>https://community.owasp.org/attacks/Buffer_overflow_attack</p>",
+					"cweid": "120",
+					"wascid": "7",
+					"sourceid": "6753"
+				},
 				{
 					"pluginid": "100000",
 					"alertRef": "100000-2",
@@ -111,7 +169,47 @@
 					"desc": "<p>A response code of 500 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
 					"instances":[ 
 						{
-							"id": "483",
+							"id": "88",
+							"uri": "http://localhost:8080/api/friends/friendId",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/friendId",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6542",
+							"uri": "http://localhost:8080/api/friends/friendId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/friendId\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6555",
+							"uri": "http://localhost:8080/api/",
+							"nodeName": "http:\/\/localhost:8080\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "91",
+							"uri": "http://localhost:8080/api/1098276707138435159",
+							"nodeName": "http:\/\/localhost:8080\/api\/1098276707138435159",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "478",
 							"uri": "http://localhost:8080/api/auth",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth",
 							"method": "GET",
@@ -121,7 +219,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6656",
+							"id": "6557",
 							"uri": "http://localhost:8080/api/auth/",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/",
 							"method": "GET",
@@ -131,9 +229,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "55",
-							"uri": "http://localhost:8080/api/auth/1776434319018689258",
-							"nodeName": "http:\/\/localhost:8080\/api\/auth\/1776434319018689258",
+							"id": "92",
+							"uri": "http://localhost:8080/api/auth/3703964491529499836",
+							"nodeName": "http:\/\/localhost:8080\/api\/auth\/3703964491529499836",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -141,7 +239,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "7493",
+							"id": "7210",
 							"uri": "http://localhost:8080/api/auth/actuator/health",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/actuator\/health",
 							"method": "GET",
@@ -151,7 +249,77 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "492",
+							"id": "483",
+							"uri": "http://localhost:8080/api/debt-between-users",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://localhost:8080/api/debt-between-users?limit=10&cursor=cursor&role=role&status=status",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users (cursor,limit,role,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6559",
+							"uri": "http://localhost:8080/api/debt-between-users/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://localhost:8080/api/debt-between-users/5916192693416083221",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/5916192693416083221",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "49",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6560",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/1827517139620169704",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/1827517139620169704",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "491",
 							"uri": "http://localhost:8080/api/files",
 							"nodeName": "http:\/\/localhost:8080\/api\/files",
 							"method": "GET",
@@ -161,7 +329,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6660",
+							"id": "6564",
 							"uri": "http://localhost:8080/api/files/",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/",
 							"method": "GET",
@@ -171,9 +339,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "58",
-							"uri": "http://localhost:8080/api/files/8760085867142012502",
-							"nodeName": "http:\/\/localhost:8080\/api\/files\/8760085867142012502",
+							"id": "95",
+							"uri": "http://localhost:8080/api/files/6649177553402080828",
+							"nodeName": "http:\/\/localhost:8080\/api\/files\/6649177553402080828",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -181,7 +349,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "498",
+							"id": "495",
 							"uri": "http://localhost:8080/api/files/image",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/image",
 							"method": "GET",
@@ -191,7 +359,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6663",
+							"id": "6566",
 							"uri": "http://localhost:8080/api/files/image/",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/",
 							"method": "GET",
@@ -201,9 +369,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "59",
-							"uri": "http://localhost:8080/api/files/image/8331286008931967974",
-							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/8331286008931967974",
+							"id": "96",
+							"uri": "http://localhost:8080/api/files/image/7899623017194670352",
+							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/7899623017194670352",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -211,7 +379,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "503",
+							"id": "498",
 							"uri": "http://localhost:8080/api/files/image/profile",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/profile",
 							"method": "GET",
@@ -221,7 +389,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6666",
+							"id": "6567",
 							"uri": "http://localhost:8080/api/files/image/profile/",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/profile\/",
 							"method": "GET",
@@ -231,7 +399,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6668",
+							"id": "6568",
 							"uri": "http://localhost:8080/api/files/image/profile/filename/",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/profile\/filename\/",
 							"method": "GET",
@@ -241,7 +409,337 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6688",
+							"id": "62",
+							"uri": "http://localhost:8080/api/friends?limit=10&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends (cursor,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6569",
+							"uri": "http://localhost:8080/api/friends/",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "98",
+							"uri": "http://localhost:8080/api/friends/4652547917814387595",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/4652547917814387595",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "7188",
+							"uri": "http://localhost:8080/api/friends/search?field=NAME&=&limit=10",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search (field,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "521",
+							"uri": "http://localhost:8080/api/friends/search?field=http%3A%2F%2Fwww.google.com%2F&query=ZAP&limit=10",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search (field,limit,query)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "7180",
+							"uri": "http://localhost:8080/api/friends/search?=&query=ZAP&limit=10",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search (limit,query)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6571",
+							"uri": "http://localhost:8080/api/friends/search/",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://localhost:8080/api/groups?limit=5&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups (cursor,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6574",
+							"uri": "http://localhost:8080/api/groups/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "99",
+							"uri": "http://localhost:8080/api/groups/7397501000809922148",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/7397501000809922148",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "40",
+							"uri": "http://localhost:8080/api/groups/groupId",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6575",
+							"uri": "http://localhost:8080/api/groups/groupId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "http://localhost:8080/api/groups/groupId/1833323433531240541",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/1833323433531240541",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "60",
+							"uri": "http://localhost:8080/api/groups/groupId/debts?limit=10&cursor=cursor&role=role&status=status",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/debts (cursor,limit,role,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6572",
+							"uri": "http://localhost:8080/api/groups/groupId/debts/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/debts\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://localhost:8080/api/groups/groupId/members?limit=10&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members (cursor,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6576",
+							"uri": "http://localhost:8080/api/groups/groupId/members/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6578",
+							"uri": "http://localhost:8080/api/profile/",
+							"nodeName": "http:\/\/localhost:8080\/api\/profile\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "658",
+							"uri": "http://localhost:8080/api/quick-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://localhost:8080/api/quick-debt?limit=10&cursor=cursor&role=role",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt (cursor,limit,role)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6580",
+							"uri": "http://localhost:8080/api/quick-debt/",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "101",
+							"uri": "http://localhost:8080/api/quick-debt/5986159287494300311",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/5986159287494300311",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "37",
+							"uri": "http://localhost:8080/api/quick-debt/debtId",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6582",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "102",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/4940581344902639658",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/4940581344902639658",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "671",
+							"uri": "http://localhost:8080/api/users",
+							"nodeName": "http:\/\/localhost:8080\/api\/users",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6585",
+							"uri": "http://localhost:8080/api/users/",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "103",
+							"uri": "http://localhost:8080/api/users/1221845842531224580",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/1221845842531224580",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6587",
+							"uri": "http://localhost:8080/api/users/count/",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/count\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6586",
+							"uri": "http://localhost:8080/api/users/picture/",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/picture\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "697",
+							"uri": "http://localhost:8080/api/v3",
+							"nodeName": "http:\/\/localhost:8080\/api\/v3",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6588",
+							"uri": "http://localhost:8080/api/v3/",
+							"nodeName": "http:\/\/localhost:8080\/api\/v3\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "104",
+							"uri": "http://localhost:8080/api/v3/4050810167045936295",
+							"nodeName": "http:\/\/localhost:8080\/api\/v3\/4050810167045936295",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6589",
 							"uri": "http://localhost:8080/api/v3/api-docs/",
 							"nodeName": "http:\/\/localhost:8080\/api\/v3\/api-docs\/",
 							"method": "GET",
@@ -251,7 +749,77 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6625",
+							"id": "50",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId ()({new_purpose,new_description,new_currency,new_amount})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6537",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/ ()({new_purpose,new_description,new_currency,new_amount})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "45",
+							"uri": "http://localhost:8080/api/groups/groupId",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId ()({name,description})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6544",
+							"uri": "http://localhost:8080/api/groups/groupId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/ ()({name,description})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "39",
+							"uri": "http://localhost:8080/api/quick-debt/debtId",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId ()({new_purpose,new_description,new_currency,new_amount})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6547",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/ ()({new_purpose,new_description,new_currency,new_amount})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6552",
+							"uri": "http://localhost:8080/api/users/",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/ ()({first_name,last_name})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6528",
 							"uri": "http://localhost:8080/api/auth/login/",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/login\/ ()({email,password})",
 							"method": "POST",
@@ -261,7 +829,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6628",
+							"id": "6531",
 							"uri": "http://localhost:8080/api/auth/logout/",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/logout\/",
 							"method": "POST",
@@ -271,7 +839,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6626",
+							"id": "6529",
 							"uri": "http://localhost:8080/api/auth/refresh/",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/refresh\/",
 							"method": "POST",
@@ -281,7 +849,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6627",
+							"id": "6530",
 							"uri": "http://localhost:8080/api/auth/register/",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/register\/ ()({first_name,last_name,email,password,phone:{country_code,number}})",
 							"method": "POST",
@@ -289,16 +857,506 @@
 							"attack": "",
 							"evidence": "500",
 							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://localhost:8080/api/debt-between-users",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6539",
+							"uri": "http://localhost:8080/api/debt-between-users/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/ ()({purpose,description,currency,amount,my_role,target_user_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "32",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/accept-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/accept-debt",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6532",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/accept-debt/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/accept-debt\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/decline-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/decline-debt",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6533",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/decline-debt/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/decline-debt\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/reject-payment",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/reject-payment",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6534",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/reject-payment/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/reject-payment\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "29",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/report-payment",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/report-payment",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6535",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/report-payment/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/report-payment\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "28",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/resend-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/resend-debt",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6538",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/resend-debt/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/resend-debt\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "27",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/verify-payment",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/verify-payment",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6536",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/verify-payment/",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/verify-payment\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://localhost:8080/api/friends/receiverId",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/receiverId",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6541",
+							"uri": "http://localhost:8080/api/friends/receiverId/",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/receiverId\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "10",
+							"uri": "http://localhost:8080/api/groups",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups ()({name,description,members:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6546",
+							"uri": "http://localhost:8080/api/groups/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/ ()({name,description,members:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://localhost:8080/api/groups/group-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6543",
+							"uri": "http://localhost:8080/api/groups/group-debt/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/group-debt\/ ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://localhost:8080/api/groups/groupId/members",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members ()({new_member_ids:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6540",
+							"uri": "http://localhost:8080/api/groups/groupId/members/",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members\/ ()({new_member_ids:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "528",
+							"uri": "http://localhost:8080/api/quick-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6554",
+							"uri": "http://localhost:8080/api/quick-debt/",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/ ()({purpose,description,currency,amount,my_role,target_user_name})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/settle",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6545",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/settle/",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://localhost:8080/api/users/upload-picture",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture ()({picture})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
+						},
+						{
+							"id": "6553",
+							"uri": "http://localhost:8080/api/users/upload-picture/",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture\/ ()({picture})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "500",
+							"otherinfo": ""
 						}
 					],
-					"count": "18",
+					"count": "97",
 					"systemic": false,
 					"solution": "",
 					"otherinfo": "",
 					"reference": "",
 					"cweid": "388",
 					"wascid": "20",
-					"sourceid": "500"
+					"sourceid": "54"
+				},
+				{
+					"pluginid": "90022",
+					"alertRef": "90022",
+					"alert": "Application Error Disclosure",
+					"name": "Application Error Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
+					"instances":[ 
+						{
+							"id": "74",
+							"uri": "http://localhost:8080/api/debt-between-users?limit=10&cursor=cursor&role=role&status=status",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users (cursor,limit,role,status)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "41",
+							"uri": "http://localhost:8080/api/groups?limit=5&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups (cursor,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "56",
+							"uri": "http://localhost:8080/api/groups/groupId/members?limit=10&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members (cursor,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://localhost:8080/api/quick-debt?limit=10&cursor=cursor&role=role",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt (cursor,limit,role)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "77",
+							"uri": "http://localhost:8080/api/debt-between-users",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "78",
+							"uri": "http://localhost:8080/api/debt-between-users/debtId/verify-payment",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/verify-payment",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "71",
+							"uri": "http://localhost:8080/api/friends/receiverId",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/receiverId",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "53",
+							"uri": "http://localhost:8080/api/groups",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups ()({name,description,members:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "66",
+							"uri": "http://localhost:8080/api/groups/group-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "63",
+							"uri": "http://localhost:8080/api/groups/groupId/members",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members ()({new_member_ids:[]})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "44",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/settle",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://localhost:8080/api/users/upload-picture",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture ()({picture})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						}
+					],
+					"count": "12",
+					"systemic": false,
+					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "550",
+					"wascid": "13",
+					"sourceid": "21"
+				},
+				{
+					"pluginid": "10054",
+					"alertRef": "10054-1",
+					"alert": "Cookie without SameSite Attribute",
+					"name": "Cookie without SameSite Attribute",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a 'cross-site' request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.</p>",
+					"instances":[ 
+						{
+							"id": "42",
+							"uri": "http://localhost:8080/api/groups?limit=5&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups (cursor,limit)",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "Set-Cookie: JSESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://localhost:8080/api/quick-debt?limit=10&cursor=cursor&role=role",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt (cursor,limit,role)",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "Set-Cookie: JSESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://localhost:8080/api/v3/api-docs",
+							"nodeName": "http:\/\/localhost:8080\/api\/v3\/api-docs",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "Set-Cookie: JSESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://localhost:8080/api/quick-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "Set-Cookie: JSESSIONID",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://localhost:8080/api/users/upload-picture",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture ()({picture})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "Set-Cookie: JSESSIONID",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site</p>",
+					"cweid": "1275",
+					"wascid": "13",
+					"sourceid": "12"
 				},
 				{
 					"pluginid": "90004",
@@ -311,7 +1369,17 @@
 					"desc": "<p>Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.</p>",
 					"instances":[ 
 						{
-							"id": "54",
+							"id": "84",
+							"uri": "http://localhost:8080/api/profile",
+							"nodeName": "http:\/\/localhost:8080\/api\/profile",
+							"method": "GET",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "82",
 							"uri": "http://localhost:8080/api/users/count",
 							"nodeName": "http:\/\/localhost:8080\/api\/users\/count",
 							"method": "GET",
@@ -321,7 +1389,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "1",
+							"id": "6",
 							"uri": "http://localhost:8080/api/v3/api-docs",
 							"nodeName": "http:\/\/localhost:8080\/api\/v3\/api-docs",
 							"method": "GET",
@@ -329,16 +1397,66 @@
 							"attack": "",
 							"evidence": "",
 							"otherinfo": ""
+						},
+						{
+							"id": "81",
+							"uri": "http://localhost:8080/api/users",
+							"nodeName": "http:\/\/localhost:8080\/api\/users ()({first_name,last_name})",
+							"method": "PATCH",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "79",
+							"uri": "http://localhost:8080/api/auth/logout",
+							"nodeName": "http:\/\/localhost:8080\/api\/auth\/logout",
+							"method": "POST",
+							"param": "Cross-Origin-Resource-Policy",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
 						}
 					],
-					"count": "2",
-					"systemic": false,
+					"count": "5",
+					"systemic": true,
 					"solution": "<p>Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to 'same-origin' for all web pages.</p><p>'same-site' is considered as less secured and should be avoided.</p><p>If resources must be shared, set the header to 'cross-origin'.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).</p>",
 					"otherinfo": "",
 					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy</p>",
 					"cweid": "693",
 					"wascid": "14",
-					"sourceid": "44"
+					"sourceid": "45"
+				},
+				{
+					"pluginid": "10096",
+					"alertRef": "10096",
+					"alert": "Timestamp Disclosure - Unix",
+					"name": "Timestamp Disclosure - Unix",
+					"riskcode": "1",
+					"confidence": "1",
+					"riskdesc": "Low (Low)",
+					"desc": "<p>A timestamp was disclosed by the application/web server. - Unix</p>",
+					"instances":[ 
+						{
+							"id": "83",
+							"uri": "http://localhost:8080/api/profile",
+							"nodeName": "http:\/\/localhost:8080\/api\/profile",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "1796606739",
+							"otherinfo": "1796606739, which evaluates to: 2026-12-07 01:25:39."
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.</p>",
+					"otherinfo": "<p>1796606739, which evaluates to: 2026-12-07 01:25:39.</p>",
+					"reference": "<p>https://cwe.mitre.org/data/definitions/200.html</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "45"
 				},
 				{
 					"pluginid": "100001",
@@ -351,7 +1469,7 @@
 					"desc": "<p>A Content-Type of text/html was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
 					"instances":[ 
 						{
-							"id": "425",
+							"id": "444",
 							"uri": "http://localhost:8080",
 							"nodeName": "http:\/\/localhost:8080",
 							"method": "GET",
@@ -361,7 +1479,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6651",
+							"id": "6551",
 							"uri": "http://localhost:8080/",
 							"nodeName": "http:\/\/localhost:8080\/",
 							"method": "GET",
@@ -371,9 +1489,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "52",
-							"uri": "http://localhost:8080/2186486018196607115",
-							"nodeName": "http:\/\/localhost:8080\/2186486018196607115",
+							"id": "90",
+							"uri": "http://localhost:8080/3311714301909804165",
+							"nodeName": "http:\/\/localhost:8080\/3311714301909804165",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -381,7 +1499,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4942",
+							"id": "85",
+							"uri": "http://localhost:8080/api/friends/qr",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/qr",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "image/jpeg",
+							"otherinfo": ""
+						},
+						{
+							"id": "4875",
 							"uri": "http://localhost:8080/computeMetadata/v1/",
 							"nodeName": "http:\/\/localhost:8080\/computeMetadata\/v1\/ ()({email,password})",
 							"method": "POST",
@@ -391,7 +1519,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4938",
+							"id": "4871",
 							"uri": "http://localhost:8080/latest/meta-data/",
 							"nodeName": "http:\/\/localhost:8080\/latest\/meta-data\/ ()({email,password})",
 							"method": "POST",
@@ -401,7 +1529,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4961",
+							"id": "4899",
 							"uri": "http://localhost:8080/metadata/instance",
 							"nodeName": "http:\/\/localhost:8080\/metadata\/instance ()({email,password})",
 							"method": "POST",
@@ -411,7 +1539,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4965",
+							"id": "4903",
 							"uri": "http://localhost:8080/metadata/v1",
 							"nodeName": "http:\/\/localhost:8080\/metadata\/v1 ()({email,password})",
 							"method": "POST",
@@ -421,7 +1549,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4947",
+							"id": "4881",
 							"uri": "http://localhost:8080/opc/v1/instance/",
 							"nodeName": "http:\/\/localhost:8080\/opc\/v1\/instance\/ ()({email,password})",
 							"method": "POST",
@@ -431,7 +1559,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4952",
+							"id": "4887",
 							"uri": "http://localhost:8080/opc/v2/instance/",
 							"nodeName": "http:\/\/localhost:8080\/opc\/v2\/instance\/ ()({email,password})",
 							"method": "POST",
@@ -441,7 +1569,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4967",
+							"id": "4910",
 							"uri": "http://localhost:8080/openstack/latest/meta_data.json",
 							"nodeName": "http:\/\/localhost:8080\/openstack\/latest\/meta_data.json ()({email,password})",
 							"method": "POST",
@@ -451,14 +1579,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "10",
+					"count": "11",
 					"systemic": false,
 					"solution": "",
 					"otherinfo": "",
 					"reference": "",
 					"cweid": "-1",
 					"wascid": "-1",
-					"sourceid": "441"
+					"sourceid": "419"
 				},
 				{
 					"pluginid": "100000",
@@ -468,30 +1596,10 @@
 					"riskcode": "0",
 					"confidence": "3",
 					"riskdesc": "Informational (High)",
-					"desc": "<p>A response code of 401 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"desc": "<p>A response code of 404 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
 					"instances":[ 
 						{
-							"id": "49",
-							"uri": "http://localhost:8080/api/friends/friendId",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/friendId",
-							"method": "DELETE",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6638",
-							"uri": "http://localhost:8080/api/friends/friendId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/friendId\/",
-							"method": "DELETE",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "424",
+							"id": "440",
 							"uri": "http://localhost:8080",
 							"nodeName": "http:\/\/localhost:8080",
 							"method": "GET",
@@ -501,7 +1609,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6650",
+							"id": "6550",
 							"uri": "http://localhost:8080/",
 							"nodeName": "http:\/\/localhost:8080\/",
 							"method": "GET",
@@ -511,9 +1619,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "51",
-							"uri": "http://localhost:8080/2186486018196607115",
-							"nodeName": "http:\/\/localhost:8080\/2186486018196607115",
+							"id": "89",
+							"uri": "http://localhost:8080/3311714301909804165",
+							"nodeName": "http:\/\/localhost:8080\/3311714301909804165",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -521,99 +1629,9 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "6652",
-							"uri": "http://localhost:8080/api/",
-							"nodeName": "http:\/\/localhost:8080\/api\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "53",
-							"uri": "http://localhost:8080/api/7338904670041633588",
-							"nodeName": "http:\/\/localhost:8080\/api\/7338904670041633588",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "487",
-							"uri": "http://localhost:8080/api/debt-between-users",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "12",
-							"uri": "http://localhost:8080/api/debt-between-users?limit=10&cursor=cursor&role=role&status=status",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users (cursor,limit,role,status)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6655",
-							"uri": "http://localhost:8080/api/debt-between-users/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "56",
-							"uri": "http://localhost:8080/api/debt-between-users/383360435817330426",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/383360435817330426",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "34",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6657",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "57",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/1699403469596222177",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/1699403469596222177",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "60",
-							"uri": "http://localhost:8080/api/files/image/profile/4870997484738624481",
-							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/profile\/4870997484738624481",
+							"id": "97",
+							"uri": "http://localhost:8080/api/files/image/profile/2652660655617606599",
+							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/profile\/2652660655617606599",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -621,7 +1639,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "48",
+							"id": "87",
 							"uri": "http://localhost:8080/api/files/image/profile/filename",
 							"nodeName": "http:\/\/localhost:8080\/api\/files\/image\/profile\/filename",
 							"method": "GET",
@@ -631,57 +1649,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "509",
-							"uri": "http://localhost:8080/api/friends",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "43",
-							"uri": "http://localhost:8080/api/friends?limit=10&cursor=cursor",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends (cursor,limit)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6665",
-							"uri": "http://localhost:8080/api/friends/",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "61",
-							"uri": "http://localhost:8080/api/friends/4909967745181549146",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/4909967745181549146",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "47",
-							"uri": "http://localhost:8080/api/friends/qr",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/qr",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6667",
+							"id": "6573",
 							"uri": "http://localhost:8080/api/friends/qr/",
 							"nodeName": "http:\/\/localhost:8080\/api\/friends\/qr\/",
 							"method": "GET",
@@ -691,397 +1659,27 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "46",
-							"uri": "http://localhost:8080/api/friends/search?field=NAME&query=ZAP&limit=10",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search (field,limit,query)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6671",
-							"uri": "http://localhost:8080/api/friends/search/",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/search\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "544",
-							"uri": "http://localhost:8080/api/groups",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6",
-							"uri": "http://localhost:8080/api/groups?limit=5&cursor=cursor",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups (cursor,limit)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6672",
-							"uri": "http://localhost:8080/api/groups/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "62",
-							"uri": "http://localhost:8080/api/groups/3057255601634141883",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/3057255601634141883",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "31",
-							"uri": "http://localhost:8080/api/groups/groupId",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6673",
-							"uri": "http://localhost:8080/api/groups/groupId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "63",
-							"uri": "http://localhost:8080/api/groups/groupId/1767613745982332317",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/1767613745982332317",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "41",
-							"uri": "http://localhost:8080/api/groups/groupId/debts?limit=10&cursor=cursor&role=role&status=status",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/debts (cursor,limit,role,status)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6674",
-							"uri": "http://localhost:8080/api/groups/groupId/debts/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/debts\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "8",
-							"uri": "http://localhost:8080/api/groups/groupId/members?limit=10&cursor=cursor",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members (cursor,limit)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6676",
-							"uri": "http://localhost:8080/api/groups/groupId/members/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "40",
-							"uri": "http://localhost:8080/api/profile",
-							"nodeName": "http:\/\/localhost:8080\/api\/profile",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6678",
-							"uri": "http://localhost:8080/api/profile/",
-							"nodeName": "http:\/\/localhost:8080\/api\/profile\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "600",
-							"uri": "http://localhost:8080/api/quick-debt",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "3",
-							"uri": "http://localhost:8080/api/quick-debt?limit=10&cursor=cursor&role=role",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt (cursor,limit,role)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6680",
-							"uri": "http://localhost:8080/api/quick-debt/",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "64",
-							"uri": "http://localhost:8080/api/quick-debt/4106687615080932646",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/4106687615080932646",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "27",
-							"uri": "http://localhost:8080/api/quick-debt/debtId",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6679",
-							"uri": "http://localhost:8080/api/quick-debt/debtId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "65",
-							"uri": "http://localhost:8080/api/quick-debt/debtId/115391162674277980",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/115391162674277980",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "678",
-							"uri": "http://localhost:8080/api/users",
-							"nodeName": "http:\/\/localhost:8080\/api\/users",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6685",
-							"uri": "http://localhost:8080/api/users/",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "66",
-							"uri": "http://localhost:8080/api/users/1336892727478497",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/1336892727478497",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6683",
-							"uri": "http://localhost:8080/api/users/count/",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/count\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "37",
+							"id": "52",
 							"uri": "http://localhost:8080/api/users/picture",
 							"nodeName": "http:\/\/localhost:8080\/api\/users\/picture",
 							"method": "GET",
 							"param": "",
 							"attack": "",
-							"evidence": "401",
+							"evidence": "404",
 							"otherinfo": ""
 						},
 						{
-							"id": "6686",
-							"uri": "http://localhost:8080/api/users/picture/",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/picture\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "681",
-							"uri": "http://localhost:8080/api/v3",
-							"nodeName": "http:\/\/localhost:8080\/api\/v3",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6687",
-							"uri": "http://localhost:8080/api/v3/",
-							"nodeName": "http:\/\/localhost:8080\/api\/v3\/",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "67",
-							"uri": "http://localhost:8080/api/v3/4419333578028880010",
-							"nodeName": "http:\/\/localhost:8080\/api\/v3\/4419333578028880010",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "36",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId ()({new_purpose,new_description,new_currency,new_amount})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6634",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/ ()({new_purpose,new_description,new_currency,new_amount})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "32",
-							"uri": "http://localhost:8080/api/groups/groupId",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId ()({name,description})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6641",
-							"uri": "http://localhost:8080/api/groups/groupId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/ ()({name,description})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "29",
-							"uri": "http://localhost:8080/api/quick-debt/debtId",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId ()({new_purpose,new_description,new_currency,new_amount})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6644",
-							"uri": "http://localhost:8080/api/quick-debt/debtId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/ ()({new_purpose,new_description,new_currency,new_amount})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "25",
+							"id": "445",
 							"uri": "http://localhost:8080/api/users",
 							"nodeName": "http:\/\/localhost:8080\/api\/users ()({first_name,last_name})",
 							"method": "PATCH",
 							"param": "",
 							"attack": "",
-							"evidence": "401",
+							"evidence": "400",
 							"otherinfo": ""
 						},
 						{
-							"id": "6647",
-							"uri": "http://localhost:8080/api/users/",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/ ()({first_name,last_name})",
-							"method": "PATCH",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "23",
+							"id": "35",
 							"uri": "http://localhost:8080/api/auth/login",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/login ()({email,password})",
 							"method": "POST",
@@ -1091,17 +1689,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "22",
-							"uri": "http://localhost:8080/api/auth/logout",
-							"nodeName": "http:\/\/localhost:8080\/api\/auth\/logout",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "21",
+							"id": "34",
 							"uri": "http://localhost:8080/api/auth/refresh",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/refresh",
 							"method": "POST",
@@ -1111,7 +1699,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "20",
+							"id": "33",
 							"uri": "http://localhost:8080/api/auth/register",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/register ()({first_name,last_name,email,password,phone:{country_code,number}})",
 							"method": "POST",
@@ -1121,287 +1709,17 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "13",
-							"uri": "http://localhost:8080/api/debt-between-users",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6636",
-							"uri": "http://localhost:8080/api/debt-between-users/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/ ()({purpose,description,currency,amount,my_role,target_user_id})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "19",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/accept-debt",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/accept-debt",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6629",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/accept-debt/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/accept-debt\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "18",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/decline-debt",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/decline-debt",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6630",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/decline-debt/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/decline-debt\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "17",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/reject-payment",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/reject-payment",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6632",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/reject-payment/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/reject-payment\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "16",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/report-payment",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/report-payment",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6631",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/report-payment/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/report-payment\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "15",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/resend-debt",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/resend-debt",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6635",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/resend-debt/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/resend-debt\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "14",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/verify-payment",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/verify-payment",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6633",
-							"uri": "http://localhost:8080/api/debt-between-users/debtId/verify-payment/",
-							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users\/debtId\/verify-payment\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "11",
-							"uri": "http://localhost:8080/api/friends/receiverId",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/receiverId",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6637",
-							"uri": "http://localhost:8080/api/friends/receiverId/",
-							"nodeName": "http:\/\/localhost:8080\/api\/friends\/receiverId\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "7",
-							"uri": "http://localhost:8080/api/groups",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups ()({name,description,members:[]})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6642",
-							"uri": "http://localhost:8080/api/groups/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/ ()({name,description,members:[]})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "10",
-							"uri": "http://localhost:8080/api/groups/group-debt",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6640",
-							"uri": "http://localhost:8080/api/groups/group-debt/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/group-debt\/ ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "9",
-							"uri": "http://localhost:8080/api/groups/groupId/members",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members ()({new_member_ids:[]})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6639",
-							"uri": "http://localhost:8080/api/groups/groupId/members/",
-							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members\/ ()({new_member_ids:[]})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
 							"id": "4",
 							"uri": "http://localhost:8080/api/quick-debt",
 							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})",
 							"method": "POST",
 							"param": "",
 							"attack": "",
-							"evidence": "401",
+							"evidence": "400",
 							"otherinfo": ""
 						},
 						{
-							"id": "6645",
-							"uri": "http://localhost:8080/api/quick-debt/",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/ ()({purpose,description,currency,amount,my_role,target_user_name})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "5",
-							"uri": "http://localhost:8080/api/quick-debt/debtId/settle",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6643",
-							"uri": "http://localhost:8080/api/quick-debt/debtId/settle/",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle\/",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "2",
-							"uri": "http://localhost:8080/api/users/upload-picture",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture ()({picture})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "6648",
-							"uri": "http://localhost:8080/api/users/upload-picture/",
-							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture\/ ()({picture})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "401",
-							"otherinfo": ""
-						},
-						{
-							"id": "4941",
+							"id": "4874",
 							"uri": "http://localhost:8080/computeMetadata/v1/",
 							"nodeName": "http:\/\/localhost:8080\/computeMetadata\/v1\/ ()({email,password})",
 							"method": "POST",
@@ -1411,7 +1729,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4937",
+							"id": "4870",
 							"uri": "http://localhost:8080/latest/meta-data/",
 							"nodeName": "http:\/\/localhost:8080\/latest\/meta-data\/ ()({email,password})",
 							"method": "POST",
@@ -1421,7 +1739,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4960",
+							"id": "4898",
 							"uri": "http://localhost:8080/metadata/instance",
 							"nodeName": "http:\/\/localhost:8080\/metadata\/instance ()({email,password})",
 							"method": "POST",
@@ -1431,7 +1749,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4964",
+							"id": "4902",
 							"uri": "http://localhost:8080/metadata/v1",
 							"nodeName": "http:\/\/localhost:8080\/metadata\/v1 ()({email,password})",
 							"method": "POST",
@@ -1441,7 +1759,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4945",
+							"id": "4880",
 							"uri": "http://localhost:8080/opc/v1/instance/",
 							"nodeName": "http:\/\/localhost:8080\/opc\/v1\/instance\/ ()({email,password})",
 							"method": "POST",
@@ -1451,7 +1769,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4951",
+							"id": "4886",
 							"uri": "http://localhost:8080/opc/v2/instance/",
 							"nodeName": "http:\/\/localhost:8080\/opc\/v2\/instance\/ ()({email,password})",
 							"method": "POST",
@@ -1461,7 +1779,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "4966",
+							"id": "4907",
 							"uri": "http://localhost:8080/openstack/latest/meta_data.json",
 							"nodeName": "http:\/\/localhost:8080\/openstack\/latest\/meta_data.json ()({email,password})",
 							"method": "POST",
@@ -1471,14 +1789,14 @@
 							"otherinfo": ""
 						}
 					],
-					"count": "100",
+					"count": "19",
 					"systemic": false,
 					"solution": "",
 					"otherinfo": "",
 					"reference": "",
 					"cweid": "388",
 					"wascid": "20",
-					"sourceid": "54"
+					"sourceid": "419"
 				},
 				{
 					"pluginid": "10111",
@@ -1491,7 +1809,7 @@
 					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
 					"instances":[ 
 						{
-							"id": "50",
+							"id": "80",
 							"uri": "http://localhost:8080/api/auth/login",
 							"nodeName": "http:\/\/localhost:8080\/api\/auth\/login ()({email,password})",
 							"method": "POST",
@@ -1521,7 +1839,17 @@
 					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
 					"instances":[ 
 						{
-							"id": "26",
+							"id": "43",
+							"uri": "http://localhost:8080/api/groups?limit=5&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups (cursor,limit)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "no-store",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
 							"uri": "http://localhost:8080/api/quick-debt?limit=10&cursor=cursor&role=role",
 							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt (cursor,limit,role)",
 							"method": "GET",
@@ -1531,7 +1859,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "0",
+							"id": "5",
 							"uri": "http://localhost:8080/api/v3/api-docs",
 							"nodeName": "http:\/\/localhost:8080\/api\/v3\/api-docs",
 							"method": "GET",
@@ -1541,7 +1869,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "30",
+							"id": "26",
 							"uri": "http://localhost:8080/api/quick-debt",
 							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})",
 							"method": "POST",
@@ -1551,17 +1879,7 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "28",
-							"uri": "http://localhost:8080/api/quick-debt/debtId/settle",
-							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "no-store",
-							"otherinfo": ""
-						},
-						{
-							"id": "24",
+							"id": "14",
 							"uri": "http://localhost:8080/api/users/upload-picture",
 							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture ()({picture})",
 							"method": "POST",
@@ -1578,7 +1896,147 @@
 					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
 					"cweid": "524",
 					"wascid": "13",
-					"sourceid": "7"
+					"sourceid": "12"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "70",
+							"uri": "http://localhost:8080/api/debt-between-users?limit=10&cursor=cursor&role=role&status=status",
+							"nodeName": "http:\/\/localhost:8080\/api\/debt-between-users (cursor,limit,role,status)",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "38",
+							"uri": "http://localhost:8080/api/groups?limit=5&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups (cursor,limit)",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "51",
+							"uri": "http://localhost:8080/api/groups/groupId/members?limit=10&cursor=cursor",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members (cursor,limit)",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "16",
+							"uri": "http://localhost:8080/api/quick-debt?limit=10&cursor=cursor&role=role",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt (cursor,limit,role)",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "0",
+							"uri": "http://localhost:8080/api/v3/api-docs",
+							"nodeName": "http:\/\/localhost:8080\/api\/v3\/api-docs",
+							"method": "GET",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "69",
+							"uri": "http://localhost:8080/api/friends/receiverId",
+							"nodeName": "http:\/\/localhost:8080\/api\/friends\/receiverId",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "47",
+							"uri": "http://localhost:8080/api/groups",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups ()({name,description,members:[]})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "61",
+							"uri": "http://localhost:8080/api/groups/group-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "59",
+							"uri": "http://localhost:8080/api/groups/groupId/members",
+							"nodeName": "http:\/\/localhost:8080\/api\/groups\/groupId\/members ()({new_member_ids:[]})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "18",
+							"uri": "http://localhost:8080/api/quick-debt",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "36",
+							"uri": "http://localhost:8080/api/quick-debt/debtId/settle",
+							"nodeName": "http:\/\/localhost:8080\/api\/quick-debt\/debtId\/settle",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						},
+						{
+							"id": "8",
+							"uri": "http://localhost:8080/api/users/upload-picture",
+							"nodeName": "http:\/\/localhost:8080\/api\/users\/upload-picture ()({picture})",
+							"method": "POST",
+							"param": "JSESSIONID",
+							"attack": "",
+							"evidence": "JSESSIONID",
+							"otherinfo": "cookie:JSESSIONID"
+						}
+					],
+					"count": "12",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>cookie:JSESSIONID</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "21"
 				}
 			]
 		}

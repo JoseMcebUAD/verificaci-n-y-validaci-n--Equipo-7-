@@ -1,8 +1,64 @@
 <?xml version="1.0"?>
-<OWASPZAPReport programName="ZAP" version="2.17.1" generated="Mon, 7 Dec 2026 01:13:00" created="2026-12-07T01:13:00.464900207Z">
+<OWASPZAPReport programName="ZAP" version="2.17.1" generated="Mon, 7 Dec 2026 01:28:27" created="2026-12-07T01:28:27.386278904Z">
 	
 		<site name="http://localhost:8080" host="localhost" port="8080" ssl="false">
 			<alerts>
+				
+					<alertitem>
+						<pluginid>30001</pluginid>
+						<alertRef>30001</alertRef>
+						<alert>Buffer Overflow</alert>
+						<name>Buffer Overflow</name>
+						<riskcode>2</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Medium (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;Buffer overflow errors are characterized by the overwriting of memory spaces of the background web process, which should have never been modified intentionally or unintentionally. Overwriting values of the IP (Instruction Pointer), BP (Base Pointer) and other registers causes exceptions, segmentation faults, and other process errors to occur. Usually these errors end execution of the application in an unexpected way.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/search?field=NAME&amp;query=ZAP&amp;limit=10</uri>
+									<nodeName>http://localhost:8080/api/friends/search (field,limit,query)</nodeName>
+									<method>GET</method>
+									<param>field</param>
+									<attack>bLOyYBVDwrjFMnPZWaZSQHJTWUAalAFfjwwCJfmpbVBskXtRJGxvnAUEErqxdfIwuDFdAVbZRcfVkadrilHMpVWvyireWmavPtJiKgaAihgmaXoCjPgmjkcuiHpdkawqPNoHUtIYLvnAlVBibiewxJMXGfcsAVOMVZZEjIFlDmkIpFHLOyfhAmRLpxcUcPVVZLuJimcNeLNvyHRMPHUqllDEJKmpMADIAcQELTSILhKOqXEmxAJANRtnhdXnEuapMkKycRyQNLZOnsWefIxomFqAYoWYdExytNXAlMKKJGPuoMQvovxWytKSkCUwQdfyrFhvNQJAQOWQbVLRZWYWfiPUOOayQZsgXBiUhqyVFuyMUgHeRmtKsbaawiuMSNabfyuCNHBmpCVdeGNFUQUjHNvQMYlkOAcMjuOrQvmSUMsqmbVEVvRbAaYluPLBaLuPbRNCBnoowqSAELWetNqrkjmmBaCOLFeSoObaOVlDSTChFtQAESMSOAqUrYdXfIgURSJvsPbiQnQEgCfodOXRUwbXgUVixcjGtOSFMhCOiTQmGMfsUbPUxcORgmIfhPVmwEAIimYopljoJhnFsgiDxnybvdIVtoOGREFhLmHFjACLcLWoxeltDnFRoXQYIHxrUwmWiGOaGWKKDIiHjFayyaRMrTPvSboFYyVBHmWTUXeOylXDbFqlVrfsFyDBHiemtbSXRoxNyBhSTUxyFEkIWDGKibZaJLYvgkmiHReRYxWngFtchxnQadBLVRkqPtbiiNUrINGgkmKtfjBACWgsBQHVxJMKfDedSsLgOLTohmdatrcuJUJxAoCDaiQpKHiIBTYfatXjfLDteJVWptqgtmsfTGrMMhULsDooZwBXajZTjxCfNDlOdpefmGoibhRtomCoaMhlgXksIJxfjKgBWrFlcpGYNUvHHnLRKlCBxXtJQgVEJfTDnXZQicdTMIZaQhDhrsYmKWbUerpgwSLHCYvlQrOncuqRUFZkGvpoQfRADCZUlsoCXssxjGdKHfabqIIKPJdPBenMisKbWojwrhrPcwegOAOSFjQcHnJJcfylQsgJylxLVnNEgNneTwNjuRgyxnfiudsFGGBGtOxtkxCMqgatfVqVUNSwGGnpULVtCnofLMaJxyDafkjdLuncUphTHjTbhuNpOEpBepAofNGhwinWIUDFoLQLiiGmRltHXrdSbHHgmqRstuJaJGSEiibiPWhmTdaqIfkqRioYkTgdUxknFtxTEfNrYMuxaCWqgTcuOcNoqrkkoqCBkgsYJvUZmsqItkpfCnnBbuFGewmqJKrgGvfTsLPHGfFPQJOPJanOgRuSjiuUXYRVenyOBtKCZYFxcrriexUhXrEZcYGPxZlpnWYCFvuTucwcdmuHYsGyOlbgsvjsTNtkVJrotXoLPxCONGssBeJJLqKdORGbeMHSRjnmmAZjjQvJAMIhgWmXRtZDxswABjsxWgyWJVQnZtYJwqJQZyfmlvnbdFCDbVSHGfiNidXyELHawDIbiDDdhJOXqVpppIegcCvWAGcqSADmRKmPMMtCCNYodLQSiggmRoCyGkOnTFCVnZhwxsXLLdykESMSmGueNoJNMARkEYCOeyDFFVyunvsrSnUJCYdxLBjFapDxXsiYostoKFEYLsIgZxOjYCJJOFeacPXPHCPewOeRutNdRwdRWCCHjieWYCkMyvVEyYNQiqhPbDytZVvbkwbnlvUbxtTTwBVyaIoAZMVOQQQjcYpmqRvLRJWxFfLWfvMATuQwJIKGBRIUfHyTbVayvwJjHcmiRokGpBAbwtKLlZWCCFkFbZwqImFIPnhfTXovyqnOpMdsDkVqRmdEbpKrxJpccyjikYneLJhDHEQMVafhKhuOWkcIYFiuNDToADQgqXMyNLBcsdrSVrShnZChEWiEqOcHFUkQsiyUFQBmnclUZbyxbUGTAkPCnJBtHxQLOwDTPBLXVvyLHyeYcnpKYabRFQhdouBWwKcLeKlSHhwuyMKbALYHJxEnCCgaHdOpcuLGnKkryAZgIOhuSiswriLTAXLjETUfkjJUSCESxBqWUrRuQRfBpJBwrHxWtOmmCxGpySmNQEwwSiso</attack>
+									<evidence>Connection: close</evidence>
+									<otherinfo>Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/search?field=NAME&amp;query=ZAP&amp;limit=10</uri>
+									<nodeName>http://localhost:8080/api/friends/search (field,limit,query)</nodeName>
+									<method>GET</method>
+									<param>limit</param>
+									<attack>pclVQMDVUkwjVOMOULUDYvqymxeJParTtSkqalBUpdnIrMMxwHAqEbFVGFkwhZKgFWeXDDSYLGQHmldfNHLyDHaNCeLLGskWrtKkMFfCrWsfBPIaFbdwRPDiODMXxrvWGesuEimhWBkCmnhjIHLxhfXLECMqlBcCPwKfxUhJfcJrtbAYwkdbUnBEKOcsbiEsWDtXgwXVOUpjvMuvAGRxatxGoZBdrwjXRSXIcccWiHyTNmMhApBIEVkFuvLypLeXUuwJIohOKEafTHiELbsuwFfJmKsnEthTbyXGBYoPJGGLlYubLClxetcadpwFyTACSTHAGqRwsjjJlEdmvscPOagBwIkqpTkEWSvjphWFJCHRorebFbfcxnIjFvcmbnFHNBJRdAXDjXHXerxVBTasJjLMMJNFThnBdPiuvEgnIFcpgDSndDrgZWPDgJiTjsClNnpYrboVphnhRTjkVqVnDFPHIOSiSEiDNwAlZRURoyfUqQhXQwOClPfiDpcrbuhJECuVJNInhfpDyAvnKZlqnjRAVscVEJSqCMoiwZZHZNniUYSiyOwQovBiUELJkqsKdxLUBKMWOfnSHAANEgDoYhDKEglUYmJKTtfvsBgKyZyxaRkVADpDrHENohgDMlKMLMMmMscVBMtbhanlLSBPILmsRSeALKeYOiSRxciBWHAHRFVxIXdiVmtPZqyQBlmMPDhCmvyfrOIyJimFEFcAXuAaJkkrRwMBFAMQCFyUNVVXepsZQbHIYjdngeHjrIkGpxIqrfrhVltTAgrAiICOqVEojFqqCKXXFsndqoNGyEyLsHjlmQaSSDOvxuNjUfGtrWyaLdAtjfNCkFMeVUqdRnvTCCdKEFXTDeeHRSOTmTJipmBtwtMmpdjTwyYtjQpnrkZEQDMafBXtUkYahBcdJLeHxaqCueZebWiWpfNQdixtYWoOjoLRNgYHXyYygtxXEcvUYsWpVBANbdxHxnOBAPEVFYnFqCeCyVTsNeZJIOpmwSqvUnceKVPXZEZQJjJMcuBLKkwEaOccmvLNEaApbLTUAfdFGhkIpLvcsBqOqtQwJsNWQwGPAdqsmgojnkETuOKEXWdpqrnYtoirwpRfWVVTtqZJwCGdTeRDgavPIAQyAGDJCKfQnVduxsFeiUwjIDuytMsyvkeyKpwBsoXcqLmGWZYrNgrPkdwETsTvQtLQTqjCTiZOHjwErMLkOrefnKdXtucFttMtbLGNGLrDFygTFtdmhoXQlEKhdjwMhmUsZfhOnKWaqyGpmBijBuxXKYLTWgJDZdQiyDgYBqshFiskdAuOlKWVTGZYrwajyhKnxOZwdAjTiPBPDPNcKIGCDjlBBFEFFeBtNQvTNeoWgTBQCPcPUaEKnkhBOWtFZfixMjDXqcKegBKpunUYSFbavQuuWVepEFGWhluqJwJVSSwTkuSJQMNlvUYbOZtoffhsWSAUhUZTVLcLCogiREIdXarSBJqdsOjTPqWvUqPYZfNjgdcvloqEaHDoJvyYJTGibTBwciPERjOCuPpDsyUrqIlAbiDeLlXiFjBlCNcrsYNQumcnTMESFLilwkvxsGZHSZTEWAnDsNntQvnZSTMmIAUJuXCyJVdBOIafZgMPEsMKowspNwAtUmbPfXjfGUANehbEEgjuAeaVsmoGQRVypoeAyvCTTBhWApEBFBoQybSFDGWPVsnPtQUIGAhMRGJkbuTpaklNpXGLNJHKHcdDalABYrvhcZXhiliHirXmBqJYgmhgNuWnnbHRullNpxmiowUlWKkJiYSIyGVDEREtXednVjUZWBloxQqQWgsOOjpkvSuoIZBNDcEDWbHLSZdXlvCveYGiLuCZkaaqcsmCuhdRgxCvDSEvFonFssRkkfOAkSEubMybcsdIJZbHWHecFWHOLZJEWjqtVnkKUhvvDJoltVkEisAqOfAaiMXTjCsJGRXlFqqIaxMiunjCTXIjEcIwoYEFeioSIChXmsDijBkDhpUTnUohYTqepSaVYDVTRasPiKaodOaAExucGQqrDpxxiQXYaVxPSNQDBPEsEOllCGaGMZRlKroygpwZgABgPGYAfpqmbeNamOYBEixHvVqxwfDB</attack>
+									<evidence>Connection: close</evidence>
+									<otherinfo>Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt</uri>
+									<nodeName>http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
+									<method>POST</method>
+									<param>amount</param>
+									<attack>welXhVrIIZOoookyIYHMxdNXYxKAGpfReCHVKUYFXwfQUNyYffIQqZQPrewlkZdPEnSrOFUQnOeCYKmAuFCVHeTAeiWrHbMofPKBJSkFjqXnsHFphpmkCFtLTyGLHkAvDBTDWGqihQAFeRGEjgTuXbBucDsbhxdKnEjuhgFocgYQPUhciLFCmawajnaUeTAblqCAUYvAUPfMTHhvTAJChStJftBrGmknFFYPQhaxOXYNkfdoWpiFOsyjfUfIqVfSLDaLFbVOesWAVuRrbPFyrgBFWljhclNJqMRUoRDMMXVsMBFDqsFLabwckQhVnjjBnfxkdJAbytQwDJJWvBxxexEaHEIAsNUgImGgdgBOGCRTchylgqoJfyjUENrtSdBhuCePyYSRvncPsEvGgFmIuumrgFhpQpkNLPscSUoufwqDbuPLVFwFqZmAdCdvPVAdyFnWOYCgWBfNuLOpaQLdnrHFtwLQHXDvqIxRFkoaeFuwwtYGdFhQPisHwlbHJBioABjJPhevQvyOrNlrUWIXCJyoaMgRCbnqEhbMlAZQqUBvijunOwIlQOhNsUFETfUCehMKsAqyJjlofpiTcMBaQGNEUlOqhprmWACSkSSExrKsLXVYggfCKIxPqQIMYiWteQaOdJTeXthEdKrZrYmfvVwaCKOwCFaVFbUasbPiSDquvYPTNBtgtwbXGEZDhoKvWGiyasNefcHKnBeDUjRYOBHmufUjsoMQrgBhmAaQCMXETyIPKrHMtuxTLihXNoRfewSwhkuFdprRfOONsfmUwGTYfjfSHdooPdOsxgnjyFfGbPuICJuDUiTWDGLZpUYIZnmlXBvRceBqENOrmLWsFqKAcJlcNkMFkUCGxDUEMmQKQbZTtulrjBmXDUHSGdoNsJpYRJhxtMpaKRTyOTvScLLaThDtkBIkJnKfdrEuRDNLIAYFkKBQbeZnhaYUiFUXwYykMIAqXXtDAbqYqaYuyrVDsrOIQbMSZcNMXdpQubvpXHKZhPrxflabErdeybjUlCRFwjCtySAewavDsFmsuZUZvBREtjqCHPNPaHZVKlQPnYrRQbcWoymWwKihjYTOhcWkchHreGeVcFURqRZSGrfyHrWIWPfTayYhjmhVnwvKZJJQminvmQOVHAywsKRCFcTEVpksxtwDpIlvLvVBsfZcejoqDTqskQZOVPtIJRLGbnIvUgdSuvsllPYQMuZMZoqpdjQavamHPGtJXjLOJAYKqljrpxMGscTNXuLyAYiTncyXMxXPmQnYxHBtBKXhKMkAMdrmayXGYfwPbsqvPmMrmpoFdrBWhabndyDNxhbmLhycUbOIgQKPbSWeOxGWjqgPpOgbaJAwJjUkyAATSkgpjOGLOXTLvKTGRKpMaDvnEdnfpyqtwbSAOdiyaFwCbQbQYEWvpEnwTRBpvFHFQbEnIdINCXefbRJUhfOkcILDVXnGunlmKuyjvlaMxFcXuciMeiHrZTqfVarQSwYbbcbMfNcjNNRmCUqcXDBPnOvvRCinWKvBaxefwqKrNZxOdyRJNYSgopDgyYplUEfwIDEytcLCiIVbqWmLJMPrjapMgdZpYtUYGUyvnnYjDEEceuyIMLDAhGvyGmJmaGQxNvwdTvdmwRaAJQDAFrQmBXVGCMbCGQXxJSdDbjsNimDLpbICsbKMObIRArgUjfsWEFPWitXFahUpJDecxZnexAoXmYhgoIgPBCmqvvSPdsKXkIlBKogZlZuasnMttGKENYAHkcLgLoApJWPZkvfUHbPLjEPedKlQcUbfMMKZRagBpMBCFgsEUKkOWkVeevNVDApivKDXUvlpPuALHTDRKMgyxeaFRogCsLqyfuctFfJufyekoeVCPedPnGyeOliFwAlgXrfWjptjNdbyDApBBTLSSTfqlsYtLYUrgqUNFiRxivPntcTdmbAtuAwYxXgQbBZvxRVPcGYRXluAxdvPdKlNdZafPdTKSNReESXJjgHfxPHvNxKxfdWmEpHAfeTcarwtvYCUSmivOOCeNlbaxZHhKGaASdUQWougdlabPmnmIIZAgSqbkQNeTmaUnpUtaGCDweOAdJBvGpmlLVsqaIPuglpqPLxY</attack>
+									<evidence>Connection: close</evidence>
+									<otherinfo>Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>3</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Rewrite the background program using proper return length checking. This will require a recompile of the background executable.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://community.owasp.org/attacks/Buffer_overflow_attack&lt;/p&gt;</reference>
+						<cweid>120</cweid>
+						<wascid>7</wascid>
+						<sourceid>6753</sourceid>
+					</alertitem>
+				
 				
 					<alertitem>
 						<pluginid>100000</pluginid>
@@ -15,6 +71,50 @@
 						<confidencedesc>High</confidencedesc>
 						<desc>&lt;p&gt;A response code of 500 was returned by the server.&lt;/p&gt;&lt;p&gt;This may indicate that the application is failing to handle unexpected input correctly.&lt;/p&gt;&lt;p&gt;Raised by the &apos;Alert on HTTP Response Code Error&apos; script&lt;/p&gt;</desc>
 						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/friendId</uri>
+									<nodeName>http://localhost:8080/api/friends/friendId</nodeName>
+									<method>DELETE</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/friendId/</uri>
+									<nodeName>http://localhost:8080/api/friends/friendId/</nodeName>
+									<method>DELETE</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/</uri>
+									<nodeName>http://localhost:8080/api/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/1098276707138435159</uri>
+									<nodeName>http://localhost:8080/api/1098276707138435159</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
 							
 								<instance>
 									<uri>http://localhost:8080/api/auth</uri>
@@ -39,8 +139,8 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/auth/1776434319018689258</uri>
-									<nodeName>http://localhost:8080/api/auth/1776434319018689258</nodeName>
+									<uri>http://localhost:8080/api/auth/3703964491529499836</uri>
+									<nodeName>http://localhost:8080/api/auth/3703964491529499836</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -52,6 +152,83 @@
 								<instance>
 									<uri>http://localhost:8080/api/auth/actuator/health</uri>
 									<nodeName>http://localhost:8080/api/auth/actuator/health</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users?limit=10&amp;cursor=cursor&amp;role=role&amp;status=status</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users (cursor,limit,role,status)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/5916192693416083221</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/5916192693416083221</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/1827517139620169704</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/1827517139620169704</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -83,8 +260,8 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/files/8760085867142012502</uri>
-									<nodeName>http://localhost:8080/api/files/8760085867142012502</nodeName>
+									<uri>http://localhost:8080/api/files/6649177553402080828</uri>
+									<nodeName>http://localhost:8080/api/files/6649177553402080828</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -116,8 +293,8 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/files/image/8331286008931967974</uri>
-									<nodeName>http://localhost:8080/api/files/image/8331286008931967974</nodeName>
+									<uri>http://localhost:8080/api/files/image/7899623017194670352</uri>
+									<nodeName>http://localhost:8080/api/files/image/7899623017194670352</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -160,9 +337,449 @@
 							
 							
 								<instance>
+									<uri>http://localhost:8080/api/friends?limit=10&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/friends (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/</uri>
+									<nodeName>http://localhost:8080/api/friends/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/4652547917814387595</uri>
+									<nodeName>http://localhost:8080/api/friends/4652547917814387595</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/search?field=NAME&amp;=&amp;limit=10</uri>
+									<nodeName>http://localhost:8080/api/friends/search (field,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/search?field=http%3A%2F%2Fwww.google.com%2F&amp;query=ZAP&amp;limit=10</uri>
+									<nodeName>http://localhost:8080/api/friends/search (field,limit,query)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/search?=&amp;query=ZAP&amp;limit=10</uri>
+									<nodeName>http://localhost:8080/api/friends/search (limit,query)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/search/</uri>
+									<nodeName>http://localhost:8080/api/friends/search/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups?limit=5&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/</uri>
+									<nodeName>http://localhost:8080/api/groups/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/7397501000809922148</uri>
+									<nodeName>http://localhost:8080/api/groups/7397501000809922148</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/1833323433531240541</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/1833323433531240541</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/debts?limit=10&amp;cursor=cursor&amp;role=role&amp;status=status</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/debts (cursor,limit,role,status)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/debts/</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/debts/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members?limit=10&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members/</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/profile/</uri>
+									<nodeName>http://localhost:8080/api/profile/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt</uri>
+									<nodeName>http://localhost:8080/api/quick-debt</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt?limit=10&amp;cursor=cursor&amp;role=role</uri>
+									<nodeName>http://localhost:8080/api/quick-debt (cursor,limit,role)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/5986159287494300311</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/5986159287494300311</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/4940581344902639658</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/4940581344902639658</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users</uri>
+									<nodeName>http://localhost:8080/api/users</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/</uri>
+									<nodeName>http://localhost:8080/api/users/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/1221845842531224580</uri>
+									<nodeName>http://localhost:8080/api/users/1221845842531224580</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/count/</uri>
+									<nodeName>http://localhost:8080/api/users/count/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/picture/</uri>
+									<nodeName>http://localhost:8080/api/users/picture/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/v3</uri>
+									<nodeName>http://localhost:8080/api/v3</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/v3/</uri>
+									<nodeName>http://localhost:8080/api/v3/</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/v3/4050810167045936295</uri>
+									<nodeName>http://localhost:8080/api/v3/4050810167045936295</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
 									<uri>http://localhost:8080/api/v3/api-docs/</uri>
 									<nodeName>http://localhost:8080/api/v3/api-docs/</nodeName>
 									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
+									<method>PATCH</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/ ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
+									<method>PATCH</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId ()({name,description})</nodeName>
+									<method>PATCH</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/ ()({name,description})</nodeName>
+									<method>PATCH</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
+									<method>PATCH</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/ ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
+									<method>PATCH</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/</uri>
+									<nodeName>http://localhost:8080/api/users/ ()({first_name,last_name})</nodeName>
+									<method>PATCH</method>
 									<param></param>
 									<attack></attack>
 									<evidence>500</evidence>
@@ -213,15 +830,556 @@
 									<otherinfo></otherinfo>
 								</instance>
 							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/ ()({purpose,description,currency,amount,my_role,target_user_id})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/accept-debt</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/accept-debt</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/accept-debt/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/accept-debt/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/decline-debt</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/decline-debt</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/decline-debt/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/decline-debt/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/reject-payment</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/reject-payment</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/reject-payment/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/reject-payment/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/report-payment</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/report-payment</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/report-payment/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/report-payment/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/resend-debt</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/resend-debt</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/resend-debt/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/resend-debt/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/verify-payment</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/verify-payment</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/verify-payment/</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/verify-payment/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/receiverId</uri>
+									<nodeName>http://localhost:8080/api/friends/receiverId</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/receiverId/</uri>
+									<nodeName>http://localhost:8080/api/friends/receiverId/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups</uri>
+									<nodeName>http://localhost:8080/api/groups ()({name,description,members:[]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/</uri>
+									<nodeName>http://localhost:8080/api/groups/ ()({name,description,members:[]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/group-debt</uri>
+									<nodeName>http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/group-debt/</uri>
+									<nodeName>http://localhost:8080/api/groups/group-debt/ ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members/</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members/ ()({new_member_ids:[]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt</uri>
+									<nodeName>http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/ ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/settle</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/settle/</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle/</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/upload-picture</uri>
+									<nodeName>http://localhost:8080/api/users/upload-picture ()({picture})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/upload-picture/</uri>
+									<nodeName>http://localhost:8080/api/users/upload-picture/ ()({picture})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
 						</instances>
-						<count>18</count>
+						<count>97</count>
 						<systemic>false</systemic>
 						<solution></solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>388</cweid>
 						<wascid>20</wascid>
-						<sourceid>500</sourceid>
+						<sourceid>54</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>90022</pluginid>
+						<alertRef>90022</alertRef>
+						<alert>Application Error Disclosure</alert>
+						<name>Application Error Disclosure</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users?limit=10&amp;cursor=cursor&amp;role=role&amp;status=status</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users (cursor,limit,role,status)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups?limit=5&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members?limit=10&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt?limit=10&amp;cursor=cursor&amp;role=role</uri>
+									<nodeName>http://localhost:8080/api/quick-debt (cursor,limit,role)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users/debtId/verify-payment</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users/debtId/verify-payment</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/receiverId</uri>
+									<nodeName>http://localhost:8080/api/friends/receiverId</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups</uri>
+									<nodeName>http://localhost:8080/api/groups ()({name,description,members:[]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/group-debt</uri>
+									<nodeName>http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/settle</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/upload-picture</uri>
+									<nodeName>http://localhost:8080/api/users/upload-picture ()({picture})</nodeName>
+									<method>POST</method>
+									<param></param>
+									<attack></attack>
+									<evidence>HTTP/1.1 500</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>12</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference></reference>
+						<cweid>550</cweid>
+						<wascid>13</wascid>
+						<sourceid>21</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10054</pluginid>
+						<alertRef>10054-1</alertRef>
+						<alert>Cookie without SameSite Attribute</alert>
+						<name>Cookie without SameSite Attribute</name>
+						<riskcode>1</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Low (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a &apos;cross-site&apos; request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups?limit=5&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>Set-Cookie: JSESSIONID</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt?limit=10&amp;cursor=cursor&amp;role=role</uri>
+									<nodeName>http://localhost:8080/api/quick-debt (cursor,limit,role)</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>Set-Cookie: JSESSIONID</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/v3/api-docs</uri>
+									<nodeName>http://localhost:8080/api/v3/api-docs</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>Set-Cookie: JSESSIONID</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt</uri>
+									<nodeName>http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>Set-Cookie: JSESSIONID</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/upload-picture</uri>
+									<nodeName>http://localhost:8080/api/users/upload-picture ()({picture})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>Set-Cookie: JSESSIONID</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+						</instances>
+						<count>5</count>
+						<systemic>true</systemic>
+						<solution>&lt;p&gt;Ensure that the SameSite attribute is set to either &apos;lax&apos; or ideally &apos;strict&apos; for all cookies.&lt;/p&gt;</solution>
+						<otherinfo></otherinfo>
+						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site&lt;/p&gt;</reference>
+						<cweid>1275</cweid>
+						<wascid>13</wascid>
+						<sourceid>12</sourceid>
 					</alertitem>
 				
 				
@@ -236,6 +1394,17 @@
 						<confidencedesc>Medium</confidencedesc>
 						<desc>&lt;p&gt;Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.&lt;/p&gt;</desc>
 						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/profile</uri>
+									<nodeName>http://localhost:8080/api/profile</nodeName>
+									<method>GET</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
 							
 								<instance>
 									<uri>http://localhost:8080/api/users/count</uri>
@@ -258,15 +1427,71 @@
 									<otherinfo></otherinfo>
 								</instance>
 							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users</uri>
+									<nodeName>http://localhost:8080/api/users ()({first_name,last_name})</nodeName>
+									<method>PATCH</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/auth/logout</uri>
+									<nodeName>http://localhost:8080/api/auth/logout</nodeName>
+									<method>POST</method>
+									<param>Cross-Origin-Resource-Policy</param>
+									<attack></attack>
+									<evidence></evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
 						</instances>
-						<count>2</count>
-						<systemic>false</systemic>
+						<count>5</count>
+						<systemic>true</systemic>
 						<solution>&lt;p&gt;Ensure that the application/web server sets the Cross-Origin-Resource-Policy header appropriately, and that it sets the Cross-Origin-Resource-Policy header to &apos;same-origin&apos; for all web pages.&lt;/p&gt;&lt;p&gt;&apos;same-site&apos; is considered as less secured and should be avoided.&lt;/p&gt;&lt;p&gt;If resources must be shared, set the header to &apos;cross-origin&apos;.&lt;/p&gt;&lt;p&gt;If possible, ensure that the end user uses a standards-compliant and modern web browser that supports the Cross-Origin-Resource-Policy header (https://caniuse.com/mdn-http_headers_cross-origin-resource-policy).&lt;/p&gt;</solution>
 						<otherinfo></otherinfo>
 						<reference>&lt;p&gt;https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy&lt;/p&gt;</reference>
 						<cweid>693</cweid>
 						<wascid>14</wascid>
-						<sourceid>44</sourceid>
+						<sourceid>45</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10096</pluginid>
+						<alertRef>10096</alertRef>
+						<alert>Timestamp Disclosure - Unix</alert>
+						<name>Timestamp Disclosure - Unix</name>
+						<riskcode>1</riskcode>
+						<confidence>1</confidence>
+						<riskdesc>Low (Low)</riskdesc>
+						<confidencedesc>Low</confidencedesc>
+						<desc>&lt;p&gt;A timestamp was disclosed by the application/web server. - Unix&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/profile</uri>
+									<nodeName>http://localhost:8080/api/profile</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>1796606739</evidence>
+									<otherinfo>1796606739, which evaluates to: 2026-12-07 01:25:39.</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>1</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;1796606739, which evaluates to: 2026-12-07 01:25:39.&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/200.html&lt;/p&gt;</reference>
+						<cweid>497</cweid>
+						<wascid>13</wascid>
+						<sourceid>45</sourceid>
 					</alertitem>
 				
 				
@@ -305,12 +1530,23 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/2186486018196607115</uri>
-									<nodeName>http://localhost:8080/2186486018196607115</nodeName>
+									<uri>http://localhost:8080/3311714301909804165</uri>
+									<nodeName>http://localhost:8080/3311714301909804165</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
 									<evidence>text/html</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/qr</uri>
+									<nodeName>http://localhost:8080/api/friends/qr</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>image/jpeg</evidence>
 									<otherinfo></otherinfo>
 								</instance>
 							
@@ -392,14 +1628,14 @@
 								</instance>
 							
 						</instances>
-						<count>10</count>
+						<count>11</count>
 						<systemic>false</systemic>
 						<solution></solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>-1</cweid>
 						<wascid>-1</wascid>
-						<sourceid>441</sourceid>
+						<sourceid>419</sourceid>
 					</alertitem>
 				
 				
@@ -412,30 +1648,8 @@
 						<confidence>3</confidence>
 						<riskdesc>Informational (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>&lt;p&gt;A response code of 401 was returned by the server.&lt;/p&gt;&lt;p&gt;This may indicate that the application is failing to handle unexpected input correctly.&lt;/p&gt;&lt;p&gt;Raised by the &apos;Alert on HTTP Response Code Error&apos; script&lt;/p&gt;</desc>
+						<desc>&lt;p&gt;A response code of 404 was returned by the server.&lt;/p&gt;&lt;p&gt;This may indicate that the application is failing to handle unexpected input correctly.&lt;/p&gt;&lt;p&gt;Raised by the &apos;Alert on HTTP Response Code Error&apos; script&lt;/p&gt;</desc>
 						<instances>
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/friendId</uri>
-									<nodeName>http://localhost:8080/api/friends/friendId</nodeName>
-									<method>DELETE</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/friendId/</uri>
-									<nodeName>http://localhost:8080/api/friends/friendId/</nodeName>
-									<method>DELETE</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
 							
 								<instance>
 									<uri>http://localhost:8080</uri>
@@ -460,8 +1674,8 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/2186486018196607115</uri>
-									<nodeName>http://localhost:8080/2186486018196607115</nodeName>
+									<uri>http://localhost:8080/3311714301909804165</uri>
+									<nodeName>http://localhost:8080/3311714301909804165</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -471,107 +1685,8 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/</uri>
-									<nodeName>http://localhost:8080/api/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/7338904670041633588</uri>
-									<nodeName>http://localhost:8080/api/7338904670041633588</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users?limit=10&amp;cursor=cursor&amp;role=role&amp;status=status</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users (cursor,limit,role,status)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/383360435817330426</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/383360435817330426</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/1699403469596222177</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/1699403469596222177</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/files/image/profile/4870997484738624481</uri>
-									<nodeName>http://localhost:8080/api/files/image/profile/4870997484738624481</nodeName>
+									<uri>http://localhost:8080/api/files/image/profile/2652660655617606599</uri>
+									<nodeName>http://localhost:8080/api/files/image/profile/2652660655617606599</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -592,349 +1707,8 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/friends</uri>
-									<nodeName>http://localhost:8080/api/friends</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends?limit=10&amp;cursor=cursor</uri>
-									<nodeName>http://localhost:8080/api/friends (cursor,limit)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/</uri>
-									<nodeName>http://localhost:8080/api/friends/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/4909967745181549146</uri>
-									<nodeName>http://localhost:8080/api/friends/4909967745181549146</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/qr</uri>
-									<nodeName>http://localhost:8080/api/friends/qr</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
 									<uri>http://localhost:8080/api/friends/qr/</uri>
 									<nodeName>http://localhost:8080/api/friends/qr/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/search?field=NAME&amp;query=ZAP&amp;limit=10</uri>
-									<nodeName>http://localhost:8080/api/friends/search (field,limit,query)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/search/</uri>
-									<nodeName>http://localhost:8080/api/friends/search/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups</uri>
-									<nodeName>http://localhost:8080/api/groups</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups?limit=5&amp;cursor=cursor</uri>
-									<nodeName>http://localhost:8080/api/groups (cursor,limit)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/</uri>
-									<nodeName>http://localhost:8080/api/groups/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/3057255601634141883</uri>
-									<nodeName>http://localhost:8080/api/groups/3057255601634141883</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/1767613745982332317</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/1767613745982332317</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/debts?limit=10&amp;cursor=cursor&amp;role=role&amp;status=status</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/debts (cursor,limit,role,status)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/debts/</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/debts/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/members?limit=10&amp;cursor=cursor</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/members (cursor,limit)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/members/</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/members/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/profile</uri>
-									<nodeName>http://localhost:8080/api/profile</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/profile/</uri>
-									<nodeName>http://localhost:8080/api/profile/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt</uri>
-									<nodeName>http://localhost:8080/api/quick-debt</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt?limit=10&amp;cursor=cursor&amp;role=role</uri>
-									<nodeName>http://localhost:8080/api/quick-debt (cursor,limit,role)</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/4106687615080932646</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/4106687615080932646</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId/</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId/115391162674277980</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId/115391162674277980</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users</uri>
-									<nodeName>http://localhost:8080/api/users</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/</uri>
-									<nodeName>http://localhost:8080/api/users/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/1336892727478497</uri>
-									<nodeName>http://localhost:8080/api/users/1336892727478497</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/count/</uri>
-									<nodeName>http://localhost:8080/api/users/count/</nodeName>
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
@@ -949,117 +1723,7 @@
 									<method>GET</method>
 									<param></param>
 									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/picture/</uri>
-									<nodeName>http://localhost:8080/api/users/picture/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/v3</uri>
-									<nodeName>http://localhost:8080/api/v3</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/v3/</uri>
-									<nodeName>http://localhost:8080/api/v3/</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/v3/4419333578028880010</uri>
-									<nodeName>http://localhost:8080/api/v3/4419333578028880010</nodeName>
-									<method>GET</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/ ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId ()({name,description})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/ ()({name,description})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId/</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId/ ()({new_purpose,new_description,new_currency,new_amount})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
+									<evidence>404</evidence>
 									<otherinfo></otherinfo>
 								</instance>
 							
@@ -1070,18 +1734,7 @@
 									<method>PATCH</method>
 									<param></param>
 									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/</uri>
-									<nodeName>http://localhost:8080/api/users/ ()({first_name,last_name})</nodeName>
-									<method>PATCH</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
+									<evidence>400</evidence>
 									<otherinfo></otherinfo>
 								</instance>
 							
@@ -1093,17 +1746,6 @@
 									<param></param>
 									<attack></attack>
 									<evidence>404</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/auth/logout</uri>
-									<nodeName>http://localhost:8080/api/auth/logout</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
 									<otherinfo></otherinfo>
 								</instance>
 							
@@ -1131,309 +1773,12 @@
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/debt-between-users</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/ ()({purpose,description,currency,amount,my_role,target_user_id})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/accept-debt</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/accept-debt</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/accept-debt/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/accept-debt/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/decline-debt</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/decline-debt</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/decline-debt/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/decline-debt/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/reject-payment</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/reject-payment</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/reject-payment/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/reject-payment/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/report-payment</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/report-payment</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/report-payment/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/report-payment/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/resend-debt</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/resend-debt</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/resend-debt/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/resend-debt/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/verify-payment</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/verify-payment</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/debt-between-users/debtId/verify-payment/</uri>
-									<nodeName>http://localhost:8080/api/debt-between-users/debtId/verify-payment/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/receiverId</uri>
-									<nodeName>http://localhost:8080/api/friends/receiverId</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/friends/receiverId/</uri>
-									<nodeName>http://localhost:8080/api/friends/receiverId/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups</uri>
-									<nodeName>http://localhost:8080/api/groups ()({name,description,members:[]})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/</uri>
-									<nodeName>http://localhost:8080/api/groups/ ()({name,description,members:[]})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/group-debt</uri>
-									<nodeName>http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/group-debt/</uri>
-									<nodeName>http://localhost:8080/api/groups/group-debt/ ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/members</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/groups/groupId/members/</uri>
-									<nodeName>http://localhost:8080/api/groups/groupId/members/ ()({new_member_ids:[]})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
 									<uri>http://localhost:8080/api/quick-debt</uri>
 									<nodeName>http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
 									<method>POST</method>
 									<param></param>
 									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/ ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId/settle</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId/settle/</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle/</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/upload-picture</uri>
-									<nodeName>http://localhost:8080/api/users/upload-picture ()({picture})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
-									<uri>http://localhost:8080/api/users/upload-picture/</uri>
-									<nodeName>http://localhost:8080/api/users/upload-picture/ ()({picture})</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>401</evidence>
+									<evidence>400</evidence>
 									<otherinfo></otherinfo>
 								</instance>
 							
@@ -1515,14 +1860,14 @@
 								</instance>
 							
 						</instances>
-						<count>100</count>
+						<count>19</count>
 						<systemic>false</systemic>
 						<solution></solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>388</cweid>
 						<wascid>20</wascid>
-						<sourceid>54</sourceid>
+						<sourceid>419</sourceid>
 					</alertitem>
 				
 				
@@ -1575,6 +1920,17 @@ passwordParam=password</otherinfo>
 						<instances>
 							
 								<instance>
+									<uri>http://localhost:8080/api/groups?limit=5&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param></param>
+									<attack></attack>
+									<evidence>no-store</evidence>
+									<otherinfo></otherinfo>
+								</instance>
+							
+							
+								<instance>
 									<uri>http://localhost:8080/api/quick-debt?limit=10&amp;cursor=cursor&amp;role=role</uri>
 									<nodeName>http://localhost:8080/api/quick-debt (cursor,limit,role)</nodeName>
 									<method>GET</method>
@@ -1608,17 +1964,6 @@ passwordParam=password</otherinfo>
 							
 							
 								<instance>
-									<uri>http://localhost:8080/api/quick-debt/debtId/settle</uri>
-									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle</nodeName>
-									<method>POST</method>
-									<param></param>
-									<attack></attack>
-									<evidence>no-store</evidence>
-									<otherinfo></otherinfo>
-								</instance>
-							
-							
-								<instance>
 									<uri>http://localhost:8080/api/users/upload-picture</uri>
 									<nodeName>http://localhost:8080/api/users/upload-picture ()({picture})</nodeName>
 									<method>POST</method>
@@ -1636,7 +1981,162 @@ passwordParam=password</otherinfo>
 						<reference>&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7234&lt;/p&gt;&lt;p&gt;https://datatracker.ietf.org/doc/html/rfc7231&lt;/p&gt;&lt;p&gt;https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html&lt;/p&gt;</reference>
 						<cweid>524</cweid>
 						<wascid>13</wascid>
-						<sourceid>7</sourceid>
+						<sourceid>12</sourceid>
+					</alertitem>
+				
+				
+					<alertitem>
+						<pluginid>10112</pluginid>
+						<alertRef>10112</alertRef>
+						<alert>Session Management Response Identified</alert>
+						<name>Session Management Response Identified</name>
+						<riskcode>0</riskcode>
+						<confidence>2</confidence>
+						<riskdesc>Informational (Medium)</riskdesc>
+						<confidencedesc>Medium</confidencedesc>
+						<desc>&lt;p&gt;The given response has been identified as containing a session management token. The &apos;Other Info&apos; field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to &quot;Auto-Detect&quot; then this rule will change the session management to use the tokens identified.&lt;/p&gt;</desc>
+						<instances>
+							
+								<instance>
+									<uri>http://localhost:8080/api/debt-between-users?limit=10&amp;cursor=cursor&amp;role=role&amp;status=status</uri>
+									<nodeName>http://localhost:8080/api/debt-between-users (cursor,limit,role,status)</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups?limit=5&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members?limit=10&amp;cursor=cursor</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members (cursor,limit)</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt?limit=10&amp;cursor=cursor&amp;role=role</uri>
+									<nodeName>http://localhost:8080/api/quick-debt (cursor,limit,role)</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/v3/api-docs</uri>
+									<nodeName>http://localhost:8080/api/v3/api-docs</nodeName>
+									<method>GET</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/friends/receiverId</uri>
+									<nodeName>http://localhost:8080/api/friends/receiverId</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups</uri>
+									<nodeName>http://localhost:8080/api/groups ()({name,description,members:[]})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/group-debt</uri>
+									<nodeName>http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/groups/groupId/members</uri>
+									<nodeName>http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt</uri>
+									<nodeName>http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/quick-debt/debtId/settle</uri>
+									<nodeName>http://localhost:8080/api/quick-debt/debtId/settle</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+							
+								<instance>
+									<uri>http://localhost:8080/api/users/upload-picture</uri>
+									<nodeName>http://localhost:8080/api/users/upload-picture ()({picture})</nodeName>
+									<method>POST</method>
+									<param>JSESSIONID</param>
+									<attack></attack>
+									<evidence>JSESSIONID</evidence>
+									<otherinfo>cookie:JSESSIONID</otherinfo>
+								</instance>
+							
+						</instances>
+						<count>12</count>
+						<systemic>false</systemic>
+						<solution>&lt;p&gt;This is an informational alert rather than a vulnerability and so there is nothing to fix.&lt;/p&gt;</solution>
+						<otherinfo>&lt;p&gt;cookie:JSESSIONID&lt;/p&gt;</otherinfo>
+						<reference>&lt;p&gt;https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/&lt;/p&gt;</reference>
+						<cweid>-1</cweid>
+						<wascid>-1</wascid>
+						<sourceid>21</sourceid>
 					</alertitem>
 				
 			</alerts>
@@ -1646,12 +2146,12 @@ passwordParam=password</otherinfo>
 		<insights>
 			
 				<insight>
-					<level>Medium</level>
+					<level>Low</level>
 					<reason>Exceeded High</reason>
 					<site>http://localhost:8080</site>
-					<key>insight.code.4xx</key>
-					<description>Percentage of responses with status code 4xx</description>
-					<statistic>98</statistic>
+					<key>insight.code.5xx</key>
+					<description>Percentage of responses with status code 5xx</description>
+					<statistic>73</statistic>
 				</insight>
 			
 			
@@ -1661,17 +2161,17 @@ passwordParam=password</otherinfo>
 					<site>http://localhost:8080</site>
 					<key>insight.code.2xx</key>
 					<description>Percentage of responses with status code 2xx</description>
-					<statistic>1</statistic>
+					<statistic>2</statistic>
 				</insight>
 			
 			
 				<insight>
 					<level>Info</level>
-					<reason>Informational</reason>
+					<reason>Exceeded Low</reason>
 					<site>http://localhost:8080</site>
-					<key>insight.code.5xx</key>
-					<description>Percentage of responses with status code 5xx</description>
-					<statistic>1</statistic>
+					<key>insight.code.4xx</key>
+					<description>Percentage of responses with status code 4xx</description>
+					<statistic>23</statistic>
 				</insight>
 			
 			
@@ -1681,7 +2181,17 @@ passwordParam=password</otherinfo>
 					<site>http://localhost:8080</site>
 					<key>insight.endpoint.ctype.application/json</key>
 					<description>Percentage of endpoints with content type application/json</description>
-					<statistic>20</statistic>
+					<statistic>86</statistic>
+				</insight>
+			
+			
+				<insight>
+					<level>Info</level>
+					<reason>Informational</reason>
+					<site>http://localhost:8080</site>
+					<key>insight.endpoint.ctype.image/jpeg</key>
+					<description>Percentage of endpoints with content type image/jpeg</description>
+					<statistic>1</statistic>
 				</insight>
 			
 			
@@ -1751,7 +2261,7 @@ passwordParam=password</otherinfo>
 					<site>http://localhost:8080</site>
 					<key>insight.response.slow</key>
 					<description>Percentage of slow responses</description>
-					<statistic>5</statistic>
+					<statistic>1</statistic>
 				</insight>
 			
 		</insights>

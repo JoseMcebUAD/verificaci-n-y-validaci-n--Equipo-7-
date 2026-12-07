@@ -8,9 +8,9 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Risk Level | Number of Alerts |
 | --- | --- |
 | High | 0 |
-| Medium | 0 |
-| Low | 3 |
-| Informational | 3 |
+| Medium | 1 |
+| Low | 6 |
+| Informational | 4 |
 
 
 
@@ -19,17 +19,18 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Medium | Exceeded High | http://localhost:8080 | Percentage of responses with status code 4xx | 98 % |
-| Info | Informational | http://localhost:8080 | Percentage of responses with status code 2xx | 1 % |
-| Info | Informational | http://localhost:8080 | Percentage of responses with status code 5xx | 1 % |
-| Info | Informational | http://localhost:8080 | Percentage of endpoints with content type application/json | 20 % |
+| Low | Exceeded High | http://localhost:8080 | Percentage of responses with status code 5xx | 73 % |
+| Info | Informational | http://localhost:8080 | Percentage of responses with status code 2xx | 2 % |
+| Info | Exceeded Low | http://localhost:8080 | Percentage of responses with status code 4xx | 23 % |
+| Info | Informational | http://localhost:8080 | Percentage of endpoints with content type application/json | 86 % |
+| Info | Informational | http://localhost:8080 | Percentage of endpoints with content type image/jpeg | 1 % |
 | Info | Informational | http://localhost:8080 | Percentage of endpoints with content type text/html | 7 % |
 | Info | Informational | http://localhost:8080 | Percentage of endpoints with method DELETE | 1 % |
 | Info | Informational | http://localhost:8080 | Percentage of endpoints with method GET | 55 % |
 | Info | Informational | http://localhost:8080 | Percentage of endpoints with method PATCH | 6 % |
 | Info | Informational | http://localhost:8080 | Percentage of endpoints with method POST | 36 % |
 | Info | Informational | http://localhost:8080 | Count of total endpoints | 119    |
-| Info | Informational | http://localhost:8080 | Percentage of slow responses | 5 % |
+| Info | Informational | http://localhost:8080 | Percentage of slow responses | 1 % |
 
 
 
@@ -41,12 +42,17 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Name | Risk Level | Number of Instances |
 | --- | --- | --- |
-| A Server Error response code was returned by the server | Low | 18 |
-| Cross-Origin-Resource-Policy Header Missing or Invalid | Low | 2 |
-| Unexpected Content-Type was returned | Low | 10 |
-| A Client Error response code was returned by the server | Informational | 100 |
+| Buffer Overflow | Medium | 3 |
+| A Server Error response code was returned by the server | Low | 97 |
+| Application Error Disclosure | Low | 12 |
+| Cookie without SameSite Attribute | Low | Systemic |
+| Cross-Origin-Resource-Policy Header Missing or Invalid | Low | Systemic |
+| Timestamp Disclosure - Unix | Low | 1 |
+| Unexpected Content-Type was returned | Low | 11 |
+| A Client Error response code was returned by the server | Informational | 19 |
 | Authentication Request Identified | Informational | 1 |
 | Non-Storable Content | Informational | Systemic |
+| Session Management Response Identified | Informational | 12 |
 
 
 
@@ -54,6 +60,58 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 ## Alert Detail
 
 
+
+### [ Buffer Overflow ](https://www.zaproxy.org/docs/alerts/30001/)
+
+
+
+##### Medium (Medium)
+
+### Description
+
+Buffer overflow errors are characterized by the overwriting of memory spaces of the background web process, which should have never been modified intentionally or unintentionally. Overwriting values of the IP (Instruction Pointer), BP (Base Pointer) and other registers causes exceptions, segmentation faults, and other process errors to occur. Usually these errors end execution of the application in an unexpected way.
+
+* URL: http://localhost:8080/api/friends/search%3Ffield=NAME&query=ZAP&limit=10
+  * Node Name: `http://localhost:8080/api/friends/search (field,limit,query)`
+  * Method: `GET`
+  * Parameter: `field`
+  * Attack: `bLOyYBVDwrjFMnPZWaZSQHJTWUAalAFfjwwCJfmpbVBskXtRJGxvnAUEErqxdfIwuDFdAVbZRcfVkadrilHMpVWvyireWmavPtJiKgaAihgmaXoCjPgmjkcuiHpdkawqPNoHUtIYLvnAlVBibiewxJMXGfcsAVOMVZZEjIFlDmkIpFHLOyfhAmRLpxcUcPVVZLuJimcNeLNvyHRMPHUqllDEJKmpMADIAcQELTSILhKOqXEmxAJANRtnhdXnEuapMkKycRyQNLZOnsWefIxomFqAYoWYdExytNXAlMKKJGPuoMQvovxWytKSkCUwQdfyrFhvNQJAQOWQbVLRZWYWfiPUOOayQZsgXBiUhqyVFuyMUgHeRmtKsbaawiuMSNabfyuCNHBmpCVdeGNFUQUjHNvQMYlkOAcMjuOrQvmSUMsqmbVEVvRbAaYluPLBaLuPbRNCBnoowqSAELWetNqrkjmmBaCOLFeSoObaOVlDSTChFtQAESMSOAqUrYdXfIgURSJvsPbiQnQEgCfodOXRUwbXgUVixcjGtOSFMhCOiTQmGMfsUbPUxcORgmIfhPVmwEAIimYopljoJhnFsgiDxnybvdIVtoOGREFhLmHFjACLcLWoxeltDnFRoXQYIHxrUwmWiGOaGWKKDIiHjFayyaRMrTPvSboFYyVBHmWTUXeOylXDbFqlVrfsFyDBHiemtbSXRoxNyBhSTUxyFEkIWDGKibZaJLYvgkmiHReRYxWngFtchxnQadBLVRkqPtbiiNUrINGgkmKtfjBACWgsBQHVxJMKfDedSsLgOLTohmdatrcuJUJxAoCDaiQpKHiIBTYfatXjfLDteJVWptqgtmsfTGrMMhULsDooZwBXajZTjxCfNDlOdpefmGoibhRtomCoaMhlgXksIJxfjKgBWrFlcpGYNUvHHnLRKlCBxXtJQgVEJfTDnXZQicdTMIZaQhDhrsYmKWbUerpgwSLHCYvlQrOncuqRUFZkGvpoQfRADCZUlsoCXssxjGdKHfabqIIKPJdPBenMisKbWojwrhrPcwegOAOSFjQcHnJJcfylQsgJylxLVnNEgNneTwNjuRgyxnfiudsFGGBGtOxtkxCMqgatfVqVUNSwGGnpULVtCnofLMaJxyDafkjdLuncUphTHjTbhuNpOEpBepAofNGhwinWIUDFoLQLiiGmRltHXrdSbHHgmqRstuJaJGSEiibiPWhmTdaqIfkqRioYkTgdUxknFtxTEfNrYMuxaCWqgTcuOcNoqrkkoqCBkgsYJvUZmsqItkpfCnnBbuFGewmqJKrgGvfTsLPHGfFPQJOPJanOgRuSjiuUXYRVenyOBtKCZYFxcrriexUhXrEZcYGPxZlpnWYCFvuTucwcdmuHYsGyOlbgsvjsTNtkVJrotXoLPxCONGssBeJJLqKdORGbeMHSRjnmmAZjjQvJAMIhgWmXRtZDxswABjsxWgyWJVQnZtYJwqJQZyfmlvnbdFCDbVSHGfiNidXyELHawDIbiDDdhJOXqVpppIegcCvWAGcqSADmRKmPMMtCCNYodLQSiggmRoCyGkOnTFCVnZhwxsXLLdykESMSmGueNoJNMARkEYCOeyDFFVyunvsrSnUJCYdxLBjFapDxXsiYostoKFEYLsIgZxOjYCJJOFeacPXPHCPewOeRutNdRwdRWCCHjieWYCkMyvVEyYNQiqhPbDytZVvbkwbnlvUbxtTTwBVyaIoAZMVOQQQjcYpmqRvLRJWxFfLWfvMATuQwJIKGBRIUfHyTbVayvwJjHcmiRokGpBAbwtKLlZWCCFkFbZwqImFIPnhfTXovyqnOpMdsDkVqRmdEbpKrxJpccyjikYneLJhDHEQMVafhKhuOWkcIYFiuNDToADQgqXMyNLBcsdrSVrShnZChEWiEqOcHFUkQsiyUFQBmnclUZbyxbUGTAkPCnJBtHxQLOwDTPBLXVvyLHyeYcnpKYabRFQhdouBWwKcLeKlSHhwuyMKbALYHJxEnCCgaHdOpcuLGnKkryAZgIOhuSiswriLTAXLjETUfkjJUSCESxBqWUrRuQRfBpJBwrHxWtOmmCxGpySmNQEwwSiso`
+  * Evidence: `Connection: close`
+  * Other Info: `Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.`
+* URL: http://localhost:8080/api/friends/search%3Ffield=NAME&query=ZAP&limit=10
+  * Node Name: `http://localhost:8080/api/friends/search (field,limit,query)`
+  * Method: `GET`
+  * Parameter: `limit`
+  * Attack: `pclVQMDVUkwjVOMOULUDYvqymxeJParTtSkqalBUpdnIrMMxwHAqEbFVGFkwhZKgFWeXDDSYLGQHmldfNHLyDHaNCeLLGskWrtKkMFfCrWsfBPIaFbdwRPDiODMXxrvWGesuEimhWBkCmnhjIHLxhfXLECMqlBcCPwKfxUhJfcJrtbAYwkdbUnBEKOcsbiEsWDtXgwXVOUpjvMuvAGRxatxGoZBdrwjXRSXIcccWiHyTNmMhApBIEVkFuvLypLeXUuwJIohOKEafTHiELbsuwFfJmKsnEthTbyXGBYoPJGGLlYubLClxetcadpwFyTACSTHAGqRwsjjJlEdmvscPOagBwIkqpTkEWSvjphWFJCHRorebFbfcxnIjFvcmbnFHNBJRdAXDjXHXerxVBTasJjLMMJNFThnBdPiuvEgnIFcpgDSndDrgZWPDgJiTjsClNnpYrboVphnhRTjkVqVnDFPHIOSiSEiDNwAlZRURoyfUqQhXQwOClPfiDpcrbuhJECuVJNInhfpDyAvnKZlqnjRAVscVEJSqCMoiwZZHZNniUYSiyOwQovBiUELJkqsKdxLUBKMWOfnSHAANEgDoYhDKEglUYmJKTtfvsBgKyZyxaRkVADpDrHENohgDMlKMLMMmMscVBMtbhanlLSBPILmsRSeALKeYOiSRxciBWHAHRFVxIXdiVmtPZqyQBlmMPDhCmvyfrOIyJimFEFcAXuAaJkkrRwMBFAMQCFyUNVVXepsZQbHIYjdngeHjrIkGpxIqrfrhVltTAgrAiICOqVEojFqqCKXXFsndqoNGyEyLsHjlmQaSSDOvxuNjUfGtrWyaLdAtjfNCkFMeVUqdRnvTCCdKEFXTDeeHRSOTmTJipmBtwtMmpdjTwyYtjQpnrkZEQDMafBXtUkYahBcdJLeHxaqCueZebWiWpfNQdixtYWoOjoLRNgYHXyYygtxXEcvUYsWpVBANbdxHxnOBAPEVFYnFqCeCyVTsNeZJIOpmwSqvUnceKVPXZEZQJjJMcuBLKkwEaOccmvLNEaApbLTUAfdFGhkIpLvcsBqOqtQwJsNWQwGPAdqsmgojnkETuOKEXWdpqrnYtoirwpRfWVVTtqZJwCGdTeRDgavPIAQyAGDJCKfQnVduxsFeiUwjIDuytMsyvkeyKpwBsoXcqLmGWZYrNgrPkdwETsTvQtLQTqjCTiZOHjwErMLkOrefnKdXtucFttMtbLGNGLrDFygTFtdmhoXQlEKhdjwMhmUsZfhOnKWaqyGpmBijBuxXKYLTWgJDZdQiyDgYBqshFiskdAuOlKWVTGZYrwajyhKnxOZwdAjTiPBPDPNcKIGCDjlBBFEFFeBtNQvTNeoWgTBQCPcPUaEKnkhBOWtFZfixMjDXqcKegBKpunUYSFbavQuuWVepEFGWhluqJwJVSSwTkuSJQMNlvUYbOZtoffhsWSAUhUZTVLcLCogiREIdXarSBJqdsOjTPqWvUqPYZfNjgdcvloqEaHDoJvyYJTGibTBwciPERjOCuPpDsyUrqIlAbiDeLlXiFjBlCNcrsYNQumcnTMESFLilwkvxsGZHSZTEWAnDsNntQvnZSTMmIAUJuXCyJVdBOIafZgMPEsMKowspNwAtUmbPfXjfGUANehbEEgjuAeaVsmoGQRVypoeAyvCTTBhWApEBFBoQybSFDGWPVsnPtQUIGAhMRGJkbuTpaklNpXGLNJHKHcdDalABYrvhcZXhiliHirXmBqJYgmhgNuWnnbHRullNpxmiowUlWKkJiYSIyGVDEREtXednVjUZWBloxQqQWgsOOjpkvSuoIZBNDcEDWbHLSZdXlvCveYGiLuCZkaaqcsmCuhdRgxCvDSEvFonFssRkkfOAkSEubMybcsdIJZbHWHecFWHOLZJEWjqtVnkKUhvvDJoltVkEisAqOfAaiMXTjCsJGRXlFqqIaxMiunjCTXIjEcIwoYEFeioSIChXmsDijBkDhpUTnUohYTqepSaVYDVTRasPiKaodOaAExucGQqrDpxxiQXYaVxPSNQDBPEsEOllCGaGMZRlKroygpwZgABgPGYAfpqmbeNamOYBEixHvVqxwfDB`
+  * Evidence: `Connection: close`
+  * Other Info: `Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.`
+* URL: http://localhost:8080/api/quick-debt
+  * Node Name: `http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})`
+  * Method: `POST`
+  * Parameter: `amount`
+  * Attack: `welXhVrIIZOoookyIYHMxdNXYxKAGpfReCHVKUYFXwfQUNyYffIQqZQPrewlkZdPEnSrOFUQnOeCYKmAuFCVHeTAeiWrHbMofPKBJSkFjqXnsHFphpmkCFtLTyGLHkAvDBTDWGqihQAFeRGEjgTuXbBucDsbhxdKnEjuhgFocgYQPUhciLFCmawajnaUeTAblqCAUYvAUPfMTHhvTAJChStJftBrGmknFFYPQhaxOXYNkfdoWpiFOsyjfUfIqVfSLDaLFbVOesWAVuRrbPFyrgBFWljhclNJqMRUoRDMMXVsMBFDqsFLabwckQhVnjjBnfxkdJAbytQwDJJWvBxxexEaHEIAsNUgImGgdgBOGCRTchylgqoJfyjUENrtSdBhuCePyYSRvncPsEvGgFmIuumrgFhpQpkNLPscSUoufwqDbuPLVFwFqZmAdCdvPVAdyFnWOYCgWBfNuLOpaQLdnrHFtwLQHXDvqIxRFkoaeFuwwtYGdFhQPisHwlbHJBioABjJPhevQvyOrNlrUWIXCJyoaMgRCbnqEhbMlAZQqUBvijunOwIlQOhNsUFETfUCehMKsAqyJjlofpiTcMBaQGNEUlOqhprmWACSkSSExrKsLXVYggfCKIxPqQIMYiWteQaOdJTeXthEdKrZrYmfvVwaCKOwCFaVFbUasbPiSDquvYPTNBtgtwbXGEZDhoKvWGiyasNefcHKnBeDUjRYOBHmufUjsoMQrgBhmAaQCMXETyIPKrHMtuxTLihXNoRfewSwhkuFdprRfOONsfmUwGTYfjfSHdooPdOsxgnjyFfGbPuICJuDUiTWDGLZpUYIZnmlXBvRceBqENOrmLWsFqKAcJlcNkMFkUCGxDUEMmQKQbZTtulrjBmXDUHSGdoNsJpYRJhxtMpaKRTyOTvScLLaThDtkBIkJnKfdrEuRDNLIAYFkKBQbeZnhaYUiFUXwYykMIAqXXtDAbqYqaYuyrVDsrOIQbMSZcNMXdpQubvpXHKZhPrxflabErdeybjUlCRFwjCtySAewavDsFmsuZUZvBREtjqCHPNPaHZVKlQPnYrRQbcWoymWwKihjYTOhcWkchHreGeVcFURqRZSGrfyHrWIWPfTayYhjmhVnwvKZJJQminvmQOVHAywsKRCFcTEVpksxtwDpIlvLvVBsfZcejoqDTqskQZOVPtIJRLGbnIvUgdSuvsllPYQMuZMZoqpdjQavamHPGtJXjLOJAYKqljrpxMGscTNXuLyAYiTncyXMxXPmQnYxHBtBKXhKMkAMdrmayXGYfwPbsqvPmMrmpoFdrBWhabndyDNxhbmLhycUbOIgQKPbSWeOxGWjqgPpOgbaJAwJjUkyAATSkgpjOGLOXTLvKTGRKpMaDvnEdnfpyqtwbSAOdiyaFwCbQbQYEWvpEnwTRBpvFHFQbEnIdINCXefbRJUhfOkcILDVXnGunlmKuyjvlaMxFcXuciMeiHrZTqfVarQSwYbbcbMfNcjNNRmCUqcXDBPnOvvRCinWKvBaxefwqKrNZxOdyRJNYSgopDgyYplUEfwIDEytcLCiIVbqWmLJMPrjapMgdZpYtUYGUyvnnYjDEEceuyIMLDAhGvyGmJmaGQxNvwdTvdmwRaAJQDAFrQmBXVGCMbCGQXxJSdDbjsNimDLpbICsbKMObIRArgUjfsWEFPWitXFahUpJDecxZnexAoXmYhgoIgPBCmqvvSPdsKXkIlBKogZlZuasnMttGKENYAHkcLgLoApJWPZkvfUHbPLjEPedKlQcUbfMMKZRagBpMBCFgsEUKkOWkVeevNVDApivKDXUvlpPuALHTDRKMgyxeaFRogCsLqyfuctFfJufyekoeVCPedPnGyeOliFwAlgXrfWjptjNdbyDApBBTLSSTfqlsYtLYUrgqUNFiRxivPntcTdmbAtuAwYxXgQbBZvxRVPcGYRXluAxdvPdKlNdZafPdTKSNReESXJjgHfxPHvNxKxfdWmEpHAfeTcarwtvYCUSmivOOCeNlbaxZHhKGaASdUQWougdlabPmnmIIZAgSqbkQNeTmaUnpUtaGCDweOAdJBvGpmlLVsqaIPuglpqPLxY`
+  * Evidence: `Connection: close`
+  * Other Info: `Potential Buffer Overflow. The script closed the connection and threw a 500 Internal Server Error.`
+
+
+Instances: 3
+
+### Solution
+
+Rewrite the background program using proper return length checking. This will require a recompile of the background executable.
+
+### Reference
+
+
+* [ https://community.owasp.org/attacks/Buffer_overflow_attack ](https://community.owasp.org/attacks/Buffer_overflow_attack)
+
+
+#### CWE Id: [ 120 ](https://cwe.mitre.org/data/definitions/120.html)
+
+
+#### WASC Id: 7
+
+#### Source ID: 1
 
 ### [ A Server Error response code was returned by the server ](https://www.zaproxy.org/docs/alerts/100000/)
 
@@ -67,6 +125,34 @@ A response code of 500 was returned by the server.
 This may indicate that the application is failing to handle unexpected input correctly.
 Raised by the 'Alert on HTTP Response Code Error' script
 
+* URL: http://localhost:8080/api/friends/friendId
+  * Node Name: `http://localhost:8080/api/friends/friendId`
+  * Method: `DELETE`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/friendId/
+  * Node Name: `http://localhost:8080/api/friends/friendId/`
+  * Method: `DELETE`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/
+  * Node Name: `http://localhost:8080/api/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/1098276707138435159
+  * Node Name: `http://localhost:8080/api/1098276707138435159`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
 * URL: http://localhost:8080/api/auth
   * Node Name: `http://localhost:8080/api/auth`
   * Method: `GET`
@@ -81,8 +167,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `500`
   * Other Info: ``
-* URL: http://localhost:8080/api/auth/1776434319018689258
-  * Node Name: `http://localhost:8080/api/auth/1776434319018689258`
+* URL: http://localhost:8080/api/auth/3703964491529499836
+  * Node Name: `http://localhost:8080/api/auth/3703964491529499836`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -90,6 +176,55 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Other Info: ``
 * URL: http://localhost:8080/api/auth/actuator/health
   * Node Name: `http://localhost:8080/api/auth/actuator/health`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users
+  * Node Name: `http://localhost:8080/api/debt-between-users`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users%3Flimit=10&cursor=cursor&role=role&status=status
+  * Node Name: `http://localhost:8080/api/debt-between-users (cursor,limit,role,status)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/
+  * Node Name: `http://localhost:8080/api/debt-between-users/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/5916192693416083221
+  * Node Name: `http://localhost:8080/api/debt-between-users/5916192693416083221`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/1827517139620169704
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/1827517139620169704`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -109,8 +244,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `500`
   * Other Info: ``
-* URL: http://localhost:8080/api/files/8760085867142012502
-  * Node Name: `http://localhost:8080/api/files/8760085867142012502`
+* URL: http://localhost:8080/api/files/6649177553402080828
+  * Node Name: `http://localhost:8080/api/files/6649177553402080828`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -130,8 +265,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `500`
   * Other Info: ``
-* URL: http://localhost:8080/api/files/image/8331286008931967974
-  * Node Name: `http://localhost:8080/api/files/image/8331286008931967974`
+* URL: http://localhost:8080/api/files/image/7899623017194670352
+  * Node Name: `http://localhost:8080/api/files/image/7899623017194670352`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -158,9 +293,289 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `500`
   * Other Info: ``
+* URL: http://localhost:8080/api/friends%3Flimit=10&cursor=cursor
+  * Node Name: `http://localhost:8080/api/friends (cursor,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/
+  * Node Name: `http://localhost:8080/api/friends/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/4652547917814387595
+  * Node Name: `http://localhost:8080/api/friends/4652547917814387595`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/search%3Ffield=NAME&=&limit=10
+  * Node Name: `http://localhost:8080/api/friends/search (field,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/search%3Ffield=http%253A%252F%252Fwww.google.com%252F&query=ZAP&limit=10
+  * Node Name: `http://localhost:8080/api/friends/search (field,limit,query)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/search%3F=&query=ZAP&limit=10
+  * Node Name: `http://localhost:8080/api/friends/search (limit,query)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/search/
+  * Node Name: `http://localhost:8080/api/friends/search/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups%3Flimit=5&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups (cursor,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/
+  * Node Name: `http://localhost:8080/api/groups/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/7397501000809922148
+  * Node Name: `http://localhost:8080/api/groups/7397501000809922148`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId
+  * Node Name: `http://localhost:8080/api/groups/groupId`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/
+  * Node Name: `http://localhost:8080/api/groups/groupId/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/1833323433531240541
+  * Node Name: `http://localhost:8080/api/groups/groupId/1833323433531240541`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/debts%3Flimit=10&cursor=cursor&role=role&status=status
+  * Node Name: `http://localhost:8080/api/groups/groupId/debts (cursor,limit,role,status)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/debts/
+  * Node Name: `http://localhost:8080/api/groups/groupId/debts/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/members%3Flimit=10&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups/groupId/members (cursor,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/members/
+  * Node Name: `http://localhost:8080/api/groups/groupId/members/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/profile/
+  * Node Name: `http://localhost:8080/api/profile/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt
+  * Node Name: `http://localhost:8080/api/quick-debt`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt%3Flimit=10&cursor=cursor&role=role
+  * Node Name: `http://localhost:8080/api/quick-debt (cursor,limit,role)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/
+  * Node Name: `http://localhost:8080/api/quick-debt/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/5986159287494300311
+  * Node Name: `http://localhost:8080/api/quick-debt/5986159287494300311`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId/
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId/4940581344902639658
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/4940581344902639658`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users
+  * Node Name: `http://localhost:8080/api/users`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/
+  * Node Name: `http://localhost:8080/api/users/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/1221845842531224580
+  * Node Name: `http://localhost:8080/api/users/1221845842531224580`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/count/
+  * Node Name: `http://localhost:8080/api/users/count/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/picture/
+  * Node Name: `http://localhost:8080/api/users/picture/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/v3
+  * Node Name: `http://localhost:8080/api/v3`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/v3/
+  * Node Name: `http://localhost:8080/api/v3/`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/v3/4050810167045936295
+  * Node Name: `http://localhost:8080/api/v3/4050810167045936295`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
 * URL: http://localhost:8080/api/v3/api-docs/
   * Node Name: `http://localhost:8080/api/v3/api-docs/`
   * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId ()({new_purpose,new_description,new_currency,new_amount})`
+  * Method: `PATCH`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/ ()({new_purpose,new_description,new_currency,new_amount})`
+  * Method: `PATCH`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId
+  * Node Name: `http://localhost:8080/api/groups/groupId ()({name,description})`
+  * Method: `PATCH`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/
+  * Node Name: `http://localhost:8080/api/groups/groupId/ ()({name,description})`
+  * Method: `PATCH`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId ()({new_purpose,new_description,new_currency,new_amount})`
+  * Method: `PATCH`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId/
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/ ()({new_purpose,new_description,new_currency,new_amount})`
+  * Method: `PATCH`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/
+  * Node Name: `http://localhost:8080/api/users/ ()({first_name,last_name})`
+  * Method: `PATCH`
   * Parameter: ``
   * Attack: ``
   * Evidence: `500`
@@ -193,9 +608,205 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `500`
   * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users
+  * Node Name: `http://localhost:8080/api/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/
+  * Node Name: `http://localhost:8080/api/debt-between-users/ ()({purpose,description,currency,amount,my_role,target_user_id})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/accept-debt
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/accept-debt`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/accept-debt/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/accept-debt/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/decline-debt
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/decline-debt`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/decline-debt/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/decline-debt/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/reject-payment
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/reject-payment`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/reject-payment/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/reject-payment/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/report-payment
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/report-payment`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/report-payment/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/report-payment/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/resend-debt
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/resend-debt`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/resend-debt/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/resend-debt/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/verify-payment
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/verify-payment`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/verify-payment/
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/verify-payment/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/receiverId
+  * Node Name: `http://localhost:8080/api/friends/receiverId`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/receiverId/
+  * Node Name: `http://localhost:8080/api/friends/receiverId/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups
+  * Node Name: `http://localhost:8080/api/groups ()({name,description,members:[]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/
+  * Node Name: `http://localhost:8080/api/groups/ ()({name,description,members:[]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/group-debt
+  * Node Name: `http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/group-debt/
+  * Node Name: `http://localhost:8080/api/groups/group-debt/ ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/members
+  * Node Name: `http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/members/
+  * Node Name: `http://localhost:8080/api/groups/groupId/members/ ()({new_member_ids:[]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt
+  * Node Name: `http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/
+  * Node Name: `http://localhost:8080/api/quick-debt/ ()({purpose,description,currency,amount,my_role,target_user_name})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId/settle
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId/settle/
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle/`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/upload-picture
+  * Node Name: `http://localhost:8080/api/users/upload-picture ()({picture})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/upload-picture/
+  * Node Name: `http://localhost:8080/api/users/upload-picture/ ()({picture})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `500`
+  * Other Info: ``
 
 
-Instances: 18
+Instances: 97
 
 ### Solution
 
@@ -212,6 +823,185 @@ Instances: 18
 
 #### Source ID: 4
 
+### [ Application Error Disclosure ](https://www.zaproxy.org/docs/alerts/90022/)
+
+
+
+##### Low (Medium)
+
+### Description
+
+This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.
+
+* URL: http://localhost:8080/api/debt-between-users%3Flimit=10&cursor=cursor&role=role&status=status
+  * Node Name: `http://localhost:8080/api/debt-between-users (cursor,limit,role,status)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups%3Flimit=5&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups (cursor,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/members%3Flimit=10&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups/groupId/members (cursor,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt%3Flimit=10&cursor=cursor&role=role
+  * Node Name: `http://localhost:8080/api/quick-debt (cursor,limit,role)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users
+  * Node Name: `http://localhost:8080/api/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/debt-between-users/debtId/verify-payment
+  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/verify-payment`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/receiverId
+  * Node Name: `http://localhost:8080/api/friends/receiverId`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups
+  * Node Name: `http://localhost:8080/api/groups ()({name,description,members:[]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/group-debt
+  * Node Name: `http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/groups/groupId/members
+  * Node Name: `http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt/debtId/settle
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/upload-picture
+  * Node Name: `http://localhost:8080/api/users/upload-picture ()({picture})`
+  * Method: `POST`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `HTTP/1.1 500`
+  * Other Info: ``
+
+
+Instances: 12
+
+### Solution
+
+Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.
+
+### Reference
+
+
+
+#### CWE Id: [ 550 ](https://cwe.mitre.org/data/definitions/550.html)
+
+
+#### WASC Id: 13
+
+#### Source ID: 3
+
+### [ Cookie without SameSite Attribute ](https://www.zaproxy.org/docs/alerts/10054/)
+
+
+
+##### Low (Medium)
+
+### Description
+
+A cookie has been set without the SameSite attribute, which means that the cookie can be sent as a result of a 'cross-site' request. The SameSite attribute is an effective counter measure to cross-site request forgery, cross-site script inclusion, and timing attacks.
+
+* URL: http://localhost:8080/api/groups%3Flimit=5&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups (cursor,limit)`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `Set-Cookie: JSESSIONID`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt%3Flimit=10&cursor=cursor&role=role
+  * Node Name: `http://localhost:8080/api/quick-debt (cursor,limit,role)`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `Set-Cookie: JSESSIONID`
+  * Other Info: ``
+* URL: http://localhost:8080/api/v3/api-docs
+  * Node Name: `http://localhost:8080/api/v3/api-docs`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `Set-Cookie: JSESSIONID`
+  * Other Info: ``
+* URL: http://localhost:8080/api/quick-debt
+  * Node Name: `http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `Set-Cookie: JSESSIONID`
+  * Other Info: ``
+* URL: http://localhost:8080/api/users/upload-picture
+  * Node Name: `http://localhost:8080/api/users/upload-picture ()({picture})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `Set-Cookie: JSESSIONID`
+  * Other Info: ``
+
+Instances: Systemic
+
+
+### Solution
+
+Ensure that the SameSite attribute is set to either 'lax' or ideally 'strict' for all cookies.
+
+### Reference
+
+
+* [ https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site ](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-cookie-same-site)
+
+
+#### CWE Id: [ 1275 ](https://cwe.mitre.org/data/definitions/1275.html)
+
+
+#### WASC Id: 13
+
+#### Source ID: 3
+
 ### [ Cross-Origin-Resource-Policy Header Missing or Invalid ](https://www.zaproxy.org/docs/alerts/90004/)
 
 
@@ -222,6 +1012,13 @@ Instances: 18
 
 Cross-Origin-Resource-Policy header is an opt-in header designed to counter side-channels attacks like Spectre. Resource should be specifically set as shareable amongst different origins.
 
+* URL: http://localhost:8080/api/profile
+  * Node Name: `http://localhost:8080/api/profile`
+  * Method: `GET`
+  * Parameter: `Cross-Origin-Resource-Policy`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://localhost:8080/api/users/count
   * Node Name: `http://localhost:8080/api/users/count`
   * Method: `GET`
@@ -236,9 +1033,23 @@ Cross-Origin-Resource-Policy header is an opt-in header designed to counter side
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://localhost:8080/api/users
+  * Node Name: `http://localhost:8080/api/users ()({first_name,last_name})`
+  * Method: `PATCH`
+  * Parameter: `Cross-Origin-Resource-Policy`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
+* URL: http://localhost:8080/api/auth/logout
+  * Node Name: `http://localhost:8080/api/auth/logout`
+  * Method: `POST`
+  * Parameter: `Cross-Origin-Resource-Policy`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 
+Instances: Systemic
 
-Instances: 2
 
 ### Solution
 
@@ -260,6 +1071,44 @@ If possible, ensure that the end user uses a standards-compliant and modern web 
 
 #### Source ID: 3
 
+### [ Timestamp Disclosure - Unix ](https://www.zaproxy.org/docs/alerts/10096/)
+
+
+
+##### Low (Low)
+
+### Description
+
+A timestamp was disclosed by the application/web server. - Unix
+
+* URL: http://localhost:8080/api/profile
+  * Node Name: `http://localhost:8080/api/profile`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `1796606739`
+  * Other Info: `1796606739, which evaluates to: 2026-12-07 01:25:39.`
+
+
+Instances: 1
+
+### Solution
+
+Manually confirm that the timestamp data is not sensitive, and that the data cannot be aggregated to disclose exploitable patterns.
+
+### Reference
+
+
+* [ https://cwe.mitre.org/data/definitions/200.html ](https://cwe.mitre.org/data/definitions/200.html)
+
+
+#### CWE Id: [ 497 ](https://cwe.mitre.org/data/definitions/497.html)
+
+
+#### WASC Id: 13
+
+#### Source ID: 3
+
 ### [ Unexpected Content-Type was returned ](https://www.zaproxy.org/docs/alerts/100001/)
 
 
@@ -268,7 +1117,7 @@ If possible, ensure that the end user uses a standards-compliant and modern web 
 
 ### Description
 
-A Content-Type of text/html was returned by the server.
+A Content-Type of image/jpeg was returned by the server.
 This is not one of the types expected to be returned by an API.
 Raised by the 'Alert on Unexpected Content Types' script
 
@@ -286,12 +1135,19 @@ Raised by the 'Alert on Unexpected Content Types' script
   * Attack: ``
   * Evidence: `text/html`
   * Other Info: ``
-* URL: http://localhost:8080/2186486018196607115
-  * Node Name: `http://localhost:8080/2186486018196607115`
+* URL: http://localhost:8080/3311714301909804165
+  * Node Name: `http://localhost:8080/3311714301909804165`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `text/html`
+  * Other Info: ``
+* URL: http://localhost:8080/api/friends/qr
+  * Node Name: `http://localhost:8080/api/friends/qr`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `image/jpeg`
   * Other Info: ``
 * URL: http://localhost:8080/computeMetadata/v1/
   * Node Name: `http://localhost:8080/computeMetadata/v1/ ()({email,password})`
@@ -344,7 +1200,7 @@ Raised by the 'Alert on Unexpected Content Types' script
   * Other Info: ``
 
 
-Instances: 10
+Instances: 11
 
 ### Solution
 
@@ -365,24 +1221,10 @@ Instances: 10
 
 ### Description
 
-A response code of 401 was returned by the server.
+A response code of 400 was returned by the server.
 This may indicate that the application is failing to handle unexpected input correctly.
 Raised by the 'Alert on HTTP Response Code Error' script
 
-* URL: http://localhost:8080/api/friends/friendId
-  * Node Name: `http://localhost:8080/api/friends/friendId`
-  * Method: `DELETE`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/friendId/
-  * Node Name: `http://localhost:8080/api/friends/friendId/`
-  * Method: `DELETE`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
 * URL: http://localhost:8080
   * Node Name: `http://localhost:8080`
   * Method: `GET`
@@ -397,78 +1239,15 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://localhost:8080/2186486018196607115
-  * Node Name: `http://localhost:8080/2186486018196607115`
+* URL: http://localhost:8080/3311714301909804165
+  * Node Name: `http://localhost:8080/3311714301909804165`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://localhost:8080/api/
-  * Node Name: `http://localhost:8080/api/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/7338904670041633588
-  * Node Name: `http://localhost:8080/api/7338904670041633588`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users
-  * Node Name: `http://localhost:8080/api/debt-between-users`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users%3Flimit=10&cursor=cursor&role=role&status=status
-  * Node Name: `http://localhost:8080/api/debt-between-users (cursor,limit,role,status)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/
-  * Node Name: `http://localhost:8080/api/debt-between-users/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/383360435817330426
-  * Node Name: `http://localhost:8080/api/debt-between-users/383360435817330426`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/1699403469596222177
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/1699403469596222177`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/files/image/profile/4870997484738624481
-  * Node Name: `http://localhost:8080/api/files/image/profile/4870997484738624481`
+* URL: http://localhost:8080/api/files/image/profile/2652660655617606599
+  * Node Name: `http://localhost:8080/api/files/image/profile/2652660655617606599`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -481,225 +1260,8 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `404`
   * Other Info: ``
-* URL: http://localhost:8080/api/friends
-  * Node Name: `http://localhost:8080/api/friends`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends%3Flimit=10&cursor=cursor
-  * Node Name: `http://localhost:8080/api/friends (cursor,limit)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/
-  * Node Name: `http://localhost:8080/api/friends/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/4909967745181549146
-  * Node Name: `http://localhost:8080/api/friends/4909967745181549146`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/qr
-  * Node Name: `http://localhost:8080/api/friends/qr`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
 * URL: http://localhost:8080/api/friends/qr/
   * Node Name: `http://localhost:8080/api/friends/qr/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/search%3Ffield=NAME&query=ZAP&limit=10
-  * Node Name: `http://localhost:8080/api/friends/search (field,limit,query)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/search/
-  * Node Name: `http://localhost:8080/api/friends/search/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups
-  * Node Name: `http://localhost:8080/api/groups`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups%3Flimit=5&cursor=cursor
-  * Node Name: `http://localhost:8080/api/groups (cursor,limit)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/
-  * Node Name: `http://localhost:8080/api/groups/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/3057255601634141883
-  * Node Name: `http://localhost:8080/api/groups/3057255601634141883`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId
-  * Node Name: `http://localhost:8080/api/groups/groupId`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/
-  * Node Name: `http://localhost:8080/api/groups/groupId/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/1767613745982332317
-  * Node Name: `http://localhost:8080/api/groups/groupId/1767613745982332317`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/debts%3Flimit=10&cursor=cursor&role=role&status=status
-  * Node Name: `http://localhost:8080/api/groups/groupId/debts (cursor,limit,role,status)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/debts/
-  * Node Name: `http://localhost:8080/api/groups/groupId/debts/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/members%3Flimit=10&cursor=cursor
-  * Node Name: `http://localhost:8080/api/groups/groupId/members (cursor,limit)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/members/
-  * Node Name: `http://localhost:8080/api/groups/groupId/members/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/profile
-  * Node Name: `http://localhost:8080/api/profile`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/profile/
-  * Node Name: `http://localhost:8080/api/profile/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt
-  * Node Name: `http://localhost:8080/api/quick-debt`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt%3Flimit=10&cursor=cursor&role=role
-  * Node Name: `http://localhost:8080/api/quick-debt (cursor,limit,role)`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/
-  * Node Name: `http://localhost:8080/api/quick-debt/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/4106687615080932646
-  * Node Name: `http://localhost:8080/api/quick-debt/4106687615080932646`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId/
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId/115391162674277980
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId/115391162674277980`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users
-  * Node Name: `http://localhost:8080/api/users`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/
-  * Node Name: `http://localhost:8080/api/users/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/1336892727478497
-  * Node Name: `http://localhost:8080/api/users/1336892727478497`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/count/
-  * Node Name: `http://localhost:8080/api/users/count/`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -710,91 +1272,14 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/picture/
-  * Node Name: `http://localhost:8080/api/users/picture/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/v3
-  * Node Name: `http://localhost:8080/api/v3`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/v3/
-  * Node Name: `http://localhost:8080/api/v3/`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/v3/4419333578028880010
-  * Node Name: `http://localhost:8080/api/v3/4419333578028880010`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId ()({new_purpose,new_description,new_currency,new_amount})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/ ()({new_purpose,new_description,new_currency,new_amount})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId
-  * Node Name: `http://localhost:8080/api/groups/groupId ()({name,description})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/
-  * Node Name: `http://localhost:8080/api/groups/groupId/ ()({name,description})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId ()({new_purpose,new_description,new_currency,new_amount})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId/
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId/ ()({new_purpose,new_description,new_currency,new_amount})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
+  * Evidence: `404`
   * Other Info: ``
 * URL: http://localhost:8080/api/users
   * Node Name: `http://localhost:8080/api/users ()({first_name,last_name})`
   * Method: `PATCH`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/
-  * Node Name: `http://localhost:8080/api/users/ ()({first_name,last_name})`
-  * Method: `PATCH`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
+  * Evidence: `400`
   * Other Info: ``
 * URL: http://localhost:8080/api/auth/login
   * Node Name: `http://localhost:8080/api/auth/login ()({email,password})`
@@ -802,13 +1287,6 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Parameter: ``
   * Attack: ``
   * Evidence: `404`
-  * Other Info: ``
-* URL: http://localhost:8080/api/auth/logout
-  * Node Name: `http://localhost:8080/api/auth/logout`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
   * Other Info: ``
 * URL: http://localhost:8080/api/auth/refresh
   * Node Name: `http://localhost:8080/api/auth/refresh`
@@ -824,201 +1302,12 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Attack: ``
   * Evidence: `400`
   * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users
-  * Node Name: `http://localhost:8080/api/debt-between-users ()({purpose,description,currency,amount,my_role,target_user_id})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/
-  * Node Name: `http://localhost:8080/api/debt-between-users/ ()({purpose,description,currency,amount,my_role,target_user_id})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/accept-debt
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/accept-debt`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/accept-debt/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/accept-debt/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/decline-debt
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/decline-debt`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/decline-debt/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/decline-debt/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/reject-payment
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/reject-payment`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/reject-payment/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/reject-payment/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/report-payment
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/report-payment`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/report-payment/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/report-payment/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/resend-debt
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/resend-debt`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/resend-debt/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/resend-debt/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/verify-payment
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/verify-payment`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/debt-between-users/debtId/verify-payment/
-  * Node Name: `http://localhost:8080/api/debt-between-users/debtId/verify-payment/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/receiverId
-  * Node Name: `http://localhost:8080/api/friends/receiverId`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/friends/receiverId/
-  * Node Name: `http://localhost:8080/api/friends/receiverId/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups
-  * Node Name: `http://localhost:8080/api/groups ()({name,description,members:[]})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/
-  * Node Name: `http://localhost:8080/api/groups/ ()({name,description,members:[]})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/group-debt
-  * Node Name: `http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/group-debt/
-  * Node Name: `http://localhost:8080/api/groups/group-debt/ ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/members
-  * Node Name: `http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/groups/groupId/members/
-  * Node Name: `http://localhost:8080/api/groups/groupId/members/ ()({new_member_ids:[]})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
 * URL: http://localhost:8080/api/quick-debt
   * Node Name: `http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/
-  * Node Name: `http://localhost:8080/api/quick-debt/ ()({purpose,description,currency,amount,my_role,target_user_name})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId/settle
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId/settle/
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle/`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/upload-picture
-  * Node Name: `http://localhost:8080/api/users/upload-picture ()({picture})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
-  * Other Info: ``
-* URL: http://localhost:8080/api/users/upload-picture/
-  * Node Name: `http://localhost:8080/api/users/upload-picture/ ()({picture})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `401`
+  * Evidence: `400`
   * Other Info: ``
 * URL: http://localhost:8080/computeMetadata/v1/
   * Node Name: `http://localhost:8080/computeMetadata/v1/ ()({email,password})`
@@ -1071,7 +1360,7 @@ Raised by the 'Alert on HTTP Response Code Error' script
   * Other Info: ``
 
 
-Instances: 100
+Instances: 19
 
 ### Solution
 
@@ -1134,6 +1423,13 @@ This is an informational alert rather than a vulnerability and so there is nothi
 
 The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.
 
+* URL: http://localhost:8080/api/groups%3Flimit=5&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups (cursor,limit)`
+  * Method: `GET`
+  * Parameter: ``
+  * Attack: ``
+  * Evidence: `no-store`
+  * Other Info: ``
 * URL: http://localhost:8080/api/quick-debt%3Flimit=10&cursor=cursor&role=role
   * Node Name: `http://localhost:8080/api/quick-debt (cursor,limit,role)`
   * Method: `GET`
@@ -1150,13 +1446,6 @@ The response contents are not storable by caching components such as proxy serve
   * Other Info: ``
 * URL: http://localhost:8080/api/quick-debt
   * Node Name: `http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})`
-  * Method: `POST`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: `no-store`
-  * Other Info: ``
-* URL: http://localhost:8080/api/quick-debt/debtId/settle
-  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle`
   * Method: `POST`
   * Parameter: ``
   * Attack: ``
@@ -1200,6 +1489,117 @@ It must have a status code that is defined as cacheable by default (200, 203, 20
 
 
 #### WASC Id: 13
+
+#### Source ID: 3
+
+### [ Session Management Response Identified ](https://www.zaproxy.org/docs/alerts/10112/)
+
+
+
+##### Informational (Medium)
+
+### Description
+
+The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to "Auto-Detect" then this rule will change the session management to use the tokens identified.
+
+* URL: http://localhost:8080/api/debt-between-users%3Flimit=10&cursor=cursor&role=role&status=status
+  * Node Name: `http://localhost:8080/api/debt-between-users (cursor,limit,role,status)`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/groups%3Flimit=5&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups (cursor,limit)`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/groups/groupId/members%3Flimit=10&cursor=cursor
+  * Node Name: `http://localhost:8080/api/groups/groupId/members (cursor,limit)`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/quick-debt%3Flimit=10&cursor=cursor&role=role
+  * Node Name: `http://localhost:8080/api/quick-debt (cursor,limit,role)`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/v3/api-docs
+  * Node Name: `http://localhost:8080/api/v3/api-docs`
+  * Method: `GET`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/friends/receiverId
+  * Node Name: `http://localhost:8080/api/friends/receiverId`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/groups
+  * Node Name: `http://localhost:8080/api/groups ()({name,description,members:[]})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/groups/group-debt
+  * Node Name: `http://localhost:8080/api/groups/group-debt ()({group_id,purpose,description,currency,debtors:[{debtor_id,amount}]})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/groups/groupId/members
+  * Node Name: `http://localhost:8080/api/groups/groupId/members ()({new_member_ids:[]})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/quick-debt
+  * Node Name: `http://localhost:8080/api/quick-debt ()({purpose,description,currency,amount,my_role,target_user_name})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/quick-debt/debtId/settle
+  * Node Name: `http://localhost:8080/api/quick-debt/debtId/settle`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+* URL: http://localhost:8080/api/users/upload-picture
+  * Node Name: `http://localhost:8080/api/users/upload-picture ()({picture})`
+  * Method: `POST`
+  * Parameter: `JSESSIONID`
+  * Attack: ``
+  * Evidence: `JSESSIONID`
+  * Other Info: `cookie:JSESSIONID`
+
+
+Instances: 12
+
+### Solution
+
+This is an informational alert rather than a vulnerability and so there is nothing to fix.
+
+### Reference
+
+
+* [ https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/ ](https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/)
+
+
 
 #### Source ID: 3
 

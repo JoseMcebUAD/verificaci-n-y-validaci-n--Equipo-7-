@@ -173,5 +173,85 @@
     "clasificacion": "Vulnerabilidad confirmada",
     "justificacion": "Se empaqueta en la app (expo-router > query-string > decode-uri-component) y procesa URL y enlaces profundos. Un enlace manipulado puede congelar la app del usuario que lo abre (DoS en el cliente, CVE-2026-118664). No expone datos ni afecta al backend: impacto bajo en este contexto, pero la versión corregida (0.5.1) existe.",
     "accion": "Actualizar expo-router/query-string o forzar decode-uri-component >= 0.5.1 con overrides y volver a probar la navegación (Persona 1)."
+  },
+  "zap|10038|web": {
+    "clasificacion": "Vulnerabilidad confirmada",
+    "justificacion": "La web no envía Content-Security-Policy. La web se sirvió con el servidor de desarrollo de Expo (Metro), la única forma de levantarla que trae el repositorio; no hay configuración de hosting de producción que fije estos encabezados. Sin CSP, una inyección de script en la versión web no tendría la mitigación del navegador.",
+    "accion": "Definir una CSP en el servidor o hosting donde se publique la web (o un meta CSP en el HTML de Expo) antes de liberar la versión web."
+  },
+  "zap|10020|web": {
+    "clasificacion": "Vulnerabilidad confirmada",
+    "justificacion": "La web no envía X-Frame-Options ni CSP frame-ancestors, así que puede incrustarse en un iframe (clickjacking). La web se sirvió con el servidor de desarrollo de Expo (Metro), la única forma de levantarla que trae el repositorio; no hay configuración de hosting de producción que fije estos encabezados.",
+    "accion": "Agregar X-Frame-Options: DENY o CSP frame-ancestors 'none' en el hosting de la web."
+  },
+  "zap|90004|web": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Faltan los encabezados de aislamiento entre orígenes (COEP, COOP y CORP). La web se sirvió con el servidor de desarrollo de Expo (Metro), la única forma de levantarla que trae el repositorio; no hay configuración de hosting de producción que fije estos encabezados. La app no usa SharedArrayBuffer ni sirve recursos sensibles para incrustar.",
+    "accion": "Agregarlos en el hosting de producción junto con la CSP."
+  },
+  "zap|10110|web": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "El patrón eval( aparece en el bundle de desarrollo de Metro (recarga en caliente y mapas de código), no en código de Ledgerly.",
+    "accion": "Confirmarlo con un build de producción (npx expo export -p web) antes de publicar."
+  },
+  "zap|10063|web": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Falta Permissions-Policy. La web se sirvió con el servidor de desarrollo de Expo (Metro), la única forma de levantarla que trae el repositorio; no hay configuración de hosting de producción que fije estos encabezados.",
+    "accion": "Definir Permissions-Policy (por ejemplo cámara solo en el mismo origen) en el hosting."
+  },
+  "zap|2|web": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "La IP privada 192.168.87.39:19000 es la dirección del servidor de desarrollo de Expo que se incrusta en el bundle de desarrollo; no está en el código fuente y no aparece en un build de producción.",
+    "accion": "Ninguna; revisar en el build de producción."
+  },
+  "zap|10021|web": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Falta X-Content-Type-Options: nosniff. La web se sirvió con el servidor de desarrollo de Expo (Metro), la única forma de levantarla que trae el repositorio; no hay configuración de hosting de producción que fije estos encabezados.",
+    "accion": "Agregar nosniff en el hosting de la web."
+  },
+  "zap|10027|web": {
+    "clasificacion": "Falso positivo",
+    "justificacion": "Son comentarios de bibliotecas de terceros dentro del bundle de desarrollo (palabras como TODO o debug), no información de Ledgerly.",
+    "accion": "Ninguna."
+  },
+  "zap|10109|web": {
+    "clasificacion": "Falso positivo",
+    "justificacion": "Alerta informativa: ZAP solo indica que es una aplicación de una sola página y recomienda el spider AJAX, que sí se usó.",
+    "accion": "Ninguna."
+  },
+  "zap|10049|web": {
+    "clasificacion": "Falso positivo",
+    "justificacion": "Alerta informativa sobre encabezados de caché del servidor de desarrollo; no es una vulnerabilidad.",
+    "accion": "Definir políticas de caché en el hosting de producción."
+  },
+  "zap|100000|api|A Server Error response code was returned by the server": {
+    "clasificacion": "Vulnerabilidad confirmada",
+    "justificacion": "18 respuestas 500 en rutas públicas que no existen bajo /api/auth/** y /api/files/** (también con barra final, p. ej. POST /api/auth/login/) y en /api/v3/api-docs/. El log muestra que toast.appback.src.middleware.ExceptionAdvisor trata NoResourceFoundException como 'Unhandled exception' y responde 500 en lugar de 404. Impacto bajo (robustez y ruido en logs); no se observó información sensible en las respuestas.",
+    "accion": "Mapear NoResourceFoundException/NoHandlerFoundException a 404 en ExceptionAdvisor."
+  },
+  "zap|100000|api|A Client Error response code was returned by the server": {
+    "clasificacion": "Falso positivo",
+    "justificacion": "Alerta informativa: respuestas 4xx esperadas (401 sin token válido, 404 en rutas inventadas por ZAP, 400 por datos inválidos).",
+    "accion": "Ninguna."
+  },
+  "zap|100001|api": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Rutas inexistentes o de sondeo de ZAP (p. ej. /computeMetadata/v1/) devuelven un tipo de contenido distinto de JSON (página de error).",
+    "accion": "Se corrige junto con el manejo de 404 en ExceptionAdvisor."
+  },
+  "zap|90004|api": {
+    "clasificacion": "Riesgo aceptado",
+    "justificacion": "Falta Cross-Origin-Resource-Policy en respuestas JSON públicas (/api/users/count y /api/v3/api-docs). La API la consume la app móvil y no sirve recursos para incrustar.",
+    "accion": "Agregar Cross-Origin-Resource-Policy: same-site si la API se publica para la web."
+  },
+  "zap|10111|api": {
+    "clasificacion": "Falso positivo",
+    "justificacion": "Alerta informativa: ZAP identificó el endpoint de inicio de sesión.",
+    "accion": "Ninguna."
+  },
+  "zap|10049|api": {
+    "clasificacion": "Falso positivo",
+    "justificacion": "Alerta informativa sobre encabezados de caché en respuestas de la API.",
+    "accion": "Ninguna."
   }
 }

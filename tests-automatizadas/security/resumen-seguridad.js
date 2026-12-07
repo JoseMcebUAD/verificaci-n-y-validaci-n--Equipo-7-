@@ -178,7 +178,7 @@ function zap() {
     for (const site of j.site || []) {
       for (const a of site.alerts || []) {
         const riesgo = Number(a.riskcode);
-        const cl = buscarClasificacion(`zap|${a.pluginid}|${tipo}`, `zap|${a.pluginid}`);
+        const cl = buscarClasificacion(`zap|${a.pluginid}|${tipo}|${a.name || a.alert}`, `zap|${a.pluginid}|${tipo}`, `zap|${a.pluginid}`);
         const urls = [...new Set((a.instances || []).map((i) => `${i.method || ""} ${i.uri}`.trim()))];
         alertas.push({ tipo, sitio: site["@name"], plugin: a.pluginid, nombre: a.name || a.alert, riesgo, riesgo_texto: a.riskdesc, cwe: a.cweid, instancias: Number(a.count || urls.length), urls: urls.slice(0, 5), solucion: (a.solution || "").replace(/<[^>]+>/g, " ").trim(), cl });
       }

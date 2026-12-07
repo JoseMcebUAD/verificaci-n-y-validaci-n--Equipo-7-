@@ -202,19 +202,22 @@ fase_dinamicos() {
   iniciar_backend "$OUT/entorno/backend.log" segura
   if ! esperar_backend 300; then info "El backend no arrancó; ver $OUT/entorno/backend.log"; fi
 
-  info "Web de pruebas (Expo Web) apuntando al backend local"
-  detener_puerto 8081
-  ( cd "$FRONT" && CI=1 BROWSER=none EXPO_PUBLIC_API_URL="$API_URL" exec npx expo start --web --port 8081 > "$OUT/entorno/expo-web.log" 2>&1 ) &
-  WEB_PID=$!
-  if esperar_http "$WEB_URL" 240; then
-    # Precompila el bundle web para que ZAP no espere la compilación de Metro
-    bundle="$(curl -s "$WEB_URL" | grep -oE 'src="[^"]+\.bundle[^"]*"' | head -1 | sed 's/^src="//; s/"$//; s/&amp;/\&/g')"
-    if [ -n "$bundle" ]; then
-      case "$bundle" in http*) ;; *) bundle="$WEB_URL$bundle" ;; esac
-      curl -s -o /dev/null --max-time 600 -w "bundle web: HTTP %{http_code}, %{size_download} bytes\n" "$bundle"
+  WEB_PID=""
+  if [ "${ZAP_SOLO:-}" != "api" ]; then
+    info "Web de pruebas (Expo Web) apuntando al backend local"
+    detener_puerto 8081
+    ( cd "$FRONT" && CI=1 BROWSER=none EXPO_PUBLIC_API_URL="$API_URL" exec npx expo start --web --port 8081 > "$OUT/entorno/expo-web.log" 2>&1 ) &
+    WEB_PID=$!
+    if esperar_http "$WEB_URL" 240; then
+      # Precompila el bundle web para que ZAP no espere la compilación de Metro
+      bundle="$(curl -s "$WEB_URL" | grep -oE 'src="[^"]+\.bundle[^"]*"' | head -1 | sed 's/^src="//; s/"$//; s/&amp;/\&/g')"
+      if [ -n "$bundle" ]; then
+        case "$bundle" in http*) ;; *) bundle="$WEB_URL$bundle" ;; esac
+        curl -s -o /dev/null --max-time 600 -w "bundle web: HTTP %{http_code}, %{size_download} bytes\n" "$bundle"
+      fi
+    else
+      info "La web no respondió; ver $OUT/entorno/expo-web.log"
     fi
-  else
-    info "La web no respondió; ver $OUT/entorno/expo-web.log"
   fi
 
   info "Usuario de prueba para el API scan autenticado"
@@ -235,8 +238,7 @@ except Exception: print("")')"
   unset ZAP_AUTH_TOKEN
 
   info "Deteniendo servicios"
-  kill "$WEB_PID" 2>/dev/null || true
-  detener_puerto 8081
+  if [ -n "$WEB_PID" ]; then kill "$WEB_PID" 2>/dev/null || true; detener_puerto 8081; fi
   detener_backend
 }
 

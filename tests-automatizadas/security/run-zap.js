@@ -15,6 +15,8 @@ const webUrl = process.env.WEB_URL || "http://localhost:8081";
 const apiUrl = (process.env.API_URL || "http://localhost:8080/api").replace(/\/$/, "");
 const openapi = process.env.ZAP_OPENAPI_URL || `${apiUrl}/v3/api-docs`;
 const token = process.env.ZAP_AUTH_TOKEN || "";
+// ZAP_SOLO=web o ZAP_SOLO=api repite solo una corrida y conserva la otra en ejecucion.json
+const solo = process.env.ZAP_SOLO || "";
 c.registrarSecreto(token);
 
 function esLocal(url) {
@@ -71,8 +73,10 @@ function versionZap(archivoJson) {
   const base = ["run", "--rm", ...c.redDocker(), "-v", `${out}:/zap/wrk:rw`];
 
   // 1) Web
-  const estadoWeb = await responde(webUrl);
-  if (estadoWeb === null) {
+  const estadoWeb = solo === "api" ? "omitida" : await responde(webUrl);
+  if (solo === "api") {
+    // se conserva la corrida web anterior
+  } else if (estadoWeb === null) {
     meta.corridas.push({ nombre: "web-baseline", objetivo: webUrl, estado: "BLOQUEADA", motivo: "La web de pruebas no respondió." });
   } else {
     const r = await c.ejecutar("docker", [...base, imagen, "zap-baseline.py",
@@ -82,21 +86,36 @@ function versionZap(archivoJson) {
   }
 
   // 2) API (OpenAPI)
-  const estadoApi = await responde(openapi);
-  if (estadoApi !== 200) {
+  const estadoApi = solo === "web" ? "omitida" : await responde(openapi);
+  if (solo === "web") {
+    // se conserva la corrida de API anterior
+  } else if (estadoApi !== 200) {
     meta.corridas.push({ nombre: "api-scan", objetivo: openapi, estado: "BLOQUEADA", motivo: `El documento OpenAPI no está disponible (HTTP ${estadoApi}).` });
   } else {
-    const apiHost = new URL(apiUrl).host;
+    // ZAP compara ZAP_AUTH_HEADER_SITE con el nombre del host (sin puerto); con "localhost:8080" no agregaba el encabezado
+    const apiHost = new URL(apiUrl).hostname;
     const extra = token ? ["-e", "ZAP_AUTH_HEADER_VALUE", "-e", `ZAP_AUTH_HEADER_SITE=${apiHost}`] : [];
     const r = await c.ejecutar("docker", [...base, ...extra, imagen, "zap-api-scan.py",
       "-t", c.urlParaDocker(openapi), "-f", "openapi", "-T", "20",
       "-z", "-config scanner.maxScanDurationInMins=20 -config scanner.maxRuleDurationInMins=2",
       "-r", "zap-api.html", "-J", "zap-api.json", "-w", "zap-api.md", "-x", "zap-api.xml", "-I"],
     { log, env: token ? { ZAP_AUTH_HEADER_VALUE: `Bearer ${token}` } : {} });
-    meta.corridas.push({ nombre: "api-scan", objetivo: openapi, autenticado: Boolean(token), codigo: r.status, segundos: r.segundos, reporte: "zap-api.html" });
+    const rep = c.leerJson(path.join(out, "zap-api.json"));
+    const codigos = {};
+    for (const site of (rep && rep.site) || []) for (const a of site.alerts || []) {
+      if (a.pluginid !== "100000") continue;
+      for (const i of a.instances || []) codigos[i.evidence] = (codigos[i.evidence] || 0) + 1;
+    }
+    meta.corridas.push({ nombre: "api-scan", objetivo: openapi, autenticado: Boolean(token), respuestas_error_por_codigo: codigos, codigo: r.status, segundos: r.segundos, reporte: "zap-api.html" });
   }
 
   redactar(out);
+  const previa = solo ? c.leerJson(path.join(out, "ejecucion.json")) : null;
+  if (previa && Array.isArray(previa.corridas)) {
+    const nuevas = new Set(meta.corridas.map((x) => x.nombre));
+    meta.corridas = [...previa.corridas.filter((x) => !nuevas.has(x.nombre)), ...meta.corridas];
+    meta.inicio = previa.inicio || meta.inicio;
+  }
   meta.version = versionZap(path.join(out, "zap-web.json")) || versionZap(path.join(out, "zap-api.json")) || "no registrada";
   meta.fin = new Date().toISOString();
   // Códigos de ZAP: 0 sin fallos, 1 al menos un FAIL, 2 avisos, 3 error de ejecución
