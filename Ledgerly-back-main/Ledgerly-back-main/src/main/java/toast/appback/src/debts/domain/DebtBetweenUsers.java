@@ -126,8 +126,15 @@ public class DebtBetweenUsers extends Debt {
 
     /**
      * Confirma el pago (estado {@link Status#PAYMENT_CONFIRMED}).
+     * Solo valido cuando el deudor ya reporto el pago (estado {@link Status#PAYMENT_CONFIRMATION_PENDING}).
+     * INC-002 / CP-0009: evita el salto directo ACCEPTED -> PAYMENT_CONFIRMED.
      */
     public Result<Void, DomainError> confirmPayment() {
+        boolean isPaymentReported = status == Status.PAYMENT_CONFIRMATION_PENDING;
+        if (!isPaymentReported) {
+            return Result.failure(DomainError.businessRule(buildErrorMessage("confirmed"))
+                    .withBusinessCode(DebtBusinessCode.DEBT_NO_ACCEPTED));
+        }
         this.status = Status.PAYMENT_CONFIRMED;
         return Result.ok();
     }

@@ -30,8 +30,8 @@ test.describe("Escenario 2 y 4 deuda entre amigos y ciclo de vida (API)", () => 
     expect(Number(deuda.amount)).toBe(150);
     expect(deuda.currency).toBe("MXN");
     expect(deuda.purpose).toBe("Cena CP-0005");
-    expect(deuda.creditor_summary.id).toBe(a.userId);
-    expect(deuda.debtor_summary.id).toBe(b.userId);
+    expect(deuda.creditor_summary.user_id).toBe(a.userId);
+    expect(deuda.debtor_summary.user_id).toBe(b.userId);
 
     // Verificar: se muestra al acreedor en Por cobrar y al deudor en Por pagar
     const porCobrarA = await listarDeudas(request, a.token, "CREDITOR", "PENDING");
